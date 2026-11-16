@@ -6,6 +6,7 @@ import contextlib
 import http.client
 import json
 import os
+import socket
 import subprocess
 import tempfile
 import time
@@ -94,7 +95,7 @@ def sdk(process, state):
         http_response = connection.getresponse()
         assert http_response.status == 200
         information = json.loads(http_response.read())
-        assert information["Implementation-Version"] == "2.6.0"
+        assert information["Implementation-Version"] == "2.6.1"
     finally:
         connection.close()
     uri = f"ws://127.0.0.1:{port}/eID-Kernel"
@@ -140,7 +141,7 @@ def sdk(process, state):
             return response(expected)
 
         information = command("GET_INFO", "INFO")
-        assert information["VersionInfo"]["Implementation-Version"] == "2.6.0"
+        assert information["VersionInfo"]["Implementation-Version"] == "2.6.1"
         levels = command("GET_API_LEVEL", "API_LEVEL")
         assert levels["available"] == [1, 2, 3] and levels["current"] == 3
         invalid_level = command("SET_API_LEVEL", "API_LEVEL", level="invalid")
@@ -169,7 +170,7 @@ def sdk(process, state):
         assert "offset:" in response("INVALID")["error"]
         assert (
             command("GET_INFO", "INFO")["VersionInfo"]["Implementation-Version"]
-            == "2.6.0"
+            == "2.6.1"
         )
     print("PASS: HTTP status, SDK commands, invalid input and origin refusal")
 
@@ -183,7 +184,7 @@ def main():
     parser.add_argument("--qtdeclarative", type=Path, required=True)
     args = parser.parse_args()
     assert os.getuid() != 0
-    assert {item.name for item in Path("/sys/class/net").iterdir()} == {"lo"}
+    assert {name for _, name in socket.if_nameindex()} == {"lo"}
     assert not Path("/run/pcscd").exists()
     assert str(args.desktop.resolve()).startswith("/gnu/store/")
     binary = args.desktop / "bin/AusweisApp"

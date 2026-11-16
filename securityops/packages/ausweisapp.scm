@@ -5,6 +5,8 @@
   #:use-module ((gnu packages security-token) #:prefix upstream:)
   #:use-module ((gnu packages web) #:prefix upstream:)
   #:use-module (gnu packages qt)
+  #:use-module (gnu packages llvm)
+  #:use-module (gnu packages xorg)
   #:use-module (gnu packages)
   #:use-module (guix download)
   #:use-module (guix gexp)
@@ -203,6 +205,10 @@
   (package
     (inherit qtscxml)
     (version "6.9.2")
+    (arguments
+      (substitute-keyword-arguments (package-arguments qtscxml)
+        ;; Keep every test, but avoid CTest waiting on the shared host load.
+        ((#:parallel-tests? _ #t) #f)))
     (source
       (origin
         (inherit (package-source qtscxml))
@@ -218,6 +224,19 @@
   (package
     (inherit qtwayland)
     (version "6.9.2")
+    (arguments
+      (substitute-keyword-arguments (package-arguments qtwayland)
+        ((#:parallel-tests? _ #t) #f)
+        ((#:phases phases)
+          #~(modify-phases #$phases
+              (add-before 'check 'provide-animated-cursor-theme
+                (lambda* (#:key inputs #:allow-other-keys)
+                  ;; animatedCursor requires multiple frames for WaitCursor.
+                  ;; The fallback theme has only a static watch cursor.
+                  (setenv "XCURSOR_PATH"
+                    (string-append (assoc-ref inputs "xcursor-themes")
+                      "/share/icons"))
+                  (setenv "XCURSOR_THEME" "redglass")))))))
     (source
       (origin
         (inherit (package-source qtwayland))
@@ -229,18 +248,36 @@
         (replace "qtbase" qtbase-for-ausweisapp)))
     (native-inputs
       (modify-inputs (package-native-inputs qtwayland)
+        (prepend xcursor-themes)
         (replace "qtdeclarative" qtdeclarative-for-ausweisapp)))))
 
 (define qtwebsockets-for-ausweisapp
   (package
     (inherit qtwebsockets)
     (version "6.9.2")
+    (arguments
+      (substitute-keyword-arguments (package-arguments qtwebsockets)
+        ((#:parallel-tests? _ #t) #f)))
     (source
       (origin
         (inherit (package-source qtwebsockets))
         (uri "mirror://qt/qt/6.9/6.9.2/submodules/qtwebsockets-everywhere-src-6.9.2.tar.xz")
         (sha256
-          (base32 "1vh82w96436pqrp4daf324mqs2zjvn51z78b3ksc5mnqgrk3z0xy"))))
+          (base32 "1vh82w96436pqrp4daf324mqs2zjvn51z78b3ksc5mnqgrk3z0xy"))
+        (patches
+          (append (origin-patches (package-source qtwebsockets))
+            (list
+              ;; The follow-up preserves the internal destroyed connection.
+              (origin
+                (method url-fetch)
+                (uri "https://github.com/qt/qtwebsockets/commit/0c0f476150e501f311d054c67426b4d2304d2cbd.patch")
+                (sha256
+                  (base32 "0j7za5qilhvwmsnhchfbysk044844q7vpfgy4ji9iwj0amj40cqs")))
+              (origin
+                (method url-fetch)
+                (uri "https://github.com/qt/qtwebsockets/commit/1ff930de9573d90355a2097119fa6b24d41bbf5a.patch")
+                (sha256
+                  (base32 "0yp672yh7f985f7sv51lk3ir4g5g7mxbqzz0hldy00i2alcsl4x4"))))))))
     (inputs
       (modify-inputs (package-inputs qtwebsockets)
         (replace "qtbase" qtbase-for-ausweisapp)
@@ -250,6 +287,11 @@
   (package
     (inherit qttools)
     (version "6.9.2")
+    (arguments
+      (substitute-keyword-arguments (package-arguments qttools)
+        ((#:configure-flags flags #~'())
+          #~(append #$flags
+              (list "-DFEATURE_clang=ON" "-DFEATURE_qdoc=ON")))))
     (source
       (origin
         (inherit (package-source qttools))
@@ -258,6 +300,8 @@
           (base32 "12d4czfwvh9rfjwnkpsiwzrpx4ga69c6vz85aabhpk3hx7lggdyq"))))
     (inputs
       (modify-inputs (package-inputs qttools)
+        ;; Qt 6.9.2's QDoc supports Clang 17.0 through 20.1.
+        (replace "clang" clang-20)
         (replace "qtbase" qtbase-for-ausweisapp)))
     (native-inputs
       (modify-inputs (package-native-inputs qttools)
@@ -290,6 +334,8 @@
           (base32 "1f1mnqkqwr7qiddyzzxgp2xqvapi5p5lc3kkjmy0iy9ind6ad8xc"))))
     (arguments
       (substitute-keyword-arguments (package-arguments upstream:ausweisapp)
+        ;; qt-build-system also injects its own native Qt base input.
+        ((#:qtbase _ qtbase) qtbase-for-ausweisapp)
         ((#:configure-flags flags #~'())
           #~(append #$flags
               ;; DVCS.cmake only sets ARTIFACT_VERSION when Git/Hg metadata
@@ -308,6 +354,9 @@
                     "#include <QCoreApplication>\n#include <QDateTime>"))))))))
     (inputs
       (modify-inputs (package-inputs upstream:ausweisapp)
+        ;; Compile against the same patched minor release as the Qt modules.
+        ;; The ungrafted farm derivation must also contain these corrections.
+        (replace "qtbase" qtbase-for-ausweisapp)
         (replace "openssl" (@@ (securityops packages tls-security) openssl-security))
         (replace "qtsvg" qtsvg-for-ausweisapp)
         (replace "qtdeclarative" qtdeclarative-for-ausweisapp)
