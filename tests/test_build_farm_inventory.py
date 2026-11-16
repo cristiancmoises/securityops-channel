@@ -301,7 +301,7 @@ class InventoryTests(unittest.TestCase):
         self.assertIn(("go-github-com-emmansun-base64", "0.11.0"), packages)
         self.assertIn(("go-github-com-ebitengine-purego", "0.11.3"), packages)
         self.assertIn(("zabbix-server", "7.4.16"), packages)
-        self.assertIn(("zupt", "5.2.9"), packages)
+        self.assertIn(("zupt", "5.2.10"), packages)
 
     def test_release_catalog_matches_live_channel_exports(self):
         result = subprocess.run(

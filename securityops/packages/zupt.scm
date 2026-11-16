@@ -1,41 +1,48 @@
-;;; SPDX-License-Identifier: GPL-3.0-or-later
+;;; SPDX-License-Identifier: GPL-3.0-or-later AND AGPL-3.0-or-later
 ;;; Copyright © 2026 Cristian Cezar Moisés <ethicalhacker@riseup.net>
+;;; Copyright (c) 2026 Cristian Cezar Moisés
+;;;
+;;; Original channel portions retain GPL-3.0-or-later. Portions adapted on
+;;; 2026-11-15 from ZUPT packaging/guix/zupt.scm at commit
+;;; b4d6dcb5bd8a7f506d6248e675ebdc4df3323dd8 retain AGPL-3.0-or-later.
+;;; See LICENSING.md for scope and both license texts.
+;;;
+;;; ZUPT CLI and PySide6 GUI package definitions.
 
-(define-module (securityops packages zupt)
-  #:use-module (guix packages)
-  #:use-module (guix gexp)
-  #:use-module (guix utils)
-  #:use-module (guix build-system copy)
-  #:use-module (guix build-system gnu)
-  #:use-module (gnu packages tls)
-  #:use-module (gnu packages python)
-  #:use-module (gnu packages version-control)
-  #:use-module (gnu packages qt)
-  #:use-module (gnu packages bash)
-  #:use-module (gnu packages xorg)
-  #:use-module (gnu packages xdisorg)
-  #:use-module (gnu packages linux)
-  #:use-module ((gnu packages gl) #:select (mesa))
-  #:use-module ((gnu packages fontutils) #:select (fontconfig freetype graphite2))
-  #:use-module ((gnu packages freedesktop) #:select (wayland libinput-minimal))
-  #:use-module ((gnu packages glib) #:select (glib dbus))
-  #:use-module ((gnu packages compression) #:select (zlib zstd brotli))
-  #:use-module ((gnu packages image) #:select (libpng libjpeg-turbo))
-  #:use-module ((gnu packages xml) #:select (expat libxml2))
-  #:use-module ((gnu packages gtk) #:select (harfbuzz))
-  #:use-module ((gnu packages icu4c) #:select (icu4c))
-  #:use-module ((gnu packages maths) #:select (double-conversion))
-  #:use-module ((gnu packages pcre) #:select (pcre2))
-  #:use-module ((gnu packages markup) #:select (md4c))
-  #:use-module ((gnu packages crypto) #:select (libb2))
-  #:use-module ((guix licenses) #:prefix license:))
+(define-module (securityops packages zupt))
 
-;; Leaf runtime libraries PySide6's Qt6 (Core/Gui/Widgets) links but does NOT
-;; carry in its RUNPATH. The zupt-gui launcher puts these on LD_LIBRARY_PATH;
-;; without them `import PySide6.QtWidgets` fails with e.g. "libGL.so.1 /
-;; libzstd.so.1: cannot open shared object file" and the GUI wrongly reports
-;; "requires PySide6 or PyQt6". NEVER add qtbase/qtwayland here — Qt's own libs
-;; resolve via PySide6's RUNPATH; a second copy causes private-API symbol clashes.
+(use-modules (guix packages)
+             (guix download)
+             (guix gexp)
+             (guix utils)
+             (guix build-system gnu)
+             (guix build-system copy)
+             ((guix licenses) #:prefix license:)
+             (gnu packages tls)
+             (gnu packages python)     ; python
+             (gnu packages version-control) ; git-minimal for source-only tests
+             (gnu packages qt)         ; python-pyside-6, python-shiboken-6, qtbase, qtwayland
+             (gnu packages bash)       ; bash-minimal
+             (gnu packages gl)         ; mesa (libGL)
+             (gnu packages xdisorg)    ; libxkbcommon, pixman, mtdev
+             (gnu packages fontutils)  ; fontconfig, freetype, graphite2
+             (gnu packages xorg)       ; libX11 + xcb family, libxft, libevdev
+             (gnu packages freedesktop); wayland, libinput-minimal
+             (gnu packages glib)       ; glib, dbus
+             (gnu packages compression); zlib, zstd, brotli
+             (gnu packages image)      ; libpng, libjpeg-turbo
+             (gnu packages xml)        ; expat, libxml2
+             (gnu packages gtk)        ; harfbuzz
+             (gnu packages icu4c)      ; icu4c
+             (gnu packages maths)      ; double-conversion
+             (gnu packages pcre)       ; pcre2
+             (gnu packages markup)     ; md4c
+             (gnu packages crypto)     ; libb2
+             (gnu packages linux))     ; eudev (libudev)
+
+;; Leaf runtime libraries PySide6's Qt6 (Core/Gui/Widgets) needs but that are
+;; NOT in its RUNPATH. NEVER add qtbase/qtwayland here. These
+;; already live in PySide6's closure, so referencing them adds no store size.
 (define %zupt-gui-runtime-libs
   (list mesa libxkbcommon fontconfig freetype graphite2 harfbuzz
         icu4c double-conversion pcre2 md4c libb2 brotli
@@ -46,143 +53,196 @@
         xcb-util-renderutil xcb-util-wm xcb-util-cursor
         libinput-minimal mtdev libevdev eudev))
 
-;;; Zupt — pure-C11 post-quantum backup compressor (CLI, v5.2.9) and its
-;;; PySide6/Qt6 desktop frontend (GUI, versioned with the CLI).
-;;; Both build from the ONE vendored release tarball.  The CLI is built FROM
-;;; SOURCE with gnu-build-system (plain Makefile, no ./configure).  It is a
-;;; source-only release: the prebuilt vendored shared objects (libzuptsdk /
-;;; libpqvaptvupt) were dropped upstream, WITH_SDK defaults to 0 and the binary
-;;; links against only -lm -lpthread — so the old LDFLAGS/patchelf RUNPATH
-;;; machinery and the openssl/argon2 inputs are gone with them.  --pq-sdk and
-;;; --pq-box are now unsupported stubs; native --pq (ML-KEM-768 + X25519)
-;;; remains, and password mode defaults to PBKDF2-SHA256.  `make check' passes
-;;; on the source-only build, so tests are enabled.
+(define %zupt-version "5.2.10")
+
+(define %zupt-source
+  (origin
+    (method url-fetch)
+    (uri (string-append
+          "https://github.com/cristiancmoises/zupt"
+          "/archive/refs/tags/v" %zupt-version ".tar.gz"))
+    (sha256
+     (base32 "1a4llhi8yzpafq13r3mg53qn2lh1m45hrsigywky5ngrkm2yfmgp"))))
+
 (define-public zupt
   (package
     (name "zupt")
-    (version "5.2.9")
-    (source (local-file "sources/zupt-5.2.9.tar.gz"))
+    (version %zupt-version)
+    (source %zupt-source)
     (build-system gnu-build-system)
+    (native-inputs (list git-minimal openssl python))
     (arguments
      (list
       #:make-flags
       #~(list (string-append "PREFIX=" #$output)
+              "WITH_SDK=0"
+              "WITH_PQBOX=0"
               (string-append "CC=" #$(cc-for-target)))
       #:phases
       #~(modify-phases %standard-phases
-          (add-after 'unpack 'fix-password-test-race
+          (delete 'configure)           ; plain Makefile, no ./configure
+          (add-after 'patch-source-shebangs 'patch-test-fixture-interpreters
+            (lambda* (#:key inputs native-inputs tests? #:allow-other-keys)
+              (when tests?
+                (let* ((tools (or native-inputs inputs))
+                       (sh (search-input-file tools "/bin/sh"))
+                       (bash (search-input-file tools "/bin/bash")))
+                  ;; These scripts generate executable shell fixtures at test
+                  ;; time, after standard entry-shebang patching has completed.
+                  (substitute*
+                      '("tests/test_static_analysis_harness.sh"
+                        "tests/test_completions_manpage.sh"
+                        "tests/test_crypto_test_wrappers.sh"
+                        "tests/test_ct_timing_harness.sh"
+                        "tests/test_kdf_transparency_harness.sh"
+                        "tests/test_fuzz_build_wrapper.sh"
+                        "tests/test_disk_ioctl_abi_wrapper.sh"
+                        "tests/test_atomic_archive_output_probe.sh"
+                        "tests/test_legacy_disk_5_2_1_compiler.sh"
+                        "tests/test_deb_packaging_failures.sh"
+                        "tests/test_rpm_packaging_failures.sh")
+                    (("#!/bin/sh") (string-append "#!" sh))
+                    (("#!/usr/bin/env bash") (string-append "#!" bash)))))))
+          (replace 'check
+            ;; Run the source-only suite, including the known-answer vectors.
+            (lambda* (#:key tests? #:allow-other-keys)
+              (when tests?
+                (invoke "make" "WITH_SDK=0" "WITH_PQBOX=0"
+                        (string-append "CC=" #$(cc-for-target))
+                        "check"))))
+          (add-after 'install 'install-documentation
             (lambda _
-              ;; The upstream test sees the prompt before tcsetattr disables
-              ;; echo; wait for the transition without skipping the assertion.
-              (invoke "patch" "--batch" "-p1" "-i"
-                      #$(local-file "patches/zupt-password-entry-test-race.patch"))))
-          (delete 'configure))))        ; plain Makefile, no ./configure
-    ;; `make check' (crypto vectors + security-regression scripts) runs in the
-    ;; container; tests/test_gui_branding.sh's functional check shells out to
-    ;; python3 and tests/test_source_only.sh checks the release's Git metadata,
-    ;; so both python and git-minimal are native inputs.
-    ;; openssl (3.5+, has ML-KEM-768) lets tests/test_mlkem_fips203.sh run the
-    ;; FIPS 203 cross-decapsulation against OpenSSL instead of skipping —
-    ;; build-time only, nothing links it.
-    (native-inputs (list openssl python git-minimal))
+              (let ((doc (string-append #$output "/share/doc/zupt")))
+                (mkdir-p doc)
+                (for-each (lambda (file) (install-file file doc))
+                          '("README.md" "README.pt-BR.md"
+                            "DOCUMENTACAO.pt-BR.md" "SECURITY.md"
+                            "CHANGELOG.md" "DISTRIBUTION.md"
+                            "AUDIT.md" "INSTALL.md" "THREAT_MODEL.md"))
+                (let ((guides (string-append doc "/docs")))
+                  (mkdir-p guides)
+                  (for-each (lambda (file) (install-file file guides))
+                            '("docs/USER_GUIDE.md"
+                              "docs/GUIA_USUARIO.pt-BR.md"))))))
+          (add-after 'validate-runpath 'check-installed
+            ;; Exercise the installed, stripped CLI, not the build-tree binary.
+            (lambda* (#:key outputs target (tests? (not target)) #:allow-other-keys)
+              (when tests?
+                (invoke "bash" "scripts/test-installed-zupt.sh"
+                        (string-append (assoc-ref outputs "out") "/bin/zupt"))))))))
     (supported-systems '("x86_64-linux"))
-    (synopsis "Post-quantum backup compression utility (CLI)")
-    (description
-     "Zupt is a pure-C11 backup compressor with post-quantum
-hybrid encryption.  Since 4.1.0 it is a source-only build with no vendored
-binary SDKs: recipient modes are the native ML-KEM-768 + X25519 hybrid
-(@code{--pq}, recommended) and pure ML-KEM-768 with no classical component
-(@code{--pq-only}, for CNSA 2.0-style postures); the SDK-backed
-@code{--pq-sdk} and @code{--pq-box} modes are unsupported stubs, and password
-mode uses PBKDF2-SHA256.  5.0.0 makes the ML-KEM-768 implementation genuinely
-FIPS 203-conformant (earlier releases shipped round-3 CRYSTALS-Kyber under
-that label), cross-validated byte-for-byte against OpenSSL 3.5 during this
-package's build; BREAKING: @code{--pq}/@code{--pq-only} keys and archives from
-4.2.1 or earlier no longer decrypt — regenerate keys and re-encrypt (password
-mode and plain compression are unaffected).  4.2.0 fixed a critical AES-CTR
-keystream-reuse flaw in @code{--dedup} archives (re-encrypt any written by
-4.1.0 or earlier).  Payload protection is
-AES-256-CTR + HMAC-SHA256 Encrypt-then-MAC with measured constant-time tag
-comparison and runtime AES-NI/SHA-NI dispatch; it embeds the VaptVupt LZ+ANS
-codec, which is a codec component rather than a compatibility command.")
     (home-page "https://github.com/cristiancmoises/zupt")
-    (license (list license:agpl3+ license:gpl3+))))
+    (synopsis "Post-quantum backup compression utility")
+    (description
+     "ZUPT is a pure-C11 backup compressor with native
+post-quantum encryption.  Two in-tree PQ modes: @code{--pq} hybridizes
+ML-KEM-768 with X25519 (recommended), and
+@code{--pq-only} uses ML-KEM-768 alone for @dfn{PQ-only} compliance postures.
+Payload protection is AES-256-CTR + HMAC-SHA256 Encrypt-then-MAC with a fresh
+random per-block nonce; AES-NI/SHA-NI dispatch at runtime; the bundled
+VaptVupt 2.65.13 LZ+ANS codec has portable fallbacks.  Password mode uses
+PBKDF2-SHA256.  The tool is
+AGPL-3.0-or-later; the embedded codec is GPL-3.0-or-later; the two
+xxHash-derived XXH64 units additionally carry BSD-2-Clause; and portions of
+native ML-KEM adapted from pq-crystals/kyber carry CC0-1.0.  Native X25519
+portions adapted from curve25519-donna retain BSD-3-Clause.
+The x86 BCJ filter and SHA-NI path also record their public-domain LZMA SDK
+and SHA-Intrinsics origins; installed NOTICE and THIRD-PARTY-NOTICES.md carry
+the full provenance record.")
+    (license (list license:agpl3+ license:gpl3+ license:bsd-2 license:bsd-3 license:cc0))))
 
-;;; zupt-gui — PySide6 (Qt6) frontend, installed from the same tarball with
-;;; copy-build-system.  The launcher pins the matching CLI store path via
-;;; ZUPT_BIN, so GUI and CLI can never drift apart; PySide6 is made importable
-;;; via GUIX_PYTHONPATH and the Qt
-;;; platform plugins (xcb + wayland) via QT_PLUGIN_PATH.
 (define-public zupt-gui
   (package
     (name "zupt-gui")
-    (version "5.2.9")                    ; upstream versions the GUI with the CLI
-    (source (package-source zupt))        ; same release tarball
+    (version %zupt-version)
+    (source (package-source zupt))   ; same release tarball
     (build-system copy-build-system)
     (arguments
      (list
       #:install-plan
       #~'(("gui/src/zupt_gui.py" "lib/zupt-gui/")
+          ;; The GUI searches next to its module; keep the theme copy below.
+          ("gui/assets/zupt-icon.png" "lib/zupt-gui/assets/")
           ("gui/assets/zupt-icon.png"
            "share/icons/hicolor/256x256/apps/zupt-gui.png")
           ("gui/README.md" "share/doc/zupt-gui/")
-          ("gui/LICENSE-GUI" "share/doc/zupt-gui/"))
+          ("README.pt-BR.md" "share/doc/zupt-gui/")
+          ("DOCUMENTACAO.pt-BR.md" "share/doc/zupt-gui/")
+          ("docs/USER_GUIDE.md" "share/doc/zupt-gui/docs/")
+          ("docs/GUIA_USUARIO.pt-BR.md" "share/doc/zupt-gui/docs/")
+          ("SECURITY.md" "share/doc/zupt-gui/")
+          ("DISTRIBUTION.md" "share/doc/zupt-gui/")
+          ("AUDIT.md" "share/doc/zupt-gui/")
+          ("INSTALL.md" "share/doc/zupt-gui/")
+          ("THREAT_MODEL.md" "share/doc/zupt-gui/")
+          ("doc/zupt-gui.1" "share/man/man1/")
+          ("LICENSE" "share/licenses/zupt-gui/LICENSE")
+          ("LICENSE-AGPL-3.0"
+           "share/licenses/zupt-gui/LICENSE-AGPL-3.0")
+          ("gui/LICENSE-GUI"
+           "share/licenses/zupt-gui/LICENSE-GUI")
+          ("gui/assets/README.md"
+           "share/licenses/zupt-gui/ASSET-PROVENANCE.md"))
       #:phases
-      #~(modify-phases %standard-phases
-          (add-after 'install 'make-launcher
-            (lambda* (#:key inputs outputs #:allow-other-keys)
-              (let* ((out     (assoc-ref outputs "out"))
-                     (bin     (string-append out "/bin"))
-                     (gui     (string-append
-                               out "/lib/zupt-gui/zupt_gui.py"))
-                     (sh      (search-input-file inputs "/bin/sh"))
-                     (python3 (search-input-file inputs "/bin/python3"))
-                     (cli     (search-input-file inputs "/bin/zupt"))
-                     (pyside  (assoc-ref inputs "python-pyside-6"))
-                     (site    (car (find-files pyside "^site-packages$"
-                                               #:directories? #t)))
-                     ;; Shiboken6 is a SEPARATE package PySide6 imports at
-                     ;; runtime; its site-packages must be on GUIX_PYTHONPATH too
-                     ;; or "import PySide6" fails with "Unable to import Shiboken".
-                     (shiboken (assoc-ref inputs "python-shiboken-6"))
-                     (shsite  (car (find-files shiboken "^site-packages$"
-                                               #:directories? #t)))
-                     (qtbase  (assoc-ref inputs "qtbase"))
-                     (qtwl    (assoc-ref inputs "qtwayland"))
-                     ;; Leaf-library search path (libGL, libxkbcommon, X11/xcb,
-                     ;; fontconfig, wayland, glib, dbus, ...). Qt's own libraries
-                     ;; are intentionally excluded — they resolve via PySide6's
-                     ;; RUNPATH; adding qtbase here causes private-API clashes.
-                     ;; zstd ships libzstd.so.1 in its separate "lib" output.
-                     (zstdlib (assoc-ref inputs "zstd"))
-                     (ldpath (string-join
-                              (append
-                               (list #$@(map (lambda (p) (file-append p "/lib"))
-                                             %zupt-gui-runtime-libs))
-                               (list (string-append zstdlib "/lib")))
-                              ":")))
-                (mkdir-p bin)
-                (call-with-output-file (string-append bin "/zupt-gui")
-                  (lambda (port)
-                    (format port "#!~a
+      #~(let ()
+          (define (runtime-paths inputs)
+            (let* ((pyside (assoc-ref inputs "python-pyside-6"))
+                   (site (car (find-files pyside "^site-packages$"
+                                         #:directories? #t)))
+                   (shiboken (assoc-ref inputs "python-shiboken-6"))
+                   (shsite (car (find-files shiboken "^site-packages$"
+                                           #:directories? #t)))
+                   (qtbase (assoc-ref inputs "qtbase"))
+                   (qtwl (assoc-ref inputs "qtwayland"))
+                   ;; zstd keeps libzstd.so.1 in its "lib" output.
+                   (zstdlib (assoc-ref inputs "zstd")))
+              (list
+               (cons "GUIX_PYTHONPATH" (string-append site ":" shsite))
+               (cons "QT_PLUGIN_PATH"
+                     (string-append qtbase "/lib/qt6/plugins:"
+                                    qtwl "/lib/qt6/plugins"))
+               (cons "LD_LIBRARY_PATH"
+                     (string-join
+                      (append
+                       (list #$@(map (lambda (p) (file-append p "/lib"))
+                                     %zupt-gui-runtime-libs))
+                       (list (string-append zstdlib "/lib")))
+                      ":")))))
+          (modify-phases %standard-phases
+            (add-after 'install 'make-launcher
+              (lambda* (#:key inputs outputs #:allow-other-keys)
+                (let* ((out     (assoc-ref outputs "out"))
+                       (bin     (string-append out "/bin"))
+                       (gui     (string-append
+                                 out "/lib/zupt-gui/zupt_gui.py"))
+                       (sh      (search-input-file inputs "/bin/sh"))
+                       (python3 (search-input-file inputs "/bin/python3"))
+                       (cli     (search-input-file inputs "/bin/zupt"))
+                       (paths (runtime-paths inputs)))
+                  (mkdir-p bin)
+                  (call-with-output-file (string-append bin "/zupt-gui")
+                    (lambda (port)
+                      (format port "#!~a
 export ZUPT_BIN=\"~a\"
-export GUIX_PYTHONPATH=\"~a:~a${GUIX_PYTHONPATH:+:}$GUIX_PYTHONPATH\"
-export QT_PLUGIN_PATH=\"~a/lib/qt6/plugins:~a/lib/qt6/plugins${QT_PLUGIN_PATH:+:}$QT_PLUGIN_PATH\"
+export GUIX_PYTHONPATH=\"~a${GUIX_PYTHONPATH:+:}$GUIX_PYTHONPATH\"
+export QT_PLUGIN_PATH=\"~a${QT_PLUGIN_PATH:+:}$QT_PLUGIN_PATH\"
 export LD_LIBRARY_PATH=\"~a${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH\"
 exec \"~a\" \"~a\" \"$@\"\n"
-                            sh cli site shsite qtbase qtwl ldpath python3 gui)))
-                (chmod (string-append bin "/zupt-gui") #o755))))
-          (add-after 'make-launcher 'install-desktop-file
-            (lambda* (#:key outputs #:allow-other-keys)
-              (let* ((out  (assoc-ref outputs "out"))
-                     (apps (string-append out "/share/applications")))
-                (mkdir-p apps)
-                (call-with-output-file
-                    (string-append apps "/zupt-gui.desktop")
-                  (lambda (port)
-                    (format port "[Desktop Entry]
+                              sh cli (assoc-ref paths "GUIX_PYTHONPATH")
+                              (assoc-ref paths "QT_PLUGIN_PATH")
+                              (assoc-ref paths "LD_LIBRARY_PATH") python3 gui)))
+                  (chmod (string-append bin "/zupt-gui") #o755))))
+            (add-after 'make-launcher 'install-desktop-file
+              (lambda* (#:key outputs #:allow-other-keys)
+                (let* ((out  (assoc-ref outputs "out"))
+                       (apps (string-append out "/share/applications")))
+                  (mkdir-p apps)
+                  (call-with-output-file
+                      (string-append apps "/zupt-gui.desktop")
+                    (lambda (port)
+                      (format port "[Desktop Entry]
 Type=Application
-Name=Zupt
+Name=ZUPT
 GenericName=Post-Quantum Backup
 Comment=Compress, encrypt and restore .zupt archives
 Exec=~a/bin/zupt-gui %F
@@ -191,19 +251,46 @@ Terminal=false
 Categories=Utility;Archiving;Security;
 MimeType=application/x-zupt;
 Keywords=backup;encryption;post-quantum;compression;zupt;\n"
-                            out)))))))))
+                              out))))))
+            (add-after 'install-desktop-file 'check
+              (lambda* (#:key inputs outputs (tests? #t) #:allow-other-keys)
+                (when tests?
+                  (let* ((out (assoc-ref outputs "out"))
+                         (gui (string-append out "/lib/zupt-gui/zupt_gui.py"))
+                         (launcher (string-append out "/bin/zupt-gui"))
+                         (python3 (search-input-file inputs "/bin/python3"))
+                         (cli (search-input-file inputs "/bin/zupt"))
+                         (paths (runtime-paths inputs))
+                         (environment (environ)))
+                    (dynamic-wind
+                      (lambda ()
+                        (setenv "ZUPT_BIN" cli)
+                        (setenv "ZUPT_GUI_MODULE" gui)
+                        (setenv "QT_QPA_PLATFORM" "offscreen")
+                        (setenv "PYTHONDONTWRITEBYTECODE" "1")
+                        ;; The launcher supplies its own prefixes; do not let
+                        ;; inherited paths mask missing package dependencies.
+                        (for-each unsetenv (map car paths)))
+                      (lambda ()
+                        (invoke launcher "--version")
+                        (invoke launcher "--selftest")
+                        (for-each (lambda (entry) (setenv (car entry) (cdr entry)))
+                                  paths)
+                        (invoke python3 "-B" "tests/test_gui_workflows.py"))
+                      (lambda () (environ environment)))))))))))
     (inputs
      (append (list bash-minimal python python-pyside-6 python-shiboken-6
                    qtbase qtwayland zupt
                    (list zstd "lib"))   ; libzstd.so.1 is in zstd's "lib" output
              %zupt-gui-runtime-libs))
     (supported-systems '("x86_64-linux"))
-    (synopsis "Desktop frontend for Zupt (PySide6/Qt6 GUI)")
-    (description
-     "PySide6 (Qt 6) graphical frontend for Zupt: create, inspect and extract
-@code{.zupt} archives with password (PBKDF2-SHA256) or post-quantum recipient
-encryption via the native ML-KEM-768 + X25519 hybrid (@code{--pq}).  The
-launcher pins the matching @code{zupt} CLI from the store via @env{ZUPT_BIN},
-so GUI and CLI versions can never drift apart.")
     (home-page "https://github.com/cristiancmoises/zupt")
+    (synopsis "Desktop frontend for the ZUPT post-quantum backup tool")
+    (description
+     "PySide6 (Qt 6) graphical frontend for ZUPT: create, inspect and
+extract @code{.zupt} archives with password or post-quantum recipient
+encryption, including the @code{--pq} hybrid and @code{--pq-only} full
+post-quantum modes.  The launcher pins the matching @code{zupt} CLI from the
+store via @env{ZUPT_BIN} and sets @env{LD_LIBRARY_PATH} to the Qt6 leaf
+libraries PySide6 needs but does not carry in its RUNPATH.")
     (license license:agpl3+)))

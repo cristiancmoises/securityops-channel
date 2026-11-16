@@ -240,8 +240,8 @@ substitute cache.
 | `zabbix` | `zabbix-server` | `zabbix-server` | 7.4.16 | x86_64-linux |
 | `zabbix` | `zabbix-web-service` | `zabbix-web-service` | 7.4.16 | x86_64-linux |
 | `zen` | `zen-browser-bin` | `zen-browser-bin` | 1.23.4b | x86_64-linux |
-| `applications` | `zupt-gui` | `zupt-gui` | 5.2.9 | x86_64-linux |
-| `applications` | `zupt` | `zupt` | 5.2.9 | x86_64-linux |
+| `applications` | `zupt-gui` | `zupt-gui` | 5.2.10 | x86_64-linux |
+| `applications` | `zupt` | `zupt` | 5.2.10 | x86_64-linux |
 
 <!-- package-catalog:end -->
 
@@ -308,6 +308,23 @@ See the [AutoFirma usage notes](docs/usage.md#autofirma) before browser setup.
 A package installed in the user profile does not automatically replace one in
 Guix Home or the system profile. Reconfigure the profile that owns the package.
 Adding a `(commit "...")` field pins the channel to a reproducible revision.
+
+### ZUPT 5.2.10
+
+`zupt` provides the CLI; `zupt-gui` provides the PySide6 desktop interface and
+uses the matching CLI from the store. Both packages install English and
+Portuguese documentation. Optional system SDK/PQBOX integrations stay disabled.
+
+```sh
+guix install zupt zupt-gui
+zupt --version
+zupt-gui --version
+zupt-gui
+```
+
+See the upstream [installation guide](https://github.com/cristiancmoises/zupt/blob/5.2.10/INSTALL.md)
+and [GUI guide](https://github.com/cristiancmoises/zupt/blob/5.2.10/gui/README.md)
+for commands, dependencies and restore workflows.
 
 ## Prebuilt packages
 
