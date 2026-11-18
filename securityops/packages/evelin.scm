@@ -16,7 +16,7 @@
   (package
     (name "evelin-bin")
     (version "4.4.0")
-    (source (local-file "sources/evelin-v4.4.0-linux-x86_64-musl.tar.gz"))
+    (source (local-file "sources/evelin-v4.4.0-runtime-x86_64-linux.tar"))
     (build-system copy-build-system)
     (arguments
      (list
