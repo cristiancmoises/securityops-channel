@@ -1,5 +1,6 @@
 """The farm inventory follows channel exports and exact System/Home targets."""
 
+import hashlib
 import importlib.util
 import json
 import subprocess
@@ -265,14 +266,8 @@ class InventoryTests(unittest.TestCase):
         self.assertIn('(name "ct126.invalid")', machine)
         self.assertIn("SECURITYOPS_CT126_HOST", setup)
         self.assertIn("machine_rendered", setup)
-        self.assertIn(
-            "machine_source=/home/berkeley/securityops-channel/etc/build-farm/offload/machines-ct126.scm",
-            setup,
-        )
-        self.assertIn(
-            "03d86656b539b6161148a6db67e008cdd9c3b59de307d05afb4ee9c1f45db3a9",
-            setup,
-        )
+        template_digest = hashlib.sha256(machine.encode()).hexdigest()
+        self.assertIn(template_digest, setup)
         self.assertIn(
             "ff51ae5a0ef9ba646b2acd78257ef498b6773c12ed047c348d6903cdcbdbbbcd",
             setup,

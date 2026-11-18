@@ -1,4 +1,4 @@
-;; Template for Guix's root-run offload hook on predator-helios-intel.
+;; Template for Guix's root-run offload hook on the build workstation.
 ;; setup-workstation.sh renders the private host from local configuration.
 (define-module (etc build-farm offload machines-ct126))
 (use-modules (guix scripts offload))
