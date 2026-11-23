@@ -25,7 +25,7 @@
   (let ((base chrome:google-chrome-stable))
     (package
       (inherit base)
-      (version "157.0.8103.78-1")
+      (version "158.0.8127.36-1")
       (source
        (origin
          (inherit (package-source base))
@@ -34,7 +34,7 @@
                "google-chrome-stable/google-chrome-stable_"
                version "_amd64.deb"))
          (sha256
-          (base32 "06vvhsj7mrwacfq8vr02vm20y9ssdanmlb30k1vnhvy9nlv0cx2d"))))
+          (base32 "15yk8djir2mg1670vskl4gr9h5p6xmpfp8hbhxd3i3qj1ghbr5j6"))))
       (arguments
        (substitute-keyword-arguments (package-arguments base)
          ((#:phases phases)

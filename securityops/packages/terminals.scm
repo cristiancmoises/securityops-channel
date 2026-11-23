@@ -23,6 +23,7 @@
   #:use-module (gnu packages elf)              ; patchelf
   #:use-module (gnu packages sphinx)           ; python-sphinx-design
   #:use-module ((gnu packages golang-build) #:prefix gb:)   ; go-golang-org-x-sys
+  #:use-module ((gnu packages golang-xyz) #:prefix go:)
   #:use-module ((gnu packages terminals) #:prefix gnu:))
 
 ;;; Kitty 0.49 requires Slang at build time and for user-defined shaders.
@@ -210,10 +211,29 @@ kitty's @code{watch} kitten.")
 loading shared libraries and dispatching into them at runtime.")
     (license license:asl2.0)))
 
+;;; Kitty 0.51 imports the v2 Go module, not Guix's existing v1.
+(define go-github-com-dlclark-regexp2-v2
+  (package
+    (inherit go:go-github-com-dlclark-regexp2)
+    (name "go-github-com-dlclark-regexp2-v2")
+    (version "2.13.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/dlclark/regexp2")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256 (base32 "03l6vsvm52sf5s2d4yca8kl0pg4yi7rbnlw5kksd5bzybj7wdvp3"))))
+    (arguments
+     (substitute-keyword-arguments
+         (package-arguments go:go-github-com-dlclark-regexp2)
+       ((#:import-path _) "github.com/dlclark/regexp2/v2")))))
+
 (define-public kitty
   (package
     (inherit gnu:kitty)
-    (version "0.50.0")
+    (version "0.51.0")
     (source
      (origin
        (inherit (package-source gnu:kitty))
@@ -222,7 +242,7 @@ loading shared libraries and dispatching into them at runtime.")
              (commit (string-append "v" version))))
        (file-name (git-file-name (package-name gnu:kitty) version))
        (sha256
-        (base32 "0mcribxksk0z4rrm5kaw7bwjdivwq1x17z8cqdyvcf7mvlps6909"))))
+        (base32 "0v51b49mc9mc8ljsp356lhk7fz23z439mxn6pjnvk6yvvrjg3n16"))))
     ;; kitty's tests need a real environment the build sandbox lacks
     ;; (kitty_tests/dnd_kitten imports the display-only graphics module Guix
     ;; strips; the Go TestMachineId needs /etc/machine-id).  The release is
@@ -254,7 +274,9 @@ loading shared libraries and dispatching into them at runtime.")
     (native-inputs (modify-inputs (package-native-inputs gnu:kitty)
                      (replace "go-github-com-emmansun-base64"
                               go-github-com-emmansun-base64)
-                     (append go-github-com-sgtdi-fswatcher
+                     (delete "go-github-com-dlclark-regexp2")
+                     (append go-github-com-dlclark-regexp2-v2
+                             go-github-com-sgtdi-fswatcher
                              go-github-com-kovidgoyal-go-shm-v2
                              go-github-com-ebitengine-purego
                              python-sphinx-design

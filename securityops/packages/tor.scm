@@ -30,19 +30,19 @@
 ;;; ---------------------------------------------------------------------------
 ;;; tor — stable upstream release, ahead of the base Guix recipe.
 ;;; Plain GNU build system; inherit everything and swap source only.
-;;; Hash: `guix download https://dist.torproject.org/tor-0.4.9.16.tar.gz'.
+;;; Hash: `guix download https://dist.torproject.org/tor-0.4.9.17.tar.gz'.
 ;;; ---------------------------------------------------------------------------
 (define-public tor
   (package
     (inherit tor:tor)
-    (version "0.4.9.16")
+    (version "0.4.9.17")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://dist.torproject.org/tor-" version
                            ".tar.gz"))
        (sha256
-        (base32 "0j0f2vk8czqq58b60g1wjrdh78mj3621cxalrayjai9g2n9y3031"))))))
+        (base32 "1qmb5xl929f0hz5rziarg5xb4l4rj1ndkb5pwmzma4vhxr0jqdzz"))))))
 
 ;; All browser inputs below follow tbb-16.0.1-build1 of tor-browser-build.
 ;; Translation commits come from projects/translation/config; Firefox locale

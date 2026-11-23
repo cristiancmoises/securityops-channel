@@ -87,7 +87,7 @@ substitute cache.
 | `terminals` | `go-github-com-emmansun-base64` | `go-github-com-emmansun-base64` | 0.11.0 | x86_64-linux |
 | `terminals` | `go-github-com-kovidgoyal-go-shm-v2` | `go-github-com-kovidgoyal-go-shm-v2` | 2.0.1 | x86_64-linux |
 | `terminals` | `go-github-com-sgtdi-fswatcher` | `go-github-com-sgtdi-fswatcher` | 1.3.0 | x86_64-linux |
-| `browsers` | `google-chrome-stable` | `google-chrome-stable` | 157.0.8103.78-1 | x86_64-linux |
+| `browsers` | `google-chrome-stable` | `google-chrome-stable` | 158.0.8127.36-1 | x86_64-linux |
 | `gridcraft` | `gridcraft` | `gridcraft` | 0.7.0 | x86_64-linux |
 | `xsearch` | `guix-xsearch` | `guix-xsearch` | 2.3-0.1af46e0 | x86_64-linux |
 | `applications` | `guixvis` | `guixvis` | 0.10.0 | x86_64-linux |
@@ -96,7 +96,7 @@ substitute cache.
 | `icp-brasil` | `icp-brasil-roots` | `icp-brasil-roots` | 2026.10.05 | x86_64-linux |
 | `utils` | `keepassxc` | `keepassxc` | 2.8.0 | x86_64-linux |
 | `security` | `kismet` | `kismet` | 2026.10.R1 | x86_64-linux |
-| `terminals` | `kitty` | `kitty` | 0.50.0 | x86_64-linux |
+| `terminals` | `kitty` | `kitty` | 0.51.0 | x86_64-linux |
 | `einvoicing` | `kosit-validator` | `kosit-validator` | 1.6.3 | x86_64-linux |
 | `webpki` | `lacuna-webpki` | `lacuna-webpki` | 2.16.0 | x86_64-linux |
 | `utils` | `lf` | `lf` | 42 | x86_64-linux |
@@ -148,7 +148,7 @@ substitute cache.
 | `games` | `steam` | `steam` | 1.0.0.87 | x86_64-linux |
 | `river` | `swaybg-latest` | `swaybg` | 1.2.2 | x86_64-linux |
 | `river` | `swaylock-latest` | `swaylock` | 1.8.6 | x86_64-linux |
-| `tor` | `tor` | `tor` | 0.4.9.16 | x86_64-linux |
+| `tor` | `tor` | `tor` | 0.4.9.17 | x86_64-linux |
 | `applications` | `torando-gui` | `torando-gui` | 1.4.1 | x86_64-linux |
 | `tor` | `torbrowser-assets` | `torbrowser-assets` | 16.0.1 | x86_64-linux |
 | `tor` | `torbrowser` | `torbrowser` | 16.0.1 | x86_64-linux |
@@ -189,7 +189,7 @@ substitute cache.
 | `xlibre` | `xlibre-input-vmmouse` | `xlibre-input-vmmouse` | 25.0.0 | x86_64-linux |
 | `xlibre` | `xlibre-input-void` | `xlibre-input-void` | 25.0.0 | x86_64-linux |
 | `xlibre` | `xlibre-input-wacom` | `xlibre-input-wacom` | 25.0.0 | x86_64-linux |
-| `xlibre` | `xlibre-server` | `xlibre-server` | 25.2.3 | x86_64-linux |
+| `xlibre` | `xlibre-server` | `xlibre-server` | 25.2.4-rc1 | x86_64-linux |
 | `xlibre` | `xlibre-video-amdgpu` | `xlibre-video-amdgpu` | 25.1.2 | x86_64-linux |
 | `xlibre` | `xlibre-video-apm` | `xlibre-video-apm` | 25.0.0 | x86_64-linux |
 | `xlibre` | `xlibre-video-ark` | `xlibre-video-ark` | 25.0.0 | x86_64-linux |
@@ -346,21 +346,22 @@ produce new store paths while older substitutes remain available. The
 outputs whose narinfo and NAR routes are checked again at each refresh; these
 outputs may not match the current channel revision.
 
-Current stable recipe versions refreshed on 2026-11-11 are listed below. This
-table describes the channel revision; use the farm for live build and public
-substitute status.
+Selected recipe versions are listed below. This table describes the channel
+revision, including the XLibre release candidate. Use the farm for live build
+and public substitute status.
 
 | Recipe | Version |
 |---|---|
 | PipeWire | 1.6.11 |
 | Arelle | 2.47.4 |
 | sdb | 2.6.2 |
-| Tor | 0.4.9.16 |
+| Tor | 0.4.9.17 |
 | Tor Browser | 16.0.1 |
 | yt-dlp | 2026.10.26 |
 | OpenShot | 4.1.1 |
-| XLibre Server | 25.2.3 |
-| Google Chrome | 157.0.8103.78-1 |
+| Kitty | 0.51.0 |
+| XLibre Server | 25.2.4-rc1 |
+| Google Chrome | 158.0.8127.36-1 |
 | Ungoogled Chromium | 156.0.8078.79-1 |
 | Zabbix | 7.4.16 |
 | AusweisApp | 2.6.1 |
