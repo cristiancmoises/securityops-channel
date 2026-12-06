@@ -6,6 +6,13 @@ tag rather than SemVer of the code.
 
 ## [Unreleased]
 
+### Changed — upstream package versions (2026-12-06)
+
+- Updated kitty to 0.51.1, Tor to 0.4.9.18, Glances to 5.0.0, sdb to
+  2.6.4 and age to 1.4.0, with refreshed source hashes.
+- Glances and age are minor/major release changes; review their upstream
+  release notes before replacing an existing service or workflow.
+
 ### Changed — stable package refresh (2026-11-01)
 
 - Updated PipeWire 1.6.11, Arelle 2.47.4, sdb 2.6.2, Tor 0.4.9.15,

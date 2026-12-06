@@ -233,7 +233,7 @@ loading shared libraries and dispatching into them at runtime.")
 (define-public kitty
   (package
     (inherit gnu:kitty)
-    (version "0.51.0")
+    (version "0.51.1")
     (source
      (origin
        (inherit (package-source gnu:kitty))
@@ -242,7 +242,7 @@ loading shared libraries and dispatching into them at runtime.")
              (commit (string-append "v" version))))
        (file-name (git-file-name (package-name gnu:kitty) version))
        (sha256
-        (base32 "0v51b49mc9mc8ljsp356lhk7fz23z439mxn6pjnvk6yvvrjg3n16"))))
+        (base32 "0l4270xafajxy4mf0rbxgp159bz6vp3w0gn6xw49a02wz1yjb14a"))))
     ;; kitty's tests need a real environment the build sandbox lacks
     ;; (kitty_tests/dnd_kitten imports the display-only graphics module Guix
     ;; strips; the Go TestMachineId needs /etc/machine-id).  The release is

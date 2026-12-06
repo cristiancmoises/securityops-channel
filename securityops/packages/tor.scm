@@ -35,14 +35,14 @@
 (define-public tor
   (package
     (inherit tor:tor)
-    (version "0.4.9.17")
+    (version "0.4.9.18")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://dist.torproject.org/tor-" version
                            ".tar.gz"))
        (sha256
-        (base32 "1qmb5xl929f0hz5rziarg5xb4l4rj1ndkb5pwmzma4vhxr0jqdzz"))))))
+        (base32 "0nfwdicgvqzvs60nw72b31jjqbsrhrjn1lf9wa1qgpgsp7ij20yl"))))))
 
 ;; All browser inputs below follow tbb-16.0.1-build1 of tor-browser-build.
 ;; Translation commits come from projects/translation/config; Firefox locale

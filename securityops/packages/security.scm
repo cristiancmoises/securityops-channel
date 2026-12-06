@@ -120,7 +120,7 @@
 (define-public sdb
   (package
     (inherit db:sdb)
-    (version "2.6.2")
+    (version "2.6.4")
     (source
      (origin
        (inherit (package-source db:sdb))
@@ -129,7 +129,7 @@
              (commit version)))
        (file-name (git-file-name "sdb" version))
        (sha256
-        (base32 "0zavmpl2jv0plwls03r9mf98z9rvlh71cpipynikiid9ylqybgbh"))))
+        (base32 "1clifj0k00w95529szfbjhra7j7pnmlgyrgrbxjz208r521z1n6b"))))
     (arguments
      (substitute-keyword-arguments (package-arguments db:sdb)
        ;; sdb 2.6.x builds a shared libsdb and links the sdb binary against
@@ -298,7 +298,7 @@
 (define-public age
   (package
     (inherit gc:age)
-    (version "1.3.2")
+    (version "1.4.0")
     (arguments
      (substitute-keyword-arguments (package-arguments gc:age)
        ((#:build-flags _)
@@ -311,7 +311,7 @@
              (url "https://github.com/FiloSottile/age")
              (commit (string-append "v" version))))
        (sha256
-        (base32 "0l16fsd6zbqngpwxxxm531nxy1073wdgyg97jlg1qnyaig758m83"))))))
+        (base32 "1l1al4hxfmc9c1yyjciif1pnxp0m6v4bicyf3nym2njmv16ina4y"))))))
 
 ;;; System auditing / hardening — bumped ahead of Guix: 3.1.1 -> 3.1.7 (latest).
 ;;; Lynis is a pure-shell auditing tool; inherit Guix's package and override only
