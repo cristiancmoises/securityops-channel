@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RECIPE = ROOT / "securityops/packages/zupt.scm"
+PINNED_TREE = "zupt-a24aa335ab7ef6d35024a894615a40b8a6c0149c/"
 
 
 def archive_base32(path):
@@ -61,11 +62,11 @@ class ZuptPromptPatchTests(unittest.TestCase):
         self.assertNotIn("zupt-password-entry-test-race.patch", recipe)
         self.assertNotIn("fix-password-test-race", recipe)
         with tarfile.open(self.archive, "r:gz") as archive:
-            path = "zupt-5.2.10/tests/test_password_tty_signal.sh"
+            path = PINNED_TREE + "tests/test_password_tty_signal.sh"
             member = required_member(archive, path)
             self.assertTrue(member.isfile() and member.mode & 0o111)
             self.assertNotIn(
-                "zupt-5.2.10/tests/test_password_prompt_signal.sh", archive.getnames()
+                PINNED_TREE + "tests/test_password_prompt_signal.sh", archive.getnames()
             )
             stream = archive.extractfile(member)
             assert stream is not None
@@ -81,12 +82,11 @@ class ZuptPromptPatchTests(unittest.TestCase):
 
     def test_guix_fixture_patch_paths_exist_in_the_actual_source(self):
         paths = set(re.findall(r'"(tests/[^"\n]+\.sh)"', RECIPE.read_text()))
-        self.assertIn("tests/test_static_analysis_harness.sh", paths)
-        self.assertIn("tests/test_atomic_archive_output_probe.sh", paths)
+        self.assertIn("tests/test_rust_gui_install.sh", paths)
         with tarfile.open(self.archive, "r:gz") as archive:
             for path in paths:
                 with self.subTest(path=path):
-                    required_member(archive, "zupt-5.2.10/" + path)
+                    required_member(archive, PINNED_TREE + path)
 
 
 if __name__ == "__main__":

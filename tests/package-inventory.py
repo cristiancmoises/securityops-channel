@@ -6,8 +6,8 @@ Run from the checkout: python3 tests/package-inventory.py
 import subprocess
 
 expected = {
-    ("zupt", "zupt", "5.2.10"),
-    ("zupt", "zupt-gui", "5.2.10"),
+    ("zupt", "zupt", "5.2.11"),
+    ("zupt", "zupt-gui", "5.2.11"),
     ("evelin", "evelin-bin", "4.4.0"),
     ("turborec", "turborec", "3.10.4"),
     ("turborec", "turborec-nvidia-new-feature", "3.10.4"),

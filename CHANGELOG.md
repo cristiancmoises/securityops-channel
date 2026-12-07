@@ -6,6 +6,14 @@ tag rather than SemVer of the code.
 
 ## [Unreleased]
 
+### Changed — ZUPT 5.2.11 (2026-12-07)
+
+- Build `zupt` and `zupt-gui` from the signed v5.2.11 source revision with
+  offline Cargo builds and packaged CLI/Qt tests.
+- New encrypted archives use format 1.7. Use ZUPT 5.2.11 or newer to read
+  them; format 1.6 plaintext and supported older encrypted backups remain
+  readable. New native hybrid keys use ML-KEM-1024 + X25519.
+
 ### Changed — upstream package versions (2026-12-06)
 
 - Updated kitty to 0.51.1, Tor to 0.4.9.18, Glances to 5.0.0, sdb to

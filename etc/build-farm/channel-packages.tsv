@@ -195,5 +195,5 @@ zabbix	zabbix-sender	zabbix-sender	7.4.16	https://www.zabbix.com/
 zabbix	zabbix-server	zabbix-server	7.4.16	https://www.zabbix.com/
 zabbix	zabbix-web-service	zabbix-web-service	7.4.16	https://www.zabbix.com/
 zen	zen-browser-bin	zen-browser-bin	1.23.4b	https://zen-browser.app/
-applications	zupt-gui	zupt-gui	5.2.10	https://github.com/cristiancmoises/zupt
-applications	zupt	zupt	5.2.10	https://github.com/cristiancmoises/zupt
+applications	zupt-gui	zupt-gui	5.2.11	https://github.com/cristiancmoises/zupt
+applications	zupt	zupt	5.2.11	https://github.com/cristiancmoises/zupt
