@@ -31,9 +31,9 @@ WordCraft. As versões exatas aparecem no catálogo abaixo.
 
 Esta tabela abrange todas as definições de pacote exportadas pelo canal. Os
 três drivers marcados `Outro alvo` são mantidos para ARM, i686 ou PowerPC; a
-build farm `x86_64-linux` avalia atualmente os outros 198 alvos.
+build farm `x86_64-linux` avalia atualmente os outros 199 alvos.
 
-Os 198 exports suportados definem 215 saídas no store, incluindo `debug`, `doc`,
+Os 199 exports suportados definem 216 saídas no store, incluindo `debug`, `doc`,
 `src` e `schema`. O publicador considera cada saída separadamente após um build
 bem-sucedido e a revisão exata de sua closure. O painel conta a saída principal
 de cada export; o Guix também pode solicitar as saídas adicionais ao cache de
@@ -43,7 +43,7 @@ substitutos.
 
 | Módulo | Export Guix | Pacote | Versão | Build farm |
 |---|---|---|---|---|
-| `security` | `age` | `age` | 1.3.2 | x86_64-linux |
+| `security` | `age` | `age` | 1.4.0 | x86_64-linux |
 | `security` | `aircrack-ng` | `aircrack-ng` | 1.7 | x86_64-linux |
 | `terminals` | `alacritty` | `alacritty` | 0.17.0 | x86_64-linux |
 | `arduino` | `arduino-ide` | `arduino-ide` | 2.3.10 | x86_64-linux |
@@ -82,7 +82,7 @@ substitutos.
 | `security` | `fping` | `fping` | 5.5 | x86_64-linux |
 | `river` | `fuzzel-latest` | `fuzzel` | 1.15.0 | x86_64-linux |
 | `xmonad` | `ghc-xmonad-contrib` | `ghc-xmonad-contrib` | 0.18.2 | x86_64-linux |
-| `monitoring` | `glances` | `glances` | 4.5.9 | x86_64-linux |
+| `monitoring` | `glances` | `glances` | 5.0.0 | x86_64-linux |
 | `terminals` | `go-github-com-ebitengine-purego` | `go-github-com-ebitengine-purego` | 0.11.3 | x86_64-linux |
 | `terminals` | `go-github-com-emmansun-base64` | `go-github-com-emmansun-base64` | 0.11.0 | x86_64-linux |
 | `terminals` | `go-github-com-kovidgoyal-go-shm-v2` | `go-github-com-kovidgoyal-go-shm-v2` | 2.0.1 | x86_64-linux |
@@ -96,7 +96,7 @@ substitutos.
 | `icp-brasil` | `icp-brasil-roots` | `icp-brasil-roots` | 2026.10.05 | x86_64-linux |
 | `utils` | `keepassxc` | `keepassxc` | 2.8.0 | x86_64-linux |
 | `security` | `kismet` | `kismet` | 2026.10.R1 | x86_64-linux |
-| `terminals` | `kitty` | `kitty` | 0.51.0 | x86_64-linux |
+| `terminals` | `kitty` | `kitty` | 0.51.1 | x86_64-linux |
 | `einvoicing` | `kosit-validator` | `kosit-validator` | 1.6.3 | x86_64-linux |
 | `webpki` | `lacuna-webpki` | `lacuna-webpki` | 2.16.0 | x86_64-linux |
 | `utils` | `lf` | `lf` | 42 | x86_64-linux |
@@ -105,7 +105,7 @@ substitutos.
 | `river` | `libevdev-latest` | `libevdev` | 1.14.0 | x86_64-linux |
 | `river` | `libinput-minimal-latest` | `libinput-minimal` | 1.32.0 | x86_64-linux |
 | `electronics` | `libngspice` | `libngspice` | 47 | x86_64-linux |
-| `browsers` | `librewolf` | `librewolf` | 160.0-1 | x86_64-linux |
+| `browsers` | `librewolf` | `librewolf` | 161.0-1 | x86_64-linux |
 | `river` | `libxkbcommon-latest` | `libxkbcommon` | 1.13.2 | x86_64-linux |
 | `lightcraft` | `lightcraft` | `lightcraft` | 0.8.0 | x86_64-linux |
 | `linux-libre-7-2-11` | `linux-libre-7.2.11` | `linux-libre` | 7.2.11 | x86_64-linux |
@@ -141,14 +141,14 @@ substitutos.
 | `security` | `rizin` | `rizin` | 0.9.1 | x86_64-linux |
 | `remote-desktop` | `rustdesk-server` | `rustdesk-server` | 1.1.16 | x86_64-linux |
 | `remote-desktop` | `rustdesk` | `rustdesk` | 1.5.3 | x86_64-linux |
-| `security` | `sdb` | `sdb` | 2.6.2 | x86_64-linux |
+| `security` | `sdb` | `sdb` | 2.6.4 | x86_64-linux |
 | `terminals` | `shader-slang-bin` | `shader-slang-bin` | 2026.20 | x86_64-linux |
 | `soundcraft` | `soundcraft` | `soundcraft` | 0.5.0 | x86_64-linux |
 | `nvidia` | `steam-nvidia-new-feature` | `steam` | 1.0.0.87 | x86_64-linux |
 | `games` | `steam` | `steam` | 1.0.0.87 | x86_64-linux |
 | `river` | `swaybg-latest` | `swaybg` | 1.2.2 | x86_64-linux |
 | `river` | `swaylock-latest` | `swaylock` | 1.8.6 | x86_64-linux |
-| `tor` | `tor` | `tor` | 0.4.9.17 | x86_64-linux |
+| `tor` | `tor` | `tor` | 0.4.9.18 | x86_64-linux |
 | `applications` | `torando-gui` | `torando-gui` | 1.4.1 | x86_64-linux |
 | `tor` | `torbrowser-assets` | `torbrowser-assets` | 16.0.1 | x86_64-linux |
 | `tor` | `torbrowser` | `torbrowser` | 16.0.1 | x86_64-linux |
@@ -241,6 +241,7 @@ substitutos.
 | `zabbix` | `zabbix-sender` | `zabbix-sender` | 7.4.16 | x86_64-linux |
 | `zabbix` | `zabbix-server` | `zabbix-server` | 7.4.16 | x86_64-linux |
 | `zabbix` | `zabbix-web-service` | `zabbix-web-service` | 7.4.16 | x86_64-linux |
+| `zaproxy` | `zaproxy` | `zaproxy` | 2.17.1 | x86_64-linux |
 | `zen` | `zen-browser-bin` | `zen-browser-bin` | 1.23.4b | x86_64-linux |
 | `applications` | `zupt-gui` | `zupt-gui` | 5.2.11 | x86_64-linux |
 | `applications` | `zupt` | `zupt` | 5.2.11 | x86_64-linux |
@@ -357,8 +358,8 @@ acompanhar o build e a disponibilidade pública dos substitutos.
 |---|---|
 | PipeWire | 1.6.11 |
 | Arelle | 2.47.4 |
-| sdb | 2.6.2 |
-| Tor | 0.4.9.17 |
+| sdb | 2.6.4 |
+| Tor | 0.4.9.18 |
 | Tor Browser | 16.0.1 |
 | yt-dlp | 2026.10.26 |
 | OpenShot | 4.1.1 |

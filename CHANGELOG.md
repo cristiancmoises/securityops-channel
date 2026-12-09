@@ -6,6 +6,13 @@ tag rather than SemVer of the code.
 
 ## [Unreleased]
 
+### Added — ZAP 2.17.1 (2026-12-09)
+
+- New `zaproxy` package: the official ZAP 2.17.1 Linux release (SHA-256
+  checked against upstream `ZapVersions.xml`), started by upstream `zap.sh`
+  with OpenJDK 21. Provides `zaproxy`, `zap` and a desktop entry; add-ons
+  installed at run time go to `~/.ZAP`.
+
 ### Changed — ZUPT 5.2.11 (2026-12-07)
 
 - Build `zupt` and `zupt-gui` from the signed v5.2.11 source revision with

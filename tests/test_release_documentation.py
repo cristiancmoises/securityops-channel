@@ -6,13 +6,13 @@ ROOT = Path(__file__).resolve().parents[1]
 CURRENT_RELEASES = (
     ("PipeWire", "1.6.11"),
     ("Arelle", "2.47.4"),
-    ("sdb", "2.6.2"),
-    ("Tor", "0.4.9.16"),
+    ("sdb", "2.6.4"),
+    ("Tor", "0.4.9.18"),
     ("Tor Browser", "16.0.1"),
     ("yt-dlp", "2026.10.26"),
     ("OpenShot", "4.1.1"),
-    ("XLibre Server", "25.2.3"),
-    ("Google Chrome", "157.0.8103.78-1"),
+    ("XLibre Server", "25.2.4-rc1"),
+    ("Google Chrome", "158.0.8127.36-1"),
     ("Ungoogled Chromium", "156.0.8078.79-1"),
     ("Zabbix", "7.4.16"),
     ("AusweisApp", "2.6.1"),
@@ -42,7 +42,7 @@ class ReleaseDocumentationTests(unittest.TestCase):
             module, export, package, version, _home_page = fields
             inventory.append((module, export, package, version))
 
-        self.assertEqual(len(inventory), 199)
+        self.assertEqual(len(inventory), 202)
         self.assertEqual(len({row[1] for row in inventory}), len(inventory))
 
         for name in ("README.md", "README.pt-BR.md"):
