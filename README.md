@@ -21,7 +21,8 @@ here. This channel simply wouldn't exist without that work.
 ## Security and productivity highlights
 
 The channel includes Burp Suite 2026.10.1 for HTTP interception and application
-testing, and Maltego 4.14.0 for link analysis and investigation workflows.
+testing, ZAP 2.17.1 (`zaproxy`) for web application security testing, and
+Maltego 4.14.0 for link analysis and investigation workflows.
 Those security packages are accompanied by a complete ArtCraft productivity
 suite: CADCraft, DeckCraft, DesignCraft, EffectCraft, FigCraft, FilmCraft,
 GridCraft, LightCraft, PdfCraft, PhotoCraft, SoundCraft, VectorCraft and
@@ -361,6 +362,7 @@ and public substitute status.
 | sdb | 2.6.4 |
 | Tor | 0.4.9.18 |
 | Tor Browser | 16.0.1 |
+| [ZAP (Zed Attack Proxy)](https://www.zaproxy.org/) (`zaproxy`) | 2.17.1 |
 | yt-dlp | 2026.10.26 |
 | OpenShot | 4.1.1 |
 | Kitty | 0.51.0 |
@@ -428,6 +430,7 @@ cannot be promised an immediate update.
 | `guixvis` | `(securityops packages guixvis)` |
 | `matlivre` | `(securityops packages matlivre)` |
 | `emacs-matlibre` | `(securityops packages matlivre)` |
+| `zaproxy` | `(securityops packages zaproxy)` |
 | `moneyprinterturbo` | `(securityops packages moneyprinterturbo)` |
 | `esquema` | `(securityops packages esquema)` |
 | `whatsappel` | `(securityops packages whatsappel)` |

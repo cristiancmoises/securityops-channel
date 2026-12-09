@@ -21,7 +21,8 @@ Este canal simplesmente não existiria sem esse trabalho.
 ## Destaques de segurança e produtividade
 
 O canal inclui Burp Suite 2026.10.1 para interceptação HTTP e testes de
-aplicações, além de Maltego 4.14.0 para análise de vínculos e investigações.
+aplicações, ZAP 2.17.1 (`zaproxy`) para testes de segurança em aplicações web
+e Maltego 4.14.0 para análise de vínculos e investigações.
 Essas ferramentas de segurança acompanham a suíte completa de produtividade
 ArtCraft: CADCraft, DeckCraft, DesignCraft, EffectCraft, FigCraft, FilmCraft,
 GridCraft, LightCraft, PdfCraft, PhotoCraft, SoundCraft, VectorCraft e
@@ -361,6 +362,7 @@ acompanhar o build e a disponibilidade pública dos substitutos.
 | sdb | 2.6.4 |
 | Tor | 0.4.9.18 |
 | Tor Browser | 16.0.1 |
+| [ZAP (Zed Attack Proxy)](https://www.zaproxy.org/) (`zaproxy`) | 2.17.1 |
 | yt-dlp | 2026.10.26 |
 | OpenShot | 4.1.1 |
 | Kitty | 0.51.0 |
@@ -420,12 +422,13 @@ tem seu próprio ciclo de atualização; [toys.whereis.social](https://toys.wher
 é um serviço externo e não há garantia de atualização imediata. Consulte o
 [inventário dos projetos](README.md#applications) para os módulos de cada pacote.
 
-MatLivre e sua integração com o Emacs usam o mesmo módulo:
+Alguns módulos de aplicativos:
 
 | Pacote Guix | Módulo da receita |
 |---|---|
 | `matlivre` | `(securityops packages matlivre)` |
 | `emacs-matlibre` | `(securityops packages matlivre)` |
+| `zaproxy` | `(securityops packages zaproxy)` |
 
 ### Zen Browser
 
