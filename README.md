@@ -141,7 +141,8 @@ drivers marked `Other target` are retained for ARM, i686 or PowerPC; the
 | `river` | `swaybg-latest` | `swaybg` | 1.2.2 | x86_64-linux |
 | `river` | `swaylock-latest` | `swaylock` | 1.8.6 | x86_64-linux |
 | `tor` | `tor` | `tor` | 0.4.9.16 | x86_64-linux |
-| `applications` | `torando-gui` | `torando-gui` | 1.4.1 | x86_64-linux |
+| `applications` | `torando-gui` | `torando-gui` | 1.4.1-1 | x86_64-linux |
+| `torando` | `torando` | `torando` | 2.0.2 | x86_64-linux |
 | `tor` | `torbrowser-assets` | `torbrowser-assets` | 16.0.1 | x86_64-linux |
 | `tor` | `torbrowser` | `torbrowser` | 16.0.1 | x86_64-linux |
 | `applications` | `turborec-nvidia-new-feature` | `turborec-nvidia-new-feature` | 3.10.4 | x86_64-linux |
@@ -385,6 +386,7 @@ cannot be promised an immediate update.
 | `evelin-bin` | `(securityops packages evelin)` |
 | `btp` | `(securityops packages btp)` |
 | `mirim` | `(securityops packages mirim)` |
+| `torando` | `(securityops packages torando)` |
 | `torando-gui` | `(securityops packages torando-gui)` |
 | `zupt`, `zupt-gui` | `(securityops packages zupt)` |
 | `turborec`, `turborec-nvidia-new-feature` | `(securityops packages turborec)` |
@@ -587,3 +589,6 @@ guix git authenticate 1662809a25bf267088b0c066eed8992bd52da8d7 \
 
 Channel code is GPL-3.0-or-later; see [LICENSE](LICENSE).
 Packaged programs retain their own licenses. See [LICENSING.md](LICENSING.md).
+
+See [Torando on Guix](docs/torando.md) for CLI routing, GUI service updates
+and the CA-bundle correction in `torando-gui` 1.4.1-1.

@@ -1,5 +1,6 @@
 """The farm inventory follows channel exports and exact System/Home targets."""
 
+import hashlib
 import importlib.util
 import json
 import subprocess
@@ -253,21 +254,22 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("(overload-threshold #f)", machine)
         self.assertIn("(parallel-builds 1)", machine)
 
-    def test_offload_uses_the_stable_ct126_service_address(self):
+    def test_lxc_daemon_limits_build_parallelism(self):
+        daemon = (ROOT / "etc/build-farm/guix-daemon.conf").read_text()
+        self.assertIn("--max-jobs=1 --cores=2", daemon)
+        self.assertIn("MemoryHigh=11G", daemon)
+        self.assertIn("MemoryMax=12G", daemon)
+
+    def test_offload_renders_a_private_host_from_local_configuration(self):
         machine = (ROOT / "etc/build-farm/offload/machines-ct126.scm").read_text()
         setup = (ROOT / "etc/build-farm/offload/setup-workstation.sh").read_text()
-        self.assertIn('"192.168.1.126"', machine)
-        self.assertNotIn('"192.168.1.26"', machine)
-        self.assertIn(
-            "machine_source=/home/berkeley/securityops-channel/etc/build-farm/offload/machines-ct126.scm",
-            setup,
-        )
+        self.assertIn('(name "ct126.invalid")', machine)
+        self.assertIn("SECURITYOPS_CT126_HOST", setup)
+        self.assertIn("machine_rendered", setup)
+        template_digest = hashlib.sha256(machine.encode()).hexdigest()
+        self.assertIn(template_digest, setup)
         self.assertIn(
             "ff51ae5a0ef9ba646b2acd78257ef498b6773c12ed047c348d6903cdcbdbbbcd",
-            setup,
-        )
-        self.assertIn(
-            "374434ac7a3cb8d72dc45ed6a1d73a6ba1d663af2c2f782f0e24670102718032",
             setup,
         )
 
@@ -289,12 +291,13 @@ class InventoryTests(unittest.TestCase):
         packages = {(row[2], row[3]) for row in rows}
         self.assertIn(("wazuh-agent", "4.14.10"), packages)
         self.assertIn(("nmap", "7.993"), packages)
-        self.assertIn(("glances", "4.5.9"), packages)
+        self.assertIn(("glances", "5.0.0"), packages)
+        self.assertIn(("zaproxy", "2.17.1"), packages)
         self.assertIn(("arelle", "2.47.4"), packages)
         self.assertIn(("go-github-com-emmansun-base64", "0.11.0"), packages)
         self.assertIn(("go-github-com-ebitengine-purego", "0.11.3"), packages)
         self.assertIn(("zabbix-server", "7.4.16"), packages)
-        self.assertIn(("zupt", "5.2.9"), packages)
+        self.assertIn(("zupt", "5.2.11"), packages)
 
     def test_release_catalog_matches_live_channel_exports(self):
         result = subprocess.run(

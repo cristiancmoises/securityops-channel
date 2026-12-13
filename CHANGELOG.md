@@ -6,6 +6,18 @@ tag rather than SemVer of the code.
 
 ## [Unreleased]
 
+### Torando CLI and GUI certificates (2026-12-13)
+
+- Keep the GUI control token out of daemon startup and service logs.
+- Add `torando` 2.0.2 with pinned runtime tools and redirected-loopback
+  acceptance when NAT retains the original output interface.
+- Route GUI loopback DNS to Tor, restrict listener exceptions and use Shepherd
+  controls on Guix.
+- Package `torando-gui` 1.4.1-1 with a Mozilla CA bundle and bytecode writes
+  disabled for privileged-daemon execution.
+- Use verified ZUPT source snapshots and document service updates and the
+  installed-daemon TLS regression check in `docs/torando.md`.
+
 ### Changed — stable package refresh (2026-11-01)
 
 - Updated PipeWire 1.6.11, Arelle 2.47.4, sdb 2.6.2, Tor 0.4.9.15,
