@@ -9,7 +9,7 @@
     (btp btp "btp" "0.7" applications)
     (mirim mirim "mirim" "1.1.1" applications)
     (torando torando "torando" "2.0.2" #f)
-    (torando-gui torando-gui "torando-gui" "1.4.1-1" applications)
+    (torando-gui torando-gui "torando-gui" "1.4.2" applications)
     (zupt zupt "zupt" "5.2.9" applications)
     (zupt zupt-gui "zupt-gui" "5.2.9" applications)
     (turborec turborec "turborec" "3.10.4" applications)

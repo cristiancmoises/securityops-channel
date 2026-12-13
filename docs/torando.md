@@ -39,7 +39,7 @@ Disconnect before upgrading an active GUI session. Its Linux rules now also
 redirect DNS before the loopback exemption and restrict listener exceptions
 to loopback destinations. Disconnect removes the older listener exceptions.
 
-`torando-gui` 1.4.1-1 supplies the Mozilla certificate bundle from `nss-certs`
+`torando-gui` 1.4.2 supplies the Mozilla certificate bundle from `nss-certs`
 to both launchers through `SSL_CERT_FILE`. The daemon can authenticate HTTPS
 exit checks when started by Shepherd independently of the login environment.
 Certificate chain and hostname verification remain enabled. Both launchers
@@ -62,7 +62,7 @@ The build farm discovers both exported packages through
 For an installed GUI package, run the daemon TLS regression check with:
 
 ```sh
-python3 tests/torando-guix-runtime.py /gnu/store/…-torando-gui-1.4.1-1
+python3 tests/torando-guix-runtime.py /gnu/store/…-torando-gui-1.4.2
 ```
 
 The check starts the installed daemon launcher with an isolated environment
@@ -70,3 +70,10 @@ and inspects its Python TLS context before the daemon opens listeners. It
 requires a readable store CA bundle, loaded trust anchors, certificate
 verification and hostname verification. Live connection checks additionally
 require a bootstrapped Tor service and reachable exit-verification endpoint.
+
+Upstream 1.4.2 also adds Arch `.pkg.tar.zst` and native macOS `.pkg` and
+`.dmg` downloads. For upstream package downloads, consult the release pages on
+[GitHub](https://github.com/cristiancmoises/torando-gui/releases),
+[Codeberg](https://codeberg.org/berkeley/torando-gui/releases) and
+[SecurityOps](https://git.securityops.com.br/cristiancmoises/torando-gui/releases).
+Follow the upstream README for each platform's installation prerequisites.

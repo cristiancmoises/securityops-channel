@@ -141,7 +141,7 @@ drivers marked `Other target` are retained for ARM, i686 or PowerPC; the
 | `river` | `swaybg-latest` | `swaybg` | 1.2.2 | x86_64-linux |
 | `river` | `swaylock-latest` | `swaylock` | 1.8.6 | x86_64-linux |
 | `tor` | `tor` | `tor` | 0.4.9.16 | x86_64-linux |
-| `applications` | `torando-gui` | `torando-gui` | 1.4.1-1 | x86_64-linux |
+| `applications` | `torando-gui` | `torando-gui` | 1.4.2 | x86_64-linux |
 | `torando` | `torando` | `torando` | 2.0.2 | x86_64-linux |
 | `tor` | `torbrowser-assets` | `torbrowser-assets` | 16.0.1 | x86_64-linux |
 | `tor` | `torbrowser` | `torbrowser` | 16.0.1 | x86_64-linux |
@@ -591,4 +591,4 @@ Channel code is GPL-3.0-or-later; see [LICENSE](LICENSE).
 Packaged programs retain their own licenses. See [LICENSING.md](LICENSING.md).
 
 See [Torando on Guix](docs/torando.md) for CLI routing, GUI service updates
-and the CA-bundle correction in `torando-gui` 1.4.1-1.
+and the CA-bundle correction in `torando-gui` 1.4.2.

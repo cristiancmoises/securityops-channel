@@ -141,7 +141,7 @@ build farm `x86_64-linux` avalia atualmente os outros 196 alvos.
 | `river` | `swaybg-latest` | `swaybg` | 1.2.2 | x86_64-linux |
 | `river` | `swaylock-latest` | `swaylock` | 1.8.6 | x86_64-linux |
 | `tor` | `tor` | `tor` | 0.4.9.16 | x86_64-linux |
-| `applications` | `torando-gui` | `torando-gui` | 1.4.1-1 | x86_64-linux |
+| `applications` | `torando-gui` | `torando-gui` | 1.4.2 | x86_64-linux |
 | `torando` | `torando` | `torando` | 2.0.2 | x86_64-linux |
 | `tor` | `torbrowser-assets` | `torbrowser-assets` | 16.0.1 | x86_64-linux |
 | `tor` | `torbrowser` | `torbrowser` | 16.0.1 | x86_64-linux |
@@ -568,4 +568,4 @@ Código do canal: GPL-3.0-or-later; consulte [LICENSE](LICENSE).
 Cada programa mantém sua própria licença. Veja [LICENSING.pt-BR.md](LICENSING.pt-BR.md).
 
 O [guia do Torando](docs/torando.md) descreve a instalação do CLI 2.0.2,
-a atualização do serviço da GUI 1.4.1-1 e a correção dos certificados CA.
+a atualização do serviço da GUI 1.4.2 e a correção dos certificados CA.

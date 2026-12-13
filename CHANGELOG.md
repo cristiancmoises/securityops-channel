@@ -6,6 +6,13 @@ tag rather than SemVer of the code.
 
 ## [Unreleased]
 
+### Torando-Gui 1.4.2 (2026-12-13)
+
+- Update the Guix package and inventories to the upstream 1.4.2 ZUPT source
+  snapshot, retaining the CA bundle, DNS routing and Shepherd corrections.
+- Refresh installation examples and document the upstream Arch, macOS PKG
+  and DMG downloads.
+
 ### Torando CLI and GUI certificates (2026-12-13)
 
 - Keep the GUI control token out of daemon startup and service logs.

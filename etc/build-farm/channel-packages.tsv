@@ -102,7 +102,7 @@ games	steam	steam	1.0.0.87	https://store.steampowered.com
 river	swaybg-latest	swaybg	1.2.2	https://github.com/swaywm/swaybg
 river	swaylock-latest	swaylock	1.8.6	https://github.com/swaywm/swaylock
 tor	tor	tor	0.4.9.16	https://www.torproject.org/
-applications	torando-gui	torando-gui	1.4.1-1	https://codeberg.org/berkeley/torando-gui
+applications	torando-gui	torando-gui	1.4.2	https://codeberg.org/berkeley/torando-gui
 torando	torando	torando	2.0.2	https://codeberg.org/berkeley/torando
 tor	torbrowser-assets	torbrowser-assets	16.0.1	https://www.torproject.org
 tor	torbrowser	torbrowser	16.0.1	https://www.torproject.org

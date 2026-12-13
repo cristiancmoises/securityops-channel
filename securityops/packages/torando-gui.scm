@@ -17,7 +17,7 @@
 ;;; egress through Tor (transparent proxy + killswitch), automating the upstream
 ;;; torando iptables rules plus torrc/resolv.conf management.  Pure-Python
 ;;; (stdlib only), so it is built FROM SOURCE with copy-build-system — no
-;;; compile, no patchelf.  Source is the vendored 1.4.1 release snapshot
+;;; compile, no patchelf.  Source is the vendored 1.4.2 release snapshot
 ;;; (vendored to keep the channel self-contained / buildable offline).  The two FHS shims call a
 ;;; bare `python3' and assume /usr/lib; the wrap-shims phase rewrites them to the
 ;;; store python3 and prepends the store bins of the tools the root daemon execs
@@ -30,8 +30,8 @@
 (define-public torando-gui
   (package
     (name "torando-gui")
-    (version "1.4.1-1")
-    (source (local-file "sources/torando-gui-1.4.1-1-source.zupt"))
+    (version "1.4.2")
+    (source (local-file "sources/torando-gui-1.4.2-source.zupt"))
     (build-system copy-build-system)
     (native-inputs (list zupt))
     (inputs (list python tor iptables e2fsprogs nss-certs coreutils))
@@ -58,7 +58,7 @@
             (lambda* (#:key source #:allow-other-keys)
               (invoke "zupt" "test" source)
               (invoke "zupt" "extract" "-t" "1" "-o" "unpacked" source)
-              (chdir "unpacked/torando-gui-1.4.1")))
+              (chdir "unpacked/torando-gui-1.4.2")))
           ;; No ELF payload (pure Python + /bin/sh shims).
           (delete 'strip)
           (delete 'validate-runpath)
