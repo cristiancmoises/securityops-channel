@@ -20,19 +20,19 @@
   (test-begin "current-package-releases")
   (test-equal "PipeWire stable" "1.6.11"
     (package-version audio:pipewire-latest))
-  (test-equal "Arelle stable" "2.47.4"
+  (test-equal "Arelle stable" "2.48.1"
     (package-version reporting:arelle))
-  (test-equal "Chrome stable" "157.0.8103.78-1"
+  (test-equal "Chrome stable" "159.0.8154.107-1"
     (package-version browsers:google-chrome-stable))
-  (test-equal "portable Chromium stable" "156.0.8078.79-1"
+  (test-equal "portable Chromium stable" "159.0.8154.58-2"
     (package-version chromium:ungoogled-chromium-bin))
   (test-equal "Xwayland stable, not a release candidate" "24.1.14"
     (package-version river:xwayland-latest))
   (test-equal "sdb stable" "2.6.2"
     (package-version security:sdb))
-  (test-equal "Tor stable" "0.4.9.16"
+  (test-equal "Tor stable" "0.4.9.18"
     (package-version tor:tor))
-  (test-equal "Tor Browser stable" "16.0.1"
+  (test-equal "Tor Browser stable" "16.0.4"
     (package-version tor:torbrowser))
   ;; Tor Browser's pinned source bundles ICU 78.3 in intl/icu/source.
   ;; Verify the exact archive and digest rather than looking for a system
@@ -41,14 +41,14 @@
     (test-equal "Tor Browser pins the source with bundled ICU 78.3"
       (string-append
        "https://archive.torproject.org/tor-package-archive/torbrowser/"
-       "16.0.1/src-firefox-tor-browser-153.7.0esr-16.0-1-build2.tar.xz")
+       "16.0.4/src-firefox-tor-browser-153.9.0esr-16.0-1-build2.tar.xz")
       (origin-uri source))
     (test-equal "Tor Browser source digest pins bundled ICU 78.3"
-      "1g1mdqk0nxl2v8pn014ym211fx0l43x4gwrs133aqn8wi5fn91dx"
+      "00imdyb1kc7hrd7ahk85rwvpv6wjf6zlip6sdsaw9ajbcsargpy4"
       (bytevector->nix-base32-string (content-hash-value (origin-hash source))))
     (test-assert "Tor Browser does not claim an unused system ICU input"
       (not (lookup-package-input tor:torbrowser "icu4c"))))
-  (test-equal "Tor Browser assets match" "16.0.1"
+  (test-equal "Tor Browser assets match" "16.0.4"
     (package-version tor:torbrowser-assets))
   (test-equal "yt-dlp stable" "2026.10.26"
     (package-version video:yt-dlp))

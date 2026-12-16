@@ -638,13 +638,13 @@ Tcl/Tk applications, including the Arelle graphical interface.")
 (define arelle-base
   (package
     (name "arelle")
-    (version "2.47.4")
+    (version "2.48.1")
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "arelle_release" version))
        (sha256
-        (base32 "053sqf8san3dbd8gh4c8h36g78zfysprqi223sr7as9a6v0l4giz"))))
+        (base32 "0jd2krbqn0l1ib56gy2mvgqqfb20pzwrq7mq9x1m4aw2whaaq46y"))))
     (build-system pyproject-build-system)
     (native-inputs
      `(("python-setuptools" ,python-setuptools-for-arelle)
@@ -654,9 +654,9 @@ Tcl/Tk applications, including the Arelle graphical interface.")
        ("upstream-tests" ,(origin
                    (method url-fetch)
                    (uri (string-append "https://github.com/Arelle/Arelle/"
-                                       "archive/refs/tags/2.47.4.tar.gz"))
+                                       "archive/refs/tags/2.48.1.tar.gz"))
                    (sha256
-                    (base32 "0a9pazaksyyj2mz0yz47h2nzpd2cf98x7c3z4j7pa4dp771qvfb1"))))))
+                    (base32 "1jl8x09j0cqq1pmv6aq4y91x7sjf2x2pybc3g9rkakgc43h9xaxq"))))))
     (propagated-inputs
      (cons `("python:tk" ,python "tk")
            (map (lambda (package) (list (package-name package) package))
@@ -681,9 +681,9 @@ Tcl/Tk applications, including the Arelle graphical interface.")
           (add-after 'unpack 'unpack-upstream-tests
             (lambda* (#:key inputs #:allow-other-keys)
               (invoke "tar" "xf" (assoc-ref inputs "upstream-tests")
-                      "--strip-components=1" "Arelle-2.47.4/tests/unit_tests"
-                      "Arelle-2.47.4/tests/__init__.py"
-                      "Arelle-2.47.4/conftest.py")))
+                      "--strip-components=1" "Arelle-2.48.1/tests/unit_tests"
+                      "Arelle-2.48.1/tests/__init__.py"
+                      "Arelle-2.48.1/conftest.py")))
           (add-after 'unpack 'replace-native-tktable-payload
             (lambda* (#:key inputs #:allow-other-keys)
               ;; The sdist's existing SOURCES list otherwise omits new data.

@@ -11,21 +11,14 @@
 ;;; inherited because the upstream build phases bake the package `version' into
 ;;; the .deb unpack step — an `(inherit …)' + version override would break the
 ;;; real build.  Changes vs. upstream:
-;;;   * version 2025.8 -> 2026.5, the current non-prerelease desktop release
-;;;     (GitHub release 2026.5, published 2026-09-14; the 2026.5-beta tags are
-;;;     ignored).  Check the official stable release before bumping; a newer
-;;;     GitHub tag may be a beta.
+;;;   * Tracks the stable desktop release. Skip beta and mobile-only tags.
 ;;;   * source is the GitHub release asset: since 2026.5 the release again
 ;;;     carries the desktop .debs (plus detached .asc signatures).  The 2026.4
 ;;;     note claiming GitHub no longer carried them is outdated, and Mullvad's
 ;;;     CDN (cdn.mullvad.net) was measured at ~10 KiB/s and failing from this
 ;;;     host, so the asset URL moved back to GitHub.
 ;;;   * x86_64-only (this host); add the aarch64 variant + hash if needed.
-;;; Hash: `guix hash' on the 115,235,148-byte release asset; its members were
-;;; checked against the unpack/wrapper phases (data.tar.xz, control.tar.xz,
-;;; the opt/Mullvad VPN/ binaries and the usr/ tree).  The 2026.5 deb ships
-;;; icons only up to 512x512 (no 1024x1024), so the desktop icon path below
-;;; uses 512x512.
+;;; The desktop entry uses the 512x512 icon included in the Debian package.
 ;;; Depends on the nonguix channel for `chromium-binary-build-system'.
 
 (define-module (securityops packages vpn)
@@ -38,7 +31,7 @@
   #:use-module (nonguix build-system chromium-binary)
   #:use-module ((guix licenses) #:prefix license:))
 
-(define %mullvad-vpn-desktop-version "2026.5")
+(define %mullvad-vpn-desktop-version "2026.6")
 
 (define-public mullvad-vpn-desktop
   (package
@@ -52,7 +45,7 @@
                            "_amd64.deb"))
        (file-name (string-append name "-" version "-" (%current-system) ".deb"))
        (sha256
-        (base32 "1az751s2wmalff8axc019xf2k70yp4mz18lc1vsrg1aqa82d0sxa"))))
+        (base32 "0k8p12zpx36f5iwnkisml7q6d5mlkm8ql2wdr41yr17jr2vlrm1g"))))
     (build-system chromium-binary-build-system)
     (arguments
      (list
@@ -110,7 +103,7 @@
                   (("^Icon=mullvad-vpn") (string-append "Icon=" icon))
                   (((string-append "^Exec=" old-exe)) (string-append "Exec=" exe))))))
           (replace 'install-license-files
-            ;; The 2026.5 .deb ships its licenses under opt/ and has no
+            ;; The .deb ships its licenses under opt/ and has no
             ;; usr/share/doc/copyright; install them explicitly instead of
             ;; relying on the standard source-directory scan, which cannot
             ;; traverse the build directory's parent in this environment.
