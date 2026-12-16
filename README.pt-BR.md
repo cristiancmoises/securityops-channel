@@ -38,7 +38,7 @@ cobrem ARM, i686 ou PowerPC.
 
 | Módulo | Export Guix | Pacote | Versão | Build farm |
 |---|---|---|---|---|
-| `security` | `age` | `age` | 1.3.2 | x86_64-linux |
+| `security` | `age` | `age` | 1.4.0 | x86_64-linux |
 | `security` | `aircrack-ng` | `aircrack-ng` | 1.7 | x86_64-linux |
 | `terminals` | `alacritty` | `alacritty` | 0.17.0 | x86_64-linux |
 | `arduino` | `arduino-ide` | `arduino-ide` | 2.3.11 | x86_64-linux |
@@ -77,7 +77,7 @@ cobrem ARM, i686 ou PowerPC.
 | `security` | `fping` | `fping` | 5.6 | x86_64-linux |
 | `river` | `fuzzel-latest` | `fuzzel` | 1.15.0 | x86_64-linux |
 | `xmonad` | `ghc-xmonad-contrib` | `ghc-xmonad-contrib` | 0.18.2 | x86_64-linux |
-| `monitoring` | `glances` | `glances` | 4.5.9 | x86_64-linux |
+| `monitoring` | `glances` | `glances` | 5.0.0 | x86_64-linux |
 | `terminals` | `go-github-com-ebitengine-purego` | `go-github-com-ebitengine-purego` | 0.11.3 | x86_64-linux |
 | `terminals` | `go-github-com-emmansun-base64` | `go-github-com-emmansun-base64` | 0.11.0 | x86_64-linux |
 | `terminals` | `go-github-com-kovidgoyal-go-shm-v2` | `go-github-com-kovidgoyal-go-shm-v2` | 2.0.1 | x86_64-linux |
@@ -91,7 +91,7 @@ cobrem ARM, i686 ou PowerPC.
 | `icp-brasil` | `icp-brasil-roots` | `icp-brasil-roots` | 2026.10.05 | x86_64-linux |
 | `utils` | `keepassxc` | `keepassxc` | 2.8.0 | x86_64-linux |
 | `security` | `kismet` | `kismet` | 2026.10.R1 | x86_64-linux |
-| `terminals` | `kitty` | `kitty` | 0.51.0 | x86_64-linux |
+| `terminals` | `kitty` | `kitty` | 0.51.1 | x86_64-linux |
 | `einvoicing` | `kosit-validator` | `kosit-validator` | 1.6.3 | x86_64-linux |
 | `webpki` | `lacuna-webpki` | `lacuna-webpki` | 2.16.0 | x86_64-linux |
 | `utils` | `lf` | `lf` | 42 | x86_64-linux |
@@ -136,7 +136,7 @@ cobrem ARM, i686 ou PowerPC.
 | `security` | `rizin` | `rizin` | 0.9.1 | x86_64-linux |
 | `remote-desktop` | `rustdesk-server` | `rustdesk-server` | 1.1.16 | x86_64-linux |
 | `remote-desktop` | `rustdesk` | `rustdesk` | 1.5.5 | x86_64-linux |
-| `security` | `sdb` | `sdb` | 2.6.2 | x86_64-linux |
+| `security` | `sdb` | `sdb` | 2.6.4 | x86_64-linux |
 | `terminals` | `shader-slang-bin` | `shader-slang-bin` | 2026.20 | x86_64-linux |
 | `soundcraft` | `soundcraft` | `soundcraft` | 0.21.0 | x86_64-linux |
 | `nvidia` | `steam-nvidia-new-feature` | `steam` | 1.0.0.87 | x86_64-linux |
@@ -325,12 +325,12 @@ acompanhar o build e a disponibilidade pública dos substitutos.
 |---|---|
 | PipeWire | 1.6.12 |
 | Arelle | 2.48.1 |
-| sdb | 2.6.2 |
+| sdb | 2.6.4 |
 | Tor | 0.4.9.18 |
 | Tor Browser | 16.0.4 |
 | yt-dlp | 2026.12.12 |
 | OpenShot | 4.1.1 |
-| Kitty | 0.51.0 |
+| Kitty | 0.51.1 |
 | XLibre Server | 25.2.4 |
 | Google Chrome | 159.0.8154.107-1 |
 | Ungoogled Chromium | 159.0.8154.58-2 |
