@@ -5,6 +5,18 @@ The original Security Ops Guix channel code is GPL-3.0-or-later, as stated in
 particular, `vpn.scm` retains the upstream small-guix notices from which it was
 vendored.
 
+`securityops/packages/zupt.scm` retains its original GPL-3.0-or-later notice
+and copyright. Its CLI/GUI build, check, installation and runtime-wrapper
+code includes adaptations made on 2026-11-15 from ZUPT's
+`packaging/guix/zupt.scm` at commit
+`b4d6dcb5bd8a7f506d6248e675ebdc4df3323dd8`, which retains
+AGPL-3.0-or-later and its upstream copyright notice. The recipe's cumulative
+SPDX expression is `GPL-3.0-or-later AND AGPL-3.0-or-later`; it does not offer
+a choice of license for either portion. The full texts are in
+[`LICENSE`](LICENSE) and [`LICENSE-AGPL-3.0`](LICENSE-AGPL-3.0).
+ZUPT and its bundled components retain the separate licenses recorded in
+the package definitions and their upstream notices.
+
 `securityops/packages/river.scm` adapts the BSD-3-Clause packaging recipes
 from xmonad-wayland. Its notice is retained in
 [`LICENSES/xmonad-wayland-BSD3.txt`](LICENSES/xmonad-wayland-BSD3.txt).

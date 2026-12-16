@@ -5,6 +5,16 @@ conforme `LICENSE`, salvo quando um arquivo declara termos diferentes. Em
 especial, `vpn.scm` preserva os avisos upstream do small-guix de onde foi
 vendorizado.
 
+`securityops/packages/zupt.scm` preserva o aviso GPL-3.0-or-later original.
+O código de build, testes, instalação e wrappers inclui adaptações feitas em
+15/11/2026 de `packaging/guix/zupt.scm`, do ZUPT, no commit
+`b4d6dcb5bd8a7f506d6248e675ebdc4df3323dd8`, com aviso AGPL-3.0-or-later e
+copyright upstream preservados. A expressão SPDX cumulativa é
+`GPL-3.0-or-later AND AGPL-3.0-or-later`; ela não oferece uma escolha entre
+as licenças. Os textos completos estão em [`LICENSE`](LICENSE) e
+[`LICENSE-AGPL-3.0`](LICENSE-AGPL-3.0). Os programas e componentes empacotados
+mantêm as licenças próprias registradas nas receitas e nos avisos upstream.
+
 `securityops/packages/river.scm` adapta as receitas BSD-3-Clause do
 xmonad-wayland. O aviso original está preservado em
 [`LICENSES/xmonad-wayland-BSD3.txt`](LICENSES/xmonad-wayland-BSD3.txt).

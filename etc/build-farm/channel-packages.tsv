@@ -18,6 +18,7 @@ containers	docker-cli-latest	docker-cli	29.9.3	https://www.docker.com/
 containers	docker-latest	docker	29.9.3	https://mobyproject.org/
 effectcraft	effectcraft	effectcraft	0.26.0	https://github.com/storytold/effectcraft
 belgian-eid	eid-mw	eid-mw	5.1.31	https://github.com/Fedict/eid-mw
+matlivre	emacs-matlibre	emacs-matlibre	0.1.0	https://github.com/cristiancmoises/matlibre
 emacs	emacs-pgtk	emacs-pgtk	31.1	https://www.gnu.org/software/emacs/
 emacs	emacs	emacs	31.1	https://www.gnu.org/software/emacs/
 brazil-tax	esocial-communication-schemas	esocial-communication-schemas	1.6	https://www.gov.br/esocial/pt-br/documentacao-tecnica
@@ -36,7 +37,7 @@ river	foot-latest	foot	1.28.0	https://codeberg.org/dnkl/foot
 security	fping	fping	5.6	https://fping.org/
 river	fuzzel-latest	fuzzel	1.15.0	https://codeberg.org/dnkl/fuzzel
 xmonad	ghc-xmonad-contrib	ghc-xmonad-contrib	0.18.2	https://xmonad.org/
-monitoring	glances	glances	5.0.0	https://github.com/nicolargo/glances
+monitoring	glances	glances	5.0.0.1	https://github.com/nicolargo/glances
 terminals	go-github-com-ebitengine-purego	go-github-com-ebitengine-purego	0.11.3	https://github.com/ebitengine/purego
 terminals	go-github-com-emmansun-base64	go-github-com-emmansun-base64	0.11.0	https://github.com/emmansun/base64
 terminals	go-github-com-kovidgoyal-go-shm-v2	go-github-com-kovidgoyal-go-shm-v2	2.0.1	https://github.com/kovidgoyal/go-shm
@@ -59,7 +60,7 @@ eid	libdigidocpp	libdigidocpp	4.5.2	https://github.com/open-eid/libdigidocpp
 river	libevdev-latest	libevdev	1.14.0	https://www.freedesktop.org/wiki/Software/libevdev/
 river	libinput-minimal-latest	libinput-minimal	1.32.0	https://www.freedesktop.org/wiki/Software/libinput/
 electronics	libngspice	libngspice	47	https://ngspice.sourceforge.io/
-browsers	librewolf	librewolf	160.0-1	https://librewolf.net/
+browsers	librewolf	librewolf	162.0-1	https://librewolf.net/
 river	libxkbcommon-latest	libxkbcommon	1.13.2	https://xkbcommon.org/
 lightcraft	lightcraft	lightcraft	0.23.0	https://github.com/storytold/lightcraft
 linux-libre-7-2-11	linux-libre-7.2.11	linux-libre	7.2.11	https://www.gnu.org/software/linux-libre/
@@ -67,6 +68,7 @@ security	lynis	lynis	3.1.7	https://cisofy.com/lynis/
 river	mako-latest	mako	1.11.0	https://wayland.emersion.fr/mako
 maltego	maltego	maltego	4.14.0	https://www.maltego.com
 security	masscan	masscan	1.3.2	https://github.com/robertdavidgraham/masscan
+matlivre	matlivre	matlivre	0.2.1	https://campuslivre.github.io/matlivre/
 applications	mirim	mirim	1.1.1	https://mirim.securityops.co
 applications	moneyprinterturbo	moneyprinterturbo	1.3.10	https://github.com/harry0703/MoneyPrinterTurbo
 video	mpv	mpv	0.42.0	https://mpv.io/
@@ -80,6 +82,7 @@ nvidia	nvda-new-feature	nvda	615.78.08	https://www.nvidia.com
 nvidia	nvidia-driver-new-feature	nvidia-driver-new-feature	615.78.08	https://www.nvidia.com
 nvidia	nvidia-firmware-new-feature	nvidia-firmware-new-feature	615.78.08	https://www.nvidia.com
 nvidia	nvidia-module-new-feature	nvidia-module-new-feature	615.78.08	https://www.nvidia.com
+java	openjdk21-latest	openjdk	21.0.13.1	https://openjdk.java.net/projects/jdk/21
 openpace	openpace	openpace	1.1.4	https://frankmorgner.github.io/openpace/
 video	openshot	openshot	4.1.1	https://www.openshot.org/
 pdfcraft	pdfcraft	pdfcraft	0.23.2	https://github.com/storytold/pdfcraft
@@ -101,8 +104,10 @@ nvidia	steam-nvidia-new-feature	steam	1.0.0.87	https://store.steampowered.com
 games	steam	steam	1.0.0.87	https://store.steampowered.com
 river	swaybg-latest	swaybg	1.2.2	https://github.com/swaywm/swaybg
 river	swaylock-latest	swaylock	1.8.6	https://github.com/swaywm/swaylock
+tailscale	tailscale	tailscale	1.106.4	https://tailscale.com/
 tor	tor	tor	0.4.9.18	https://www.torproject.org/
-applications	torando-gui	torando-gui	1.4.1	https://codeberg.org/berkeley/torando-gui
+applications	torando-gui	torando-gui	1.4.2	https://codeberg.org/berkeley/torando-gui
+torando	torando	torando	2.0.2	https://codeberg.org/berkeley/torando
 tor	torbrowser-assets	torbrowser-assets	16.0.4	https://www.torproject.org
 tor	torbrowser	torbrowser	16.0.4	https://www.torproject.org
 applications	turborec-nvidia-new-feature	turborec-nvidia-new-feature	3.10.4	https://codeberg.org/berkeley/turborec
@@ -194,8 +199,7 @@ zabbix	zabbix-proxy	zabbix-proxy	8.0.0	https://www.zabbix.com/
 zabbix	zabbix-sender	zabbix-sender	8.0.0	https://www.zabbix.com/
 zabbix	zabbix-server	zabbix-server	8.0.0	https://www.zabbix.com/
 zabbix	zabbix-web-service	zabbix-web-service	8.0.0	https://www.zabbix.com/
+zaproxy	zaproxy	zaproxy	2.17.1	https://www.zaproxy.org/
 zen	zen-browser-bin	zen-browser-bin	1.23.4b	https://zen-browser.app/
-applications	zupt-gui	zupt-gui	5.2.9	https://github.com/cristiancmoises/zupt
-applications	zupt	zupt	5.2.9	https://github.com/cristiancmoises/zupt
-matlivre	emacs-matlibre	emacs-matlibre	0.1.0	https://github.com/cristiancmoises/matlibre
-matlivre	matlivre	matlivre	0.2.1	https://campuslivre.github.io/matlivre/
+applications	zupt-gui	zupt-gui	5.2.11	https://github.com/cristiancmoises/zupt
+applications	zupt	zupt	5.2.11	https://github.com/cristiancmoises/zupt
