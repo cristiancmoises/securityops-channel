@@ -22,10 +22,12 @@
            "https://github.com/storytold/soundcraft"
            "Official upstream binary; source code is MIT or Apache-2.0 while the ArtCraft brand assets carry separate non-free terms."))
 
+(define soundcraft-egui-commit "b9770908e0f304896f9658d239a7b29cf8af1564")
+
 (define-public soundcraft
   (package
     (name "soundcraft")
-    (version "0.5.0")
+    (version "0.21.0")
     (source
      (origin
        (method url-fetch)
@@ -33,7 +35,7 @@
              "https://github.com/storytold/soundcraft/releases/download/v"
              version "/soundcraft-" version "-linux-x86_64.tar.gz"))
        (sha256
-        (base32 "00z8c084lnjlgxg6mx6cd5kj7x1fcpgc0k880hr5df57gcd5nc5i"))))
+        (base32 "166gv9zw0qigl0scx8x014l5rkpnns6s554bav2lyw7q0m1h0p46"))))
     (build-system copy-build-system)
     (inputs
      `(("glibc" ,glibc)
@@ -54,23 +56,25 @@
       (list "symphonia-source"
             (origin
               (method url-fetch)
-              (uri "https://github.com/pdeljanov/Symphonia/archive/refs/tags/v0.5.5.tar.gz")
+              (uri "https://github.com/pdeljanov/Symphonia/archive/refs/tags/v0.6.1.tar.gz")
               (sha256
-               (base32 "0h54mhsq4cd1pdwsdracyb1hrlwyp941rk5mnnw85wwy8lfqppn9"))))
+               (base32 "16hwfb68xsw5pap3d8a65m0bdz9jfa3pnqv8k4bkc6v9ypsqbxh9"))))
       (list "egui-font-notices"
             (origin
               (method url-fetch)
               (uri (string-append
-                    "https://static.crates.io/crates/epaint_default_fonts/"
-                    "epaint_default_fonts-0.36.2.crate"))
+                    "https://codeload.github.com/storytold/egui/tar.gz/"
+                    soundcraft-egui-commit))
+              (file-name (string-append "soundcraft-egui-" soundcraft-egui-commit
+                                        ".tar.gz"))
               (sha256
-               (base32 "04zs5mqa62jpfzgl2q4fsvjcqhgifxhyvl1rgs4fznyhdp4sjgvp"))))
+               (base32 "11d6cbmznsphyxwg2l8xxjbafkc9jbyfhgc4jmdnivxv34c2crdn"))))
       (list "accesskit-chromium-notice"
             (origin
               (method url-fetch)
               (uri (string-append
                     "https://raw.githubusercontent.com/AccessKit/accesskit/"
-                    "f40dfc01a0c0e76de535969f82fb35e19513737d/"
+                    "f3026222559c7f5f46d8f25cb7404de68eb149f0/"
                     "LICENSE.chromium"))
               (sha256
                (base32 "024kxp0d8n75ib3x7nar6c7jkv3lnv2d6k5slr0vn6nvq7h24l44"))))))
@@ -88,19 +92,17 @@
               (use-modules (guix build utils))
               (let ((doc (string-append
                           #$output
-                          "/share/doc/soundcraft/crates/epaint_default_fonts-0.36.2"))
+                          "/share/doc/soundcraft/crates/epaint_default_fonts-0.37.0"))
                     (fonts (assoc-ref inputs "egui-font-notices")))
                 (unless fonts
                   (error "fixed epaint font source missing"))
                 (mkdir-p doc)
-                (invoke
-                 "tar" "-xzf" fonts "-C" doc "--strip-components=1"
-                 "epaint_default_fonts-0.36.2/fonts/Hack-Regular.txt"
-                 "epaint_default_fonts-0.36.2/fonts/OFL.txt"
-                 "epaint_default_fonts-0.36.2/fonts/UFL.txt"
-                 (string-append
-                  "epaint_default_fonts-0.36.2/fonts/"
-                  "emoji-icon-font-mit-license.txt")))))
+                (apply invoke "tar" "-xzf" fonts "-C" doc "--strip-components=3"
+                       (map (lambda (filename)
+                              (string-append "egui-" #$soundcraft-egui-commit
+                                             "/crates/epaint_default_fonts/fonts/" filename))
+                            '("Hack-Regular.txt" "OFL.txt" "UFL.txt"
+                              "egui-icons.txt" "emoji-icon-font-mit-license.txt"))))))
           (add-after 'install-font-notices 'install-chromium-notice
             (lambda* (#:key inputs #:allow-other-keys)
               (use-modules (guix build utils))
@@ -117,23 +119,23 @@
               (let* ((doc (string-append #$output "/share/doc/soundcraft"))
                      (source (assoc-ref inputs "symphonia-source"))
                      (source-dir (string-append doc "/sources"))
-                     (license-dir (string-append doc "/crates/symphonia-0.5.5")))
+                     (license-dir (string-append doc "/crates/symphonia-0.6.1")))
                 (unless source
                   (error "fixed Symphonia source archive missing"))
                 (mkdir-p source-dir)
                 (mkdir-p license-dir)
-                (copy-file source (string-append source-dir "/Symphonia-v0.5.5.tar.gz"))
+                (copy-file source (string-append source-dir "/Symphonia-v0.6.1.tar.gz"))
                 (invoke "tar" "-xzf" source "-C" license-dir
-                        "--strip-components=1" "Symphonia-0.5.5/LICENSE")
+                        "--strip-components=1" "Symphonia-0.6.1/LICENSE")
                 (call-with-output-file (string-append doc "/SOURCES.txt")
                   (lambda (port)
                     (display
                      (string-append
-                      "SoundCraft 0.5.0 official upstream binary, repackaged with dependency source notices.\n"
-                      "Symphonia 0.5.5 upstream tag source: "
-                      "https://github.com/pdeljanov/Symphonia/archive/refs/tags/v0.5.5.tar.gz\n"
-                      "Local copy: sources/Symphonia-v0.5.5.tar.gz\n"
-                      "License: crates/symphonia-0.5.5/LICENSE\n"
+                      "SoundCraft 0.21.0 official upstream binary, repackaged with dependency source notices.\n"
+                      "Symphonia 0.6.1 upstream tag source: "
+                      "https://github.com/pdeljanov/Symphonia/archive/refs/tags/v0.6.1.tar.gz\n"
+                      "Local copy: sources/Symphonia-v0.6.1.tar.gz\n"
+                      "License: crates/symphonia-0.6.1/LICENSE\n"
                       "This upstream tag is not proof of exact official ELF provenance.\n")
                      port))))))
           (add-after 'install-symphonia-notices 'create-launchers
@@ -184,7 +186,7 @@
     (supported-systems '("x86_64-linux"))
     (synopsis "SoundCraft digital audio workstation")
     (description
-     "Official SoundCraft 0.5.0 Linux binaries, repacked without modification
+     "Official SoundCraft Linux binaries, repacked without modification
 and installed with the upstream source and third-party license notices.  The
 application source is MIT or Apache-2.0; ArtCraft brand assets use separate
 non-free terms.")

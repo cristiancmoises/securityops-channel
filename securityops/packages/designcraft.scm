@@ -21,10 +21,12 @@
            "https://github.com/storytold/designcraft"
            "Official upstream binary; source code is MIT or Apache-2.0 while the ArtCraft brand assets carry separate non-free terms."))
 
+(define designcraft-egui-commit "6d518fc799681571963842f95b55a6b68431b15a")
+
 (define-public designcraft
   (package
     (name "designcraft")
-    (version "0.8.0")
+    (version "0.22.0")
     (source
      (origin
        (method url-fetch)
@@ -32,7 +34,7 @@
              "https://github.com/storytold/designcraft/releases/download/v"
              version "/designcraft-" version "-linux-x86_64.tar.gz"))
        (sha256
-        (base32 "0xrd6b588v6ak2cy2y4wlqii221g3cp6b4zcgl5rgxpbi7ykba4n"))))
+        (base32 "19lvzl3y14k5p7a2j60blik8ciswkvjh0ll4pj3i1pylpdn9bwyf"))))
     (build-system copy-build-system)
     (inputs
      `(("glibc" ,glibc)
@@ -55,16 +57,16 @@
               (method url-fetch)
               (uri (string-append
                     "https://github.com/storytold/designcraft/archive/"
-                    "refs/tags/v0.8.0.tar.gz"))
+                    "refs/tags/v" version ".tar.gz"))
               (sha256
-               (base32 "1a0y76g2si7fxj06z285xzaxaw529y8zfakxvjr8sv6x4xl94yz4"))))
+               (base32 "1f3xgv5b0rlgmpp8xzfnb97jjkx05aci8i9ikbsdpknzqvbvb61q"))))
       (list "foxit-license"
             (origin
               (method url-fetch)
               (uri (string-append
-                    "https://raw.githubusercontent.com/storytold/pdfcraft/"
-                    "b5467d93a0ffaa5e5e6658bccdf8655a3ba689c9/"
-                    "vendor/hayro-interpret/assets/LICENSE_FOXIT"))
+                    "https://raw.githubusercontent.com/storytold/designcraft/v"
+                    version "/licenses/pdf-backend/"
+                    "hayro-interpret/assets/LICENSE_FOXIT"))
               (sha256
                (base32 "1dwq3jiv1cg1qz0z876jy7aj08w16fam24mxa2jssh2q6k9csy5m"))))
       (list "accesskit-chromium-notice"
@@ -72,7 +74,7 @@
               (method url-fetch)
               (uri (string-append
                     "https://raw.githubusercontent.com/AccessKit/accesskit/"
-                    "f40dfc01a0c0e76de535969f82fb35e19513737d/"
+                    "f3026222559c7f5f46d8f25cb7404de68eb149f0/"
                     "LICENSE.chromium"))
               (sha256
                (base32 "024kxp0d8n75ib3x7nar6c7jkv3lnv2d6k5slr0vn6nvq7h24l44"))))
@@ -80,10 +82,12 @@
             (origin
               (method url-fetch)
               (uri (string-append
-                    "https://static.crates.io/crates/epaint_default_fonts/"
-                    "epaint_default_fonts-0.36.2.crate"))
+                    "https://codeload.github.com/storytold/egui/tar.gz/"
+                    designcraft-egui-commit))
+              (file-name (string-append "designcraft-egui-" designcraft-egui-commit
+                                        ".tar.gz"))
               (sha256
-               (base32 "04zs5mqa62jpfzgl2q4fsvjcqhgifxhyvl1rgs4fznyhdp4sjgvp"))))))
+               (base32 "0x8zssvlcbn0w9vyl18pf815qbx4579n2gdj5ysp3achwsdyar0f"))))))
     (arguments
      (list
       #:install-plan
@@ -104,18 +108,18 @@
                 (mkdir-p doc)
                 (invoke "tar" "-xzf" source-docs "-C" doc
                         "--strip-components=1"
-                        "designcraft-0.8.0/NOTICE"
-                        "designcraft-0.8.0/ASSETS.md"
-                        "designcraft-0.8.0/LICENSE-MIT"
-                        "designcraft-0.8.0/LICENSE-APACHE")
+                        "designcraft-0.22.0/NOTICE"
+                        "designcraft-0.22.0/ASSETS.md"
+                        "designcraft-0.22.0/LICENSE-MIT"
+                        "designcraft-0.22.0/LICENSE-APACHE")
                 (invoke "tar" "-xzf" source-docs "-C" doc
                         "--strip-components=3"
-                        "designcraft-0.8.0/docs/brand/LICENSE-brand.txt"
-                        "designcraft-0.8.0/assets/app-icon/LICENSE.txt"
-                        "designcraft-0.8.0/assets/fonts/OFL-Inter.txt"
-                        "designcraft-0.8.0/assets/fonts/OFL-JetBrainsMono.txt"
-                        "designcraft-0.8.0/assets/fonts/OFL-SourceSans3.txt"
-                        "designcraft-0.8.0/assets/fonts/OFL-SourceSerif4.txt")
+                        "designcraft-0.22.0/docs/brand/LICENSE-brand.txt"
+                        "designcraft-0.22.0/assets/app-icon/LICENSE.txt"
+                        "designcraft-0.22.0/assets/fonts/OFL-Inter.txt"
+                        "designcraft-0.22.0/assets/fonts/OFL-JetBrainsMono.txt"
+                        "designcraft-0.22.0/assets/fonts/OFL-SourceSans3.txt"
+                        "designcraft-0.22.0/assets/fonts/OFL-SourceSerif4.txt")
                 (copy-file foxit-license
                            (string-append doc "/LICENSE_FOXIT")))))
           (add-after 'install-source-notices 'install-chromium-notice
@@ -133,18 +137,17 @@
               (use-modules (guix build utils))
               (let ((doc (string-append #$output
                                         "/share/doc/designcraft/crates/"
-                                        "epaint_default_fonts-0.36.2"))
+                                        "epaint_default_fonts-0.37.0"))
                     (fonts (assoc-ref inputs "egui-font-notices")))
                 (unless fonts
                   (error "fixed epaint font source missing"))
                 (mkdir-p doc)
-                (invoke "tar" "-xzf" fonts "-C" doc "--strip-components=1"
-                        "epaint_default_fonts-0.36.2/fonts/Hack-Regular.txt"
-                        "epaint_default_fonts-0.36.2/fonts/OFL.txt"
-                        "epaint_default_fonts-0.36.2/fonts/UFL.txt"
-                        (string-append
-                         "epaint_default_fonts-0.36.2/fonts/"
-                         "emoji-icon-font-mit-license.txt")))))
+                (apply invoke "tar" "-xzf" fonts "-C" doc "--strip-components=3"
+                       (map (lambda (filename)
+                              (string-append "egui-" #$designcraft-egui-commit
+                                             "/crates/epaint_default_fonts/fonts/" filename))
+                            '("Hack-Regular.txt" "OFL.txt" "UFL.txt"
+                              "egui-icons.txt" "emoji-icon-font-mit-license.txt"))))))
           (add-after 'install-font-notices 'create-launchers
             (lambda* (#:key inputs #:allow-other-keys)
               (use-modules (guix build utils) (ice-9 format) (srfi srfi-13))
@@ -198,7 +201,7 @@
     (supported-systems '("x86_64-linux"))
     (synopsis "DesignCraft page layout editor")
     (description
-     "Official DesignCraft 0.8.0 Linux binaries, repacked without modification
+     "Official DesignCraft Linux binaries, repacked without modification
 and installed with the upstream source and third-party license notices.  The
 application source is MIT or Apache-2.0; ArtCraft brand assets use separate
 non-free terms.")

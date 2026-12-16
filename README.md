@@ -25,13 +25,14 @@ testing, and Maltego 4.14.0 for link analysis and investigation workflows.
 Those security packages are accompanied by a complete ArtCraft productivity
 suite: CADCraft, DeckCraft, DesignCraft, EffectCraft, FigCraft, FilmCraft,
 GridCraft, LightCraft, PdfCraft, PhotoCraft, SoundCraft, VectorCraft and
-WordCraft. Their exact package versions appear in the catalog below.
+WordCraft. The [file import guide](docs/usage.md#artcraft-file-imports)
+covers supported workflows. Package versions appear in the catalog below.
 
 ## Complete package catalog
 
-This table covers every exported package definition in the channel. The three
-drivers marked `Other target` are retained for ARM, i686 or PowerPC; the
-`x86_64-linux` build farm currently evaluates the other 198 targets.
+This table lists every exported package. The build farm evaluates the
+entries marked `x86_64-linux`. Entries marked `Other target` cover ARM,
+i686 or PowerPC.
 
 <!-- package-catalog:start -->
 
@@ -48,14 +49,14 @@ drivers marked `Other target` are retained for ARM, i686 or PowerPC; the
 | `security` | `binwalk` | `binwalk` | 3.1.0 | x86_64-linux |
 | `applications` | `btp` | `btp` | 0.7 | x86_64-linux |
 | `burpsuite` | `burpsuite` | `burpsuite` | 2026.10.1 | x86_64-linux |
-| `cadcraft` | `cadcraft` | `cadcraft` | 0.7.0 | x86_64-linux |
+| `cadcraft` | `cadcraft` | `cadcraft` | 0.21.0 | x86_64-linux |
 | `river` | `channel-river-input` | `channel-river-input` | 0.5.1 | x86_64-linux |
-| `deckcraft` | `deckcraft` | `deckcraft` | 0.7.0 | x86_64-linux |
-| `designcraft` | `designcraft` | `designcraft` | 0.8.0 | x86_64-linux |
+| `deckcraft` | `deckcraft` | `deckcraft` | 0.20.0 | x86_64-linux |
+| `designcraft` | `designcraft` | `designcraft` | 0.22.0 | x86_64-linux |
 | `digidoc4` | `digidoc4` | `digidoc4` | 4.11.1 | x86_64-linux |
 | `containers` | `docker-cli-latest` | `docker-cli` | 29.9.3 | x86_64-linux |
 | `containers` | `docker-latest` | `docker` | 29.9.3 | x86_64-linux |
-| `effectcraft` | `effectcraft` | `effectcraft` | 0.10.0 | x86_64-linux |
+| `effectcraft` | `effectcraft` | `effectcraft` | 0.26.0 | x86_64-linux |
 | `belgian-eid` | `eid-mw` | `eid-mw` | 5.1.31 | x86_64-linux |
 | `matlivre` | `emacs-matlibre` | `emacs-matlibre` | 0.1.0 | x86_64-linux |
 | `emacs` | `emacs-pgtk` | `emacs-pgtk` | 31.1 | x86_64-linux |
@@ -68,9 +69,9 @@ drivers marked `Other target` are retained for ARM, i686 or PowerPC; the
 | `video` | `ffmpeg-nvidia-new-feature` | `ffmpeg-nvidia-new-feature` | 9.0.2 | x86_64-linux |
 | `video` | `ffmpeg-vvdec` | `ffmpeg-vvdec` | 9.0.2 | x86_64-linux |
 | `video` | `ffmpeg` | `ffmpeg` | 9.0.2 | x86_64-linux |
-| `figcraft` | `figcraft` | `figcraft` | 0.6.0 | x86_64-linux |
+| `figcraft` | `figcraft` | `figcraft` | 0.20.0 | x86_64-linux |
 | `wazuh-search` | `wazuh-filebeat` | `filebeat` | 7.10.2-2 | x86_64-linux |
-| `filmcraft` | `filmcraft` | `filmcraft` | 0.7.2 | x86_64-linux |
+| `filmcraft` | `filmcraft` | `filmcraft` | 0.21.1 | x86_64-linux |
 | `shells` | `fish` | `fish` | 4.9.3 | x86_64-linux |
 | `river` | `foot-latest` | `foot` | 1.28.0 | x86_64-linux |
 | `security` | `fping` | `fping` | 5.5 | x86_64-linux |
@@ -82,7 +83,7 @@ drivers marked `Other target` are retained for ARM, i686 or PowerPC; the
 | `terminals` | `go-github-com-kovidgoyal-go-shm-v2` | `go-github-com-kovidgoyal-go-shm-v2` | 2.0.1 | x86_64-linux |
 | `terminals` | `go-github-com-sgtdi-fswatcher` | `go-github-com-sgtdi-fswatcher` | 1.3.0 | x86_64-linux |
 | `browsers` | `google-chrome-stable` | `google-chrome-stable` | 159.0.8154.107-1 | x86_64-linux |
-| `gridcraft` | `gridcraft` | `gridcraft` | 0.7.0 | x86_64-linux |
+| `gridcraft` | `gridcraft` | `gridcraft` | 0.20.0 | x86_64-linux |
 | `xsearch` | `guix-xsearch` | `guix-xsearch` | 2.3-0.1af46e0 | x86_64-linux |
 | `applications` | `guixvis` | `guixvis` | 0.10.0 | x86_64-linux |
 | `security` | `hydra` | `hydra` | 9.7 | x86_64-linux |
@@ -101,7 +102,7 @@ drivers marked `Other target` are retained for ARM, i686 or PowerPC; the
 | `electronics` | `libngspice` | `libngspice` | 47 | x86_64-linux |
 | `browsers` | `librewolf` | `librewolf` | 160.0-1 | x86_64-linux |
 | `river` | `libxkbcommon-latest` | `libxkbcommon` | 1.13.2 | x86_64-linux |
-| `lightcraft` | `lightcraft` | `lightcraft` | 0.8.0 | x86_64-linux |
+| `lightcraft` | `lightcraft` | `lightcraft` | 0.23.0 | x86_64-linux |
 | `linux-libre-7-2-11` | `linux-libre-7.2.11` | `linux-libre` | 7.2.11 | x86_64-linux |
 | `security` | `lynis` | `lynis` | 3.1.7 | x86_64-linux |
 | `river` | `mako-latest` | `mako` | 1.11.0 | x86_64-linux |
@@ -123,9 +124,9 @@ drivers marked `Other target` are retained for ARM, i686 or PowerPC; the
 | `nvidia` | `nvidia-module-new-feature` | `nvidia-module-new-feature` | 615.78.08 | x86_64-linux |
 | `openpace` | `openpace` | `openpace` | 1.1.4 | x86_64-linux |
 | `video` | `openshot` | `openshot` | 4.1.1 | x86_64-linux |
-| `pdfcraft` | `pdfcraft` | `pdfcraft` | 0.8.0 | x86_64-linux |
+| `pdfcraft` | `pdfcraft` | `pdfcraft` | 0.23.2 | x86_64-linux |
 | `phive` | `phive` | `phive` | 12.2.0 | x86_64-linux |
-| `photocraft` | `photocraft` | `photocraft` | 0.9.0 | x86_64-linux |
+| `photocraft` | `photocraft` | `photocraft` | 0.24.6 | x86_64-linux |
 | `audio` | `pipewire-latest` | `pipewire` | 1.6.11 | x86_64-linux |
 | `containers` | `podman-latest` | `podman` | 6.2.0 | x86_64-linux |
 | `security` | `proxychains-ng` | `proxychains-ng` | 4.17 | x86_64-linux |
@@ -137,12 +138,12 @@ drivers marked `Other target` are retained for ARM, i686 or PowerPC; the
 | `remote-desktop` | `rustdesk` | `rustdesk` | 1.5.3 | x86_64-linux |
 | `security` | `sdb` | `sdb` | 2.6.2 | x86_64-linux |
 | `terminals` | `shader-slang-bin` | `shader-slang-bin` | 2026.20 | x86_64-linux |
-| `soundcraft` | `soundcraft` | `soundcraft` | 0.5.0 | x86_64-linux |
+| `soundcraft` | `soundcraft` | `soundcraft` | 0.21.0 | x86_64-linux |
 | `nvidia` | `steam-nvidia-new-feature` | `steam` | 1.0.0.87 | x86_64-linux |
 | `games` | `steam` | `steam` | 1.0.0.87 | x86_64-linux |
 | `river` | `swaybg-latest` | `swaybg` | 1.2.2 | x86_64-linux |
 | `river` | `swaylock-latest` | `swaylock` | 1.8.6 | x86_64-linux |
-| `tor` | `tor` | `tor` | 0.4.9.17 | x86_64-linux |
+| `tor` | `tor` | `tor` | 0.4.9.18 | x86_64-linux |
 | `applications` | `torando-gui` | `torando-gui` | 1.4.1 | x86_64-linux |
 | `tor` | `torbrowser-assets` | `torbrowser-assets` | 16.0.4 | x86_64-linux |
 | `tor` | `torbrowser` | `torbrowser` | 16.0.4 | x86_64-linux |
@@ -151,7 +152,7 @@ drivers marked `Other target` are retained for ARM, i686 or PowerPC; the
 | `utils` | `ueberzugpp` | `ueberzugpp` | 2.9.11 | x86_64-linux |
 | `browsers` | `ungoogled-chromium-bin` | `ungoogled-chromium-bin` | 159.0.8154.58-2 | x86_64-linux |
 | `browsers` | `ungoogled-chromium` | `ungoogled-chromium` | 156.0.8078.47-1 | x86_64-linux |
-| `vectorcraft` | `vectorcraft` | `vectorcraft` | 0.10.0 | x86_64-linux |
+| `vectorcraft` | `vectorcraft` | `vectorcraft` | 0.25.3 | x86_64-linux |
 | `video` | `vlc` | `vlc` | 3.0.24 | x86_64-linux |
 | `video` | `vvdec` | `vvdec` | 3.2.1 | x86_64-linux |
 | `river` | `wayland-protocols-latest` | `wayland-protocols` | 1.49 | x86_64-linux |
@@ -166,7 +167,7 @@ drivers marked `Other target` are retained for ARM, i686 or PowerPC; the
 | `audio` | `wireplumber-latest` | `wireplumber` | 0.5.18 | x86_64-linux |
 | `river` | `wlr-randr-latest` | `wlr-randr` | 0.5.0 | x86_64-linux |
 | `river` | `wlroots-latest` | `wlroots` | 0.20.2 | x86_64-linux |
-| `wordcraft` | `wordcraft` | `wordcraft` | 0.7.0 | x86_64-linux |
+| `wordcraft` | `wordcraft` | `wordcraft` | 0.21.0 | x86_64-linux |
 | `xlibre` | `xf86-input-keyboard-xlibre` | `xf86-input-keyboard-xlibre` | 25.0.0 | x86_64-linux |
 | `xlibre` | `xf86-input-mouse-xlibre` | `xf86-input-mouse-xlibre` | 25.0.0 | x86_64-linux |
 | `xlibre` | `xf86-input-wacom-xlibre` | `xf86-input-wacom-xlibre` | 1.2.4 | x86_64-linux |
@@ -183,7 +184,7 @@ drivers marked `Other target` are retained for ARM, i686 or PowerPC; the
 | `xlibre` | `xlibre-input-vmmouse` | `xlibre-input-vmmouse` | 25.0.0 | x86_64-linux |
 | `xlibre` | `xlibre-input-void` | `xlibre-input-void` | 25.0.0 | x86_64-linux |
 | `xlibre` | `xlibre-input-wacom` | `xlibre-input-wacom` | 25.0.0 | x86_64-linux |
-| `xlibre` | `xlibre-server` | `xlibre-server` | 25.2.4-rc1 | x86_64-linux |
+| `xlibre` | `xlibre-server` | `xlibre-server` | 25.2.4 | x86_64-linux |
 | `xlibre` | `xlibre-video-amdgpu` | `xlibre-video-amdgpu` | 25.1.2 | x86_64-linux |
 | `xlibre` | `xlibre-video-apm` | `xlibre-video-apm` | 25.0.0 | x86_64-linux |
 | `xlibre` | `xlibre-video-ark` | `xlibre-video-ark` | 25.0.0 | x86_64-linux |
@@ -224,7 +225,7 @@ drivers marked `Other target` are retained for ARM, i686 or PowerPC; the
 | `xmonad` | `xmonad` | `xmonad` | 0.18.1 | x86_64-linux |
 | `river` | `xwayland-latest` | `xorg-server-xwayland` | 24.1.14 | x86_64-linux |
 | `einvoicing` | `xrechnung-validator-configuration` | `xrechnung-validator-configuration` | 2026-08-31 | x86_64-linux |
-| `video` | `yt-dlp` | `yt-dlp` | 2026.10.26 | x86_64-linux |
+| `video` | `yt-dlp` | `yt-dlp` | 2026.12.12 | x86_64-linux |
 | `video` | `ytfzf` | `ytfzf` | 2.6.2 | x86_64-linux |
 | `zabbix` | `zabbix-agent2` | `zabbix-agent2` | 7.4.16 | x86_64-linux |
 | `zabbix` | `zabbix-agentd` | `zabbix-agentd` | 7.4.16 | x86_64-linux |
@@ -325,12 +326,12 @@ and public substitute status.
 | PipeWire | 1.6.11 |
 | Arelle | 2.48.1 |
 | sdb | 2.6.2 |
-| Tor | 0.4.9.17 |
+| Tor | 0.4.9.18 |
 | Tor Browser | 16.0.4 |
-| yt-dlp | 2026.10.26 |
+| yt-dlp | 2026.12.12 |
 | OpenShot | 4.1.1 |
 | Kitty | 0.51.0 |
-| XLibre Server | 25.2.4-rc1 |
+| XLibre Server | 25.2.4 |
 | Google Chrome | 159.0.8154.107-1 |
 | Ungoogled Chromium | 159.0.8154.58-2 |
 | Zabbix | 7.4.16 |

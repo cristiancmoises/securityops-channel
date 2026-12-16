@@ -50,7 +50,7 @@
       (not (lookup-package-input tor:torbrowser "icu4c"))))
   (test-equal "Tor Browser assets match" "16.0.4"
     (package-version tor:torbrowser-assets))
-  (test-equal "yt-dlp stable" "2026.10.26"
+  (test-equal "yt-dlp stable" "2026.12.12"
     (package-version video:yt-dlp))
   (test-equal "OpenShot stable" "4.1.1"
     (package-version video:openshot))
@@ -61,7 +61,7 @@
       (member "python-jinja2"
               (map (lambda (input) (package-name (cadr input)))
                    (package-native-inputs renderer)))))
-  (test-equal "XLibre stable" "25.2.3"
+  (test-equal "XLibre stable" "25.2.4"
     (package-version xlibre:xlibre-server))
   (test-equal "Zabbix stable" "7.4.16"
     (package-version zabbix:zabbix-agentd))

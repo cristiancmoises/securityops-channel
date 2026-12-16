@@ -365,16 +365,16 @@ libraries."))))
 (define-public yt-dlp
   (package
     (inherit gnu:yt-dlp)
-    (version "2026.10.26")
+    (version "2026.12.12")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
              (url "https://github.com/yt-dlp/yt-dlp/")
-             (commit "f264a6cbd1f630894da0f368df00f8aae50140e0")))
+             (commit "86991dfea6bcfd83eb25c29579026f60460aed13")))
        (file-name (git-file-name "yt-dlp" version))
        (sha256
-        (base32 "1s8x4gqkgzj88avwmcdhjnmm6dfqg17jn63xg3w55yrr1vszs1fj"))))))
+        (base32 "0f2pz3jfqiypq295cwcqdy9yb2pmp6qfzr27qy0giw56ih9bdhz5"))))))
 
 ;;; ytfzf — Guix ships the latest upstream (2.6.2); re-exported with the
 ;;; channel's yt-dlp so the terminal frontend downloads with the bumped engine.

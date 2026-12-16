@@ -21,10 +21,12 @@
            "https://github.com/storytold/figcraft"
            "Official upstream binary; source code is MIT or Apache-2.0 while the ArtCraft brand assets carry separate non-free terms."))
 
+(define figcraft-egui-commit "6121fec2a54fbbb50246b27a59cfcb818e6921f9")
+
 (define-public figcraft
   (package
     (name "figcraft")
-    (version "0.6.0")
+    (version "0.20.0")
     (source
      (origin
        (method url-fetch)
@@ -32,7 +34,7 @@
              "https://github.com/storytold/figcraft/releases/download/v"
              version "/figcraft-" version "-linux-x86_64.tar.gz"))
        (sha256
-        (base32 "0q06m9mppjv2x6qchcgln7ldnk6mfj4icw4jbwklxrayz9lglvdn"))))
+        (base32 "09pq59zla14rl720jy6mgpn2y5h68p6dj1vjh3c57v8m8i6wjjpr"))))
     (build-system copy-build-system)
     (inputs
      `(("glibc" ,glibc)
@@ -68,23 +70,25 @@
               (method url-fetch)
               (uri (string-append
                     "https://github.com/storytold/figcraft/archive/refs/"
-                    "tags/v0.6.0.tar.gz"))
+                    "tags/v" version ".tar.gz"))
               (sha256
-               (base32 "0asdgsfffkwlk1fjwn5fzw7f3a8pm0cm26xpyralz0jfpzpj210k"))))
+               (base32 "11amsdi0vwb6flaj5l0bjs9akf6dvcn2a6kgpykwc3882z66pcrb"))))
       (list "egui-font-notices"
             (origin
               (method url-fetch)
               (uri (string-append
-                    "https://static.crates.io/crates/epaint_default_fonts/"
-                    "epaint_default_fonts-0.36.2.crate"))
+                    "https://codeload.github.com/storytold/egui/tar.gz/"
+                    figcraft-egui-commit))
+              (file-name (string-append "figcraft-egui-" figcraft-egui-commit
+                                        ".tar.gz"))
               (sha256
-               (base32 "04zs5mqa62jpfzgl2q4fsvjcqhgifxhyvl1rgs4fznyhdp4sjgvp"))))
+               (base32 "0fgb5cgl62jryyx42zfqyl1kc0n3hapayn766sf5aqpvzr40bxqj"))))
       (list "accesskit-chromium-notice"
             (origin
               (method url-fetch)
               (uri (string-append
                     "https://raw.githubusercontent.com/AccessKit/accesskit/"
-                    "f40dfc01a0c0e76de535969f82fb35e19513737d/"
+                    "f3026222559c7f5f46d8f25cb7404de68eb149f0/"
                     "LICENSE.chromium"))
               (sha256
                (base32 "024kxp0d8n75ib3x7nar6c7jkv3lnv2d6k5slr0vn6nvq7h24l44"))))))
@@ -110,19 +114,21 @@
                 (mkdir-p doc)
                 (invoke "tar" "-xzf" source-docs "-C" doc
                         "--strip-components=1"
-                        "figcraft-0.6.0/ATTRIBUTION.md"
-                        "figcraft-0.6.0/assets/app-icon/LICENSE.txt")
+                        "figcraft-0.20.0/ATTRIBUTION.md"
+                        "figcraft-0.20.0/NOTICE"
+                        "figcraft-0.20.0/LICENSE-MIT"
+                        "figcraft-0.20.0/LICENSE-APACHE"
+                        "figcraft-0.20.0/docs/brand/LICENSE-brand.txt"
+                        "figcraft-0.20.0/assets/app-icon/LICENSE.txt")
                 (let ((font-doc (string-append
-                                 doc "/crates/epaint_default_fonts-0.36.2")))
+                                 doc "/crates/epaint_default_fonts-0.37.0")))
                   (mkdir-p font-doc)
-                  (invoke "tar" "-xzf" fonts "-C" font-doc
-                          "--strip-components=1"
-                          "epaint_default_fonts-0.36.2/fonts/Hack-Regular.txt"
-                          "epaint_default_fonts-0.36.2/fonts/OFL.txt"
-                          "epaint_default_fonts-0.36.2/fonts/UFL.txt"
-                          (string-append
-                           "epaint_default_fonts-0.36.2/fonts/"
-                           "emoji-icon-font-mit-license.txt"))))))
+                  (apply invoke "tar" "-xzf" fonts "-C" font-doc "--strip-components=3"
+                         (map (lambda (filename)
+                                (string-append "egui-" #$figcraft-egui-commit
+                                               "/crates/epaint_default_fonts/fonts/" filename))
+                              '("Hack-Regular.txt" "OFL.txt" "UFL.txt"
+                                "egui-icons.txt" "emoji-icon-font-mit-license.txt")))))))
           (add-after 'install-notices 'install-chromium-notice
             (lambda* (#:key inputs #:allow-other-keys)
               (use-modules (guix build utils))
@@ -218,7 +224,7 @@
     (supported-systems '("x86_64-linux"))
     (synopsis "FigCraft interface design app")
     (description
-     "Official FigCraft 0.6.0 Linux binaries, repacked without modification
+     "Official FigCraft Linux binaries, repacked without modification
 and installed with the upstream source and third-party license notices.  The
 application source is MIT or Apache-2.0; ArtCraft brand assets use separate
 non-free terms.")

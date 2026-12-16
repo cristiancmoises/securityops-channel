@@ -22,10 +22,12 @@
            "https://github.com/storytold/deckcraft"
            "Official upstream binary; source code is MIT or Apache-2.0 while the ArtCraft brand assets carry separate non-free terms."))
 
+(define deckcraft-egui-commit "b9770908e0f304896f9658d239a7b29cf8af1564")
+
 (define-public deckcraft
   (package
     (name "deckcraft")
-    (version "0.7.0")
+    (version "0.20.0")
     (source
      (origin
        (method url-fetch)
@@ -33,7 +35,7 @@
              "https://github.com/storytold/deckcraft/releases/download/v"
              version "/deckcraft-" version "-linux-x86_64.tar.gz"))
        (sha256
-        (base32 "17wdz47m57ivmh0prcm26cg43ylxsazyb10hv7gdm448xyr2y2ik"))))
+        (base32 "1j10v43hn4jwqniapbjrmkp5s0lslfm34ggw1ni8lnabk75pd8iv"))))
     (build-system copy-build-system)
     (inputs
      `(("glibc" ,glibc)
@@ -62,23 +64,25 @@
               (method url-fetch)
               (uri (string-append
                     "https://github.com/storytold/deckcraft/archive/refs/"
-                    "tags/v0.7.0.tar.gz"))
+                    "tags/v" version ".tar.gz"))
               (sha256
-               (base32 "1443m6jkf6yrbqlm3kpn4kcymxlby0vc7z9rd2gw4rfhi5d5qq7b"))))
+               (base32 "0di49ysv6cvypkm7bis3lvhmkjqvj8br0vsf182mvrry3kksbv1y"))))
       (list "egui-font-notices"
             (origin
               (method url-fetch)
               (uri (string-append
-                    "https://static.crates.io/crates/epaint_default_fonts/"
-                    "epaint_default_fonts-0.36.2.crate"))
+                    "https://codeload.github.com/storytold/egui/tar.gz/"
+                    deckcraft-egui-commit))
+              (file-name (string-append "deckcraft-egui-" deckcraft-egui-commit
+                                        ".tar.gz"))
               (sha256
-               (base32 "04zs5mqa62jpfzgl2q4fsvjcqhgifxhyvl1rgs4fznyhdp4sjgvp"))))
+               (base32 "11d6cbmznsphyxwg2l8xxjbafkc9jbyfhgc4jmdnivxv34c2crdn"))))
       (list "accesskit-chromium-notice"
             (origin
               (method url-fetch)
               (uri (string-append
                     "https://raw.githubusercontent.com/AccessKit/accesskit/"
-                    "f40dfc01a0c0e76de535969f82fb35e19513737d/"
+                    "ce8164ba92995cfa86005b6259115e08c8244253/"
                     "LICENSE.chromium"))
               (sha256
                (base32 "024kxp0d8n75ib3x7nar6c7jkv3lnv2d6k5slr0vn6nvq7h24l44"))))))
@@ -104,19 +108,21 @@
                 (mkdir-p doc)
                 (invoke "tar" "-xzf" source-docs "-C" doc
                         "--strip-components=1"
-                        "deckcraft-0.7.0/NOTICE"
-                        "deckcraft-0.7.0/ATTRIBUTION.md")
+                        "deckcraft-0.20.0/NOTICE"
+                        "deckcraft-0.20.0/ATTRIBUTION.md"
+                        "deckcraft-0.20.0/LICENSE-MIT"
+                        "deckcraft-0.20.0/LICENSE-APACHE"
+                        "deckcraft-0.20.0/docs/brand/LICENSE-brand.txt"
+                        "deckcraft-0.20.0/licenses/pdf-writer/LICENSE-ICC.txt")
                 (let ((font-doc (string-append
-                                 doc "/crates/epaint_default_fonts-0.36.2")))
+                                 doc "/crates/epaint_default_fonts-0.37.0")))
                   (mkdir-p font-doc)
-                  (invoke "tar" "-xzf" fonts "-C" font-doc
-                          "--strip-components=1"
-                          "epaint_default_fonts-0.36.2/fonts/Hack-Regular.txt"
-                          "epaint_default_fonts-0.36.2/fonts/OFL.txt"
-                          "epaint_default_fonts-0.36.2/fonts/UFL.txt"
-                          (string-append
-                           "epaint_default_fonts-0.36.2/fonts/"
-                           "emoji-icon-font-mit-license.txt"))))))
+                  (apply invoke "tar" "-xzf" fonts "-C" font-doc "--strip-components=3"
+                         (map (lambda (filename)
+                                (string-append "egui-" #$deckcraft-egui-commit
+                                               "/crates/epaint_default_fonts/fonts/" filename))
+                              '("Hack-Regular.txt" "OFL.txt" "UFL.txt"
+                                "egui-icons.txt" "emoji-icon-font-mit-license.txt")))))))
           (add-after 'install-notices 'install-chromium-notice
             (lambda* (#:key inputs #:allow-other-keys)
               (use-modules (guix build utils))
@@ -145,7 +151,7 @@
                   (lambda (port)
                     (display
                      (string-append
-                      "DeckCraft 0.7.0 official upstream binary, repackaged with dependency source notices.\n"
+                      "DeckCraft 0.20.0 official upstream binary, repackaged with dependency source notices.\n"
                       "Symphonia 0.5.5 upstream tag source: "
                       "https://github.com/pdeljanov/Symphonia/archive/refs/tags/v0.5.5.tar.gz\n"
                       "Local copy: sources/Symphonia-v0.5.5.tar.gz\n"
@@ -200,7 +206,7 @@
     (supported-systems '("x86_64-linux"))
     (synopsis "DeckCraft slide editor")
     (description
-     "Official DeckCraft 0.7.0 Linux binaries, repacked without modification
+     "Official DeckCraft Linux binaries, repacked without modification
 and installed with the upstream source and third-party license notices.  The
 application source is MIT or Apache-2.0; ArtCraft brand assets use separate
 non-free terms.")

@@ -22,10 +22,12 @@
            "https://github.com/storytold/effectcraft"
            "Official upstream binary; source code is MIT or Apache-2.0 while the ArtCraft brand assets carry separate non-free terms."))
 
+(define effectcraft-egui-commit "b9770908e0f304896f9658d239a7b29cf8af1564")
+
 (define-public effectcraft
   (package
     (name "effectcraft")
-    (version "0.10.0")
+    (version "0.26.0")
     (source
      (origin
        (method url-fetch)
@@ -33,7 +35,7 @@
              "https://github.com/storytold/effectcraft/releases/download/v"
              version "/effectcraft-" version "-linux-x86_64.tar.gz"))
        (sha256
-        (base32 "0bjphzccbnpj2hsl0jqg18fx0mw52wffpvqq39q9jhykk85gryvn"))))
+        (base32 "0mrpqzzgdbcgyqh2smmx9w5x0wfgm55511z3an5hmfsszmg06xni"))))
     (build-system copy-build-system)
     (inputs
      `(("glibc" ,glibc)
@@ -60,20 +62,28 @@
                     "refs/tags/v0.5.5.tar.gz"))
               (sha256
                (base32 "0h54mhsq4cd1pdwsdracyb1hrlwyp941rk5mnnw85wwy8lfqppn9"))))
+      (list "symphonia-0.6-source"
+            (origin
+              (method url-fetch)
+              (uri (string-append
+                    "https://github.com/pdeljanov/Symphonia/archive/"
+                    "refs/tags/v0.6.1.tar.gz"))
+              (sha256
+               (base32 "16hwfb68xsw5pap3d8a65m0bdz9jfa3pnqv8k4bkc6v9ypsqbxh9"))))
       (list "source-docs"
             (origin
               (method url-fetch)
               (uri (string-append
                     "https://github.com/storytold/effectcraft/archive/"
-                    "refs/tags/v0.10.0.tar.gz"))
+                    "refs/tags/v" version ".tar.gz"))
               (sha256
-               (base32 "1f7dkchd228apjwz9hxw4g1l9ba3mrhn4ksyil941r08ifr8fx5v"))))
+               (base32 "1isfjpas08l3ff0469v70gkbc3jk4h7dhnfh2jn582qrl04cffy6"))))
       (list "accesskit-chromium-notice"
             (origin
               (method url-fetch)
               (uri (string-append
                     "https://raw.githubusercontent.com/AccessKit/accesskit/"
-                    "f40dfc01a0c0e76de535969f82fb35e19513737d/"
+                    "ce8164ba92995cfa86005b6259115e08c8244253/"
                     "LICENSE.chromium"))
               (sha256
                (base32 "024kxp0d8n75ib3x7nar6c7jkv3lnv2d6k5slr0vn6nvq7h24l44"))))
@@ -81,10 +91,12 @@
             (origin
               (method url-fetch)
               (uri (string-append
-                    "https://static.crates.io/crates/epaint_default_fonts/"
-                    "epaint_default_fonts-0.36.2.crate"))
+                    "https://codeload.github.com/storytold/egui/tar.gz/"
+                    effectcraft-egui-commit))
+              (file-name (string-append "effectcraft-egui-" effectcraft-egui-commit
+                                        ".tar.gz"))
               (sha256
-               (base32 "04zs5mqa62jpfzgl2q4fsvjcqhgifxhyvl1rgs4fznyhdp4sjgvp"))))))
+               (base32 "11d6cbmznsphyxwg2l8xxjbafkc9jbyfhgc4jmdnivxv34c2crdn"))))))
     (arguments
      (list
       #:install-plan
@@ -104,17 +116,18 @@
                 (mkdir-p doc)
                 (invoke "tar" "-xzf" source-docs "-C" doc
                         "--strip-components=1"
-                        "effectcraft-0.10.0/NOTICE"
-                        "effectcraft-0.10.0/ATTRIBUTION.md"
-                        "effectcraft-0.10.0/LICENSE-MIT"
-                        "effectcraft-0.10.0/LICENSE-APACHE")
+                        "effectcraft-0.26.0/NOTICE"
+                        "effectcraft-0.26.0/ATTRIBUTION.md"
+                        "effectcraft-0.26.0/LICENSE-MIT"
+                        "effectcraft-0.26.0/LICENSE-APACHE")
                 (invoke "tar" "-xzf" source-docs "-C" doc
                         "--strip-components=3"
-                        "effectcraft-0.10.0/docs/brand/LICENSE-brand.txt"
-                        "effectcraft-0.10.0/assets/app-icon/LICENSE.txt"
-                        "effectcraft-0.10.0/assets/fonts/OFL-Inter.txt"
-                        "effectcraft-0.10.0/assets/fonts/OFL-NotoSerif.txt"
-                        "effectcraft-0.10.0/assets/fonts/OFL-JetBrainsMono.txt"))))
+                        "effectcraft-0.26.0/docs/brand/LICENSE-brand.txt"
+                        "effectcraft-0.26.0/assets/app-icon/LICENSE.txt"
+                        "effectcraft-0.26.0/assets/fonts/OFL-Inter.txt"
+                        "effectcraft-0.26.0/assets/fonts/OFL-NotoSerif.txt"
+                        "effectcraft-0.26.0/assets/fonts/OFL-NotoSansSymbols2.txt"
+                        "effectcraft-0.26.0/assets/fonts/OFL-JetBrainsMono.txt"))))
           (add-after 'install-source-notices 'install-chromium-notice
             (lambda* (#:key inputs #:allow-other-keys)
               (use-modules (guix build utils))
@@ -130,52 +143,54 @@
               (use-modules (guix build utils))
               (let ((doc (string-append #$output
                                         "/share/doc/effectcraft/crates/"
-                                        "epaint_default_fonts-0.36.2"))
+                                        "epaint_default_fonts-0.37.0"))
                     (fonts (assoc-ref inputs "egui-font-notices")))
                 (unless fonts
                   (error "fixed epaint font source missing"))
                 (mkdir-p doc)
-                (invoke "tar" "-xzf" fonts "-C" doc "--strip-components=1"
-                        "epaint_default_fonts-0.36.2/fonts/Hack-Regular.txt"
-                        "epaint_default_fonts-0.36.2/fonts/OFL.txt"
-                        "epaint_default_fonts-0.36.2/fonts/UFL.txt"
-                        (string-append
-                         "epaint_default_fonts-0.36.2/fonts/"
-                         "emoji-icon-font-mit-license.txt")))))
+                (apply invoke "tar" "-xzf" fonts "-C" doc "--strip-components=3"
+                       (map (lambda (filename)
+                              (string-append "egui-" #$effectcraft-egui-commit
+                                             "/crates/epaint_default_fonts/fonts/" filename))
+                            '("Hack-Regular.txt" "OFL.txt" "UFL.txt"
+                              "egui-icons.txt" "emoji-icon-font-mit-license.txt"))))))
           (add-after 'install-font-notices 'install-symphonia-notices
             (lambda* (#:key inputs #:allow-other-keys)
-              (use-modules (guix build utils))
+              (use-modules (guix build utils) (ice-9 format))
               (let* ((doc (string-append #$output "/share/doc/effectcraft"))
-                     (source (assoc-ref inputs "symphonia-source"))
                      (source-dir (string-append doc "/sources"))
-                     (license-dir (string-append doc "/crates/symphonia-0.5.5")))
-                (unless source
-                  (error "fixed Symphonia source archive missing"))
+                     (versions '(("0.5.5" "symphonia-source")
+                                 ("0.6.1" "symphonia-0.6-source"))))
                 (mkdir-p source-dir)
-                (mkdir-p license-dir)
-                (copy-file source
-                           (string-append source-dir "/Symphonia-v0.5.5.tar.gz"))
-                (invoke "tar" "-xzf" source "-C" license-dir
-                        "--strip-components=1" "Symphonia-0.5.5/LICENSE")
+                (for-each
+                 (lambda (entry)
+                   (let* ((version (car entry))
+                          (source (assoc-ref inputs (cadr entry)))
+                          (stem (string-append "Symphonia-" version))
+                          (license-dir (string-append doc "/crates/symphonia-"
+                                                      version)))
+                     (unless source
+                       (error "fixed Symphonia source archive missing" version))
+                     (mkdir-p license-dir)
+                     (copy-file source (string-append source-dir "/Symphonia-v"
+                                                      version ".tar.gz"))
+                     (invoke "tar" "-xzf" source "-C" license-dir
+                             "--strip-components=1"
+                             (string-append stem "/LICENSE"))))
+                 versions)
                 (call-with-output-file (string-append doc "/SOURCES.txt")
                   (lambda (port)
-                    (display
-                     (string-append
-                      "EffectCraft 0.10.0 official upstream binary, "
-                      "repackaged with dependency source notices.\n"
-                      "EffectCraft media depends on FilmCraft codecs at Git commit "
-                      "2c5ba7a72619935f0481f99d59409e0d1844b234; "
-                      "that crate uses Symphonia 0.5.5.\n"
-                      "Symphonia 0.5.5 upstream tag source: "
-                      "https://github.com/pdeljanov/Symphonia/archive/"
-                      "refs/tags/v0.5.5.tar.gz\n"
-                      "SHA-256: c9de8b1d459ef382b8b5b5cc1c48ba9"
-                      "ed30cc3f24ce5a679bba1318235aca440\n"
-                      "Local copy: sources/Symphonia-v0.5.5.tar.gz\n"
-                      "License: crates/symphonia-0.5.5/LICENSE\n"
-                      "This upstream tag is not proof of exact official "
-                      "ELF provenance.\n")
-                     port))))))
+                    (display "EffectCraft upstream Linux bundle\n\n" port)
+                    (display "The release's Cargo.lock lists Symphonia 0.5.5 and 0.6.1.\n" port)
+                    (for-each
+                     (lambda (entry)
+                       (let ((version (car entry)))
+                         (format port
+                                 "Symphonia ~a~%Source: https://github.com/pdeljanov/Symphonia/archive/refs/tags/v~a.tar.gz~%Local copy: sources/Symphonia-v~a.tar.gz~%License: crates/symphonia-~a/LICENSE~%~%"
+                                 version version version version)))
+                     versions)
+                    (display "The sources correspond to the upstream tags listed above.\n"
+                             port))))))
           (add-after 'install-symphonia-notices 'create-launchers
             (lambda* (#:key inputs #:allow-other-keys)
               (use-modules (guix build utils) (ice-9 format) (srfi srfi-13))
@@ -230,7 +245,7 @@
     (supported-systems '("x86_64-linux"))
     (synopsis "EffectCraft compositor")
     (description
-     "Official EffectCraft 0.10.0 Linux binaries, repacked without modification
+     "Official EffectCraft Linux binaries, repacked without modification
 and installed with the upstream source and third-party license notices.  The
 application source is MIT or Apache-2.0; ArtCraft brand assets use separate
 non-free terms.")

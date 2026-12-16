@@ -21,10 +21,12 @@
            "https://github.com/storytold/lightcraft"
            "Official upstream binary; source code is MIT or Apache-2.0 while the ArtCraft brand assets carry separate non-free terms."))
 
+(define lightcraft-egui-commit "07c20531f89717e461c0f387dd1f9649553f9321")
+
 (define-public lightcraft
   (package
     (name "lightcraft")
-    (version "0.8.0")
+    (version "0.23.0")
     (source
      (origin
        (method url-fetch)
@@ -32,7 +34,7 @@
              "https://github.com/storytold/lightcraft/releases/download/v"
              version "/lightcraft-" version "-linux-x86_64.tar.gz"))
        (sha256
-        (base32 "1l8qylwbj0a5kdbva252kd0v9zaj7jdl4c66l4skl7vzkg3frq4z"))))
+        (base32 "0szi2zh5qz313f3qy0bq4wq5m9mf8injddb2yygw7vzqk26i93i2"))))
     (build-system copy-build-system)
     (inputs
      `(("glibc" ,glibc)
@@ -54,15 +56,15 @@
               (method url-fetch)
               (uri (string-append
                     "https://github.com/storytold/lightcraft/archive/"
-                    "refs/tags/v0.8.0.tar.gz"))
+                    "refs/tags/v" version ".tar.gz"))
               (sha256
-               (base32 "1skz1irxjh8097f6l1kjraj2k2hi8j07jpzv14ll67wqnd0jsv25"))))
+               (base32 "0xpibc5xxsgcgadafx5nj75anvbhqs10pcvsw4awxp0zxyzxz7sj"))))
       (list "accesskit-chromium-notice"
             (origin
               (method url-fetch)
               (uri (string-append
                     "https://raw.githubusercontent.com/AccessKit/accesskit/"
-                    "f40dfc01a0c0e76de535969f82fb35e19513737d/"
+                    "ce8164ba92995cfa86005b6259115e08c8244253/"
                     "LICENSE.chromium"))
               (sha256
                (base32 "024kxp0d8n75ib3x7nar6c7jkv3lnv2d6k5slr0vn6nvq7h24l44"))))
@@ -70,10 +72,12 @@
             (origin
               (method url-fetch)
               (uri (string-append
-                    "https://static.crates.io/crates/epaint_default_fonts/"
-                    "epaint_default_fonts-0.36.2.crate"))
+                    "https://codeload.github.com/storytold/egui/tar.gz/"
+                    lightcraft-egui-commit))
+              (file-name (string-append "lightcraft-egui-" lightcraft-egui-commit
+                                        ".tar.gz"))
               (sha256
-               (base32 "04zs5mqa62jpfzgl2q4fsvjcqhgifxhyvl1rgs4fznyhdp4sjgvp"))))))
+               (base32 "0s9mxa7nafqxbj63f0w2wlib82yd1xiq1hj5wmwdp12ah00gdmm0"))))))
     (arguments
      (list
       #:install-plan
@@ -93,10 +97,13 @@
                 (mkdir-p doc)
                 (invoke "tar" "-xzf" source-docs "-C" doc
                         "--strip-components=1"
-                        "lightcraft-0.8.0/assets/ATTRIBUTION.md"
-                        "lightcraft-0.8.0/assets/app-icon/LICENSE.txt"
-                        "lightcraft-0.8.0/assets/fonts/OFL-Inter.txt"
-                        "lightcraft-0.8.0/docs/brand/LICENSE-brand.txt"))))
+                        "lightcraft-0.23.0/NOTICE"
+                        "lightcraft-0.23.0/LICENSE-MIT"
+                        "lightcraft-0.23.0/LICENSE-APACHE"
+                        "lightcraft-0.23.0/assets/ATTRIBUTION.md"
+                        "lightcraft-0.23.0/assets/app-icon/LICENSE.txt"
+                        "lightcraft-0.23.0/assets/fonts/OFL-Inter.txt"
+                        "lightcraft-0.23.0/docs/brand/LICENSE-brand.txt"))))
           (add-after 'install-source-notices 'install-chromium-notice
             (lambda* (#:key inputs #:allow-other-keys)
               (use-modules (guix build utils))
@@ -112,18 +119,17 @@
               (use-modules (guix build utils))
               (let ((doc (string-append #$output
                                         "/share/doc/lightcraft/crates/"
-                                        "epaint_default_fonts-0.36.2"))
+                                        "epaint_default_fonts-0.37.0"))
                     (fonts (assoc-ref inputs "egui-font-notices")))
                 (unless fonts
                   (error "fixed epaint font source missing"))
                 (mkdir-p doc)
-                (invoke "tar" "-xzf" fonts "-C" doc "--strip-components=1"
-                        "epaint_default_fonts-0.36.2/fonts/Hack-Regular.txt"
-                        "epaint_default_fonts-0.36.2/fonts/OFL.txt"
-                        "epaint_default_fonts-0.36.2/fonts/UFL.txt"
-                        (string-append
-                         "epaint_default_fonts-0.36.2/fonts/"
-                         "emoji-icon-font-mit-license.txt")))))
+                (apply invoke "tar" "-xzf" fonts "-C" doc "--strip-components=3"
+                       (map (lambda (filename)
+                              (string-append "egui-" #$lightcraft-egui-commit
+                                             "/crates/epaint_default_fonts/fonts/" filename))
+                            '("Hack-Regular.txt" "OFL.txt" "UFL.txt"
+                              "egui-icons.txt" "emoji-icon-font-mit-license.txt"))))))
           (add-after 'install-font-notices 'create-launchers
             (lambda* (#:key inputs #:allow-other-keys)
               (use-modules (guix build utils) (ice-9 format) (srfi srfi-13))
@@ -170,7 +176,7 @@
     (supported-systems '("x86_64-linux"))
     (synopsis "LightCraft photo editor")
     (description
-     "Official LightCraft 0.8.0 Linux binaries, repacked without modification
+     "Official LightCraft Linux binaries, repacked without modification
 and installed with the upstream source and third-party license notices.  The
 application source is MIT or Apache-2.0; ArtCraft brand assets use separate
 non-free terms.")

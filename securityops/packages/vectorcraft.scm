@@ -21,10 +21,12 @@
            "https://github.com/storytold/vectorcraft"
            "Official upstream binary; source code is MIT or Apache-2.0 while the ArtCraft brand assets carry separate non-free terms."))
 
+(define vectorcraft-egui-commit "6efc317490d9aaac118cd7a2bc9471b0a2eca96d")
+
 (define-public vectorcraft
   (package
     (name "vectorcraft")
-    (version "0.10.0")
+    (version "0.25.3")
     (source
      (origin
        (method url-fetch)
@@ -32,7 +34,7 @@
              "https://github.com/storytold/vectorcraft/releases/download/v"
              version "/vectorcraft-" version "-linux-x86_64.tar.gz"))
        (sha256
-        (base32 "1z56bacx5isgx7cdvva8791hafm7yw29a1n3nk4khw47jahkamx5"))))
+        (base32 "1wcm74szy42y7prhy8cwnyycv5ddi6jvvfs466294dr7csr33hz7"))))
     (build-system copy-build-system)
     (inputs
      `(("glibc" ,glibc)
@@ -55,15 +57,15 @@
               (method url-fetch)
               (uri (string-append
                     "https://github.com/storytold/vectorcraft/archive/"
-                    "refs/tags/v0.10.0.tar.gz"))
+                    "refs/tags/v" version ".tar.gz"))
               (sha256
-               (base32 "06ir9hm2vgcf8z0qlz3s3lzmacbka6gbh886d80km61vg039i94w"))))
+               (base32 "0rnhhsrrrnx81034nc4bcygavw4d37jq96sxvsanmzrxp9rczbfy"))))
       (list "accesskit-chromium-notice"
             (origin
               (method url-fetch)
               (uri (string-append
                     "https://raw.githubusercontent.com/AccessKit/accesskit/"
-                    "f40dfc01a0c0e76de535969f82fb35e19513737d/"
+                    "f3026222559c7f5f46d8f25cb7404de68eb149f0/"
                     "LICENSE.chromium"))
               (sha256
                (base32 "024kxp0d8n75ib3x7nar6c7jkv3lnv2d6k5slr0vn6nvq7h24l44"))))
@@ -71,10 +73,12 @@
             (origin
               (method url-fetch)
               (uri (string-append
-                    "https://static.crates.io/crates/epaint_default_fonts/"
-                    "epaint_default_fonts-0.36.2.crate"))
+                    "https://codeload.github.com/storytold/egui/tar.gz/"
+                    vectorcraft-egui-commit))
+              (file-name (string-append "vectorcraft-egui-" vectorcraft-egui-commit
+                                        ".tar.gz"))
               (sha256
-               (base32 "04zs5mqa62jpfzgl2q4fsvjcqhgifxhyvl1rgs4fznyhdp4sjgvp"))))))
+               (base32 "0vqgfmb1xwnz79rskddbk2nn04s375x3lrxzx69pip5jc4k16yzq"))))))
     (arguments
      (list
       #:install-plan
@@ -94,17 +98,18 @@
                 (mkdir-p doc)
                 (invoke "tar" "-xzf" source-docs "-C" doc
                         "--strip-components=1"
-                        "vectorcraft-0.10.0/NOTICE"
-                        "vectorcraft-0.10.0/ASSETS.md"
-                        "vectorcraft-0.10.0/LICENSE-MIT"
-                        "vectorcraft-0.10.0/LICENSE-APACHE"
-                        "vectorcraft-0.10.0/docs/brand/LICENSE-brand.txt"
-                        "vectorcraft-0.10.0/assets/app-icon/LICENSE.txt"
-                        "vectorcraft-0.10.0/assets/icons/LICENSE-lucide.txt"
-                        "vectorcraft-0.10.0/assets/fonts/OFL-Inter.txt"
-                        "vectorcraft-0.10.0/assets/fonts/OFL-JetBrainsMono.txt"
-                        "vectorcraft-0.10.0/assets/fonts/OFL-SourceSans3.txt"
-                        "vectorcraft-0.10.0/assets/fonts/OFL-SourceSerif4.txt"))))
+                        "vectorcraft-0.25.3/NOTICE"
+                        "vectorcraft-0.25.3/ASSETS.md"
+                        "vectorcraft-0.25.3/LICENSE-MIT"
+                        "vectorcraft-0.25.3/LICENSE-APACHE"
+                        "vectorcraft-0.25.3/docs/brand/LICENSE-brand.txt"
+                        "vectorcraft-0.25.3/assets/app-icon/LICENSE.txt"
+                        "vectorcraft-0.25.3/assets/icons/LICENSE-lucide.txt"
+                        "vectorcraft-0.25.3/assets/fonts/OFL-Inter.txt"
+                        "vectorcraft-0.25.3/assets/fonts/OFL-JetBrainsMono.txt"
+                        "vectorcraft-0.25.3/assets/fonts/OFL-SourceSans3.txt"
+                        "vectorcraft-0.25.3/assets/fonts/OFL-SourceSerif4.txt"
+                        "vectorcraft-0.25.3/licenses/pdf-backend/hayro-interpret/assets/LICENSE_FOXIT"))))
           (add-after 'install-source-notices 'install-chromium-notice
             (lambda* (#:key inputs #:allow-other-keys)
               (use-modules (guix build utils))
@@ -120,18 +125,17 @@
               (use-modules (guix build utils))
               (let ((doc (string-append #$output
                                         "/share/doc/vectorcraft/crates/"
-                                        "epaint_default_fonts-0.36.2"))
+                                        "epaint_default_fonts-0.37.0"))
                     (fonts (assoc-ref inputs "egui-font-notices")))
                 (unless fonts
                   (error "fixed epaint font source missing"))
                 (mkdir-p doc)
-                (invoke "tar" "-xzf" fonts "-C" doc "--strip-components=1"
-                        "epaint_default_fonts-0.36.2/fonts/Hack-Regular.txt"
-                        "epaint_default_fonts-0.36.2/fonts/OFL.txt"
-                        "epaint_default_fonts-0.36.2/fonts/UFL.txt"
-                        (string-append
-                         "epaint_default_fonts-0.36.2/fonts/"
-                         "emoji-icon-font-mit-license.txt")))))
+                (apply invoke "tar" "-xzf" fonts "-C" doc "--strip-components=3"
+                       (map (lambda (filename)
+                              (string-append "egui-" #$vectorcraft-egui-commit
+                                             "/crates/epaint_default_fonts/fonts/" filename))
+                            '("Hack-Regular.txt" "OFL.txt" "UFL.txt"
+                              "egui-icons.txt" "emoji-icon-font-mit-license.txt"))))))
           (add-after 'install-font-notices 'create-launchers
             (lambda* (#:key inputs #:allow-other-keys)
               (use-modules (guix build utils) (ice-9 format) (srfi srfi-13))
@@ -178,7 +182,7 @@
     (supported-systems '("x86_64-linux"))
     (synopsis "VectorCraft vector editor")
     (description
-     "Official VectorCraft 0.10.0 Linux binaries, repacked without modification
+     "Official VectorCraft Linux binaries, repacked without modification
 and installed with the upstream source and third-party license notices.  The
 application source is MIT or Apache-2.0; ArtCraft brand assets use separate
 non-free terms.")

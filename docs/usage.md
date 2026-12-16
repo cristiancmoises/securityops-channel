@@ -9,6 +9,39 @@ maps package names to modules. `(securityops packages applications)` and
 `(securityops packages apps)` remain compatibility re-exports; Esquema's old
 `(securityops packages containers)` import also remains available.
 
+## ArtCraft file imports
+
+Each application has its own package and entry point. Install the package
+for the file type you use. For example, `guix install cadcraft` provides
+both CADCraft and `cadcraft-cli`.
+
+| Application | Checked workflow |
+|---|---|
+| CADCraft | Import DXF, save DWG and reopen the same drawing |
+| DeckCraft | Read the slides in a PPTX presentation |
+| DesignCraft | Export a native design to PDF |
+| EffectCraft | Import PNG footage |
+| FigCraft | Import SVG and export PNG |
+| FilmCraft | Import PNG into the media bin |
+| GridCraft | Convert CSV to XLSX and reopen the sheet with accented text |
+| LightCraft | Import a PNG into the library and export it |
+| PdfCraft | Open a PDF, extract text and render a page |
+| PhotoCraft | Import PNG into a project and export the image |
+| SoundCraft | Import a WAV audio file |
+| VectorCraft | Convert SVG to PDF and reopen both formats |
+| WordCraft | Import a text file, save DOCX and reopen it |
+
+Use the application entry points from your Guix profile for desktop imports.
+The CLI variants also accept quoted paths when filenames contain spaces.
+
+```sh
+cadcraft-cli convert "Drawing.dxf" "Drawing copy.dwg"
+cadcraft-cli info --compact "Drawing copy.dwg"
+gridcraft-cli convert "Source data.csv" "Imported data.xlsx"
+pdfcraft-cli render "Source document.pdf" --page 1 --out "Page preview.png"
+wordcraft-cli convert "Source text.txt" "Imported document.docx"
+```
+
 ## WhatsAppel: Emacs workspace and Guile bridge
 
 The `whatsappel` package provides the 3.3.1 Emacs client, Python workers and
@@ -1168,8 +1201,8 @@ a Guix System service, use the bundled service type:
 `xlibre-server`, its drivers and the compatibility `(xlibre)` module are
 included in SecurityOps. No external XLibre channel is required. Use
 `((securityops packages xlibre) #:prefix so:)` and `so:xlibre-server`.
-The server source remains pinned to 25.2.3; the obsolete Intel-driver patch
-is omitted because its policy is already upstream.
+The channel uses stable XLibre 25.2.4. Upstream includes the Intel driver
+policy used by this release.
 
 Scheme resolves a package through the module you import. Importing the channel
 with a prefix makes that choice explicit, including for packages whose names
