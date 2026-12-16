@@ -56,6 +56,8 @@ declare -A CHECKER=(
   [ungoogled-chromium-bin]=latest_ungoogled
   [xlibre-server]=latest_xlibre
   [esquema]=latest_esquema
+  [hydra]=latest_hydra
+  [proxychains-ng]=latest_proxychains
 )
 declare -A CHECK_FILE=(
   [torbrowser]="tor.scm"
@@ -66,12 +68,15 @@ declare -A CHECK_FILE=(
   [ungoogled-chromium-bin]="chromium.scm"
   [xlibre-server]="xlibre.scm (requires guix-xlibre)"
   [esquema]="esquema.scm (re-vendor source)"
+  [hydra]="security.scm"
+  [proxychains-ng]="security.scm (override the inherited Guix recipe)"
 )
 # First-party apps (forge / github) -> "host:repo" ; checked via tags.
 declare -A FORGE_APP=(
   [evelin-bin]=securityops-co:evelin
   [btp]=securityops:btp
   [mirim]=codeberg:berkeley/mirim
+  [torando]=codeberg:berkeley/torando
   [torando-gui]=codeberg:berkeley/torando-gui
   [zupt]=github:cristiancmoises/zupt
   [zupt-gui]=github:cristiancmoises/zupt
@@ -84,6 +89,7 @@ declare -A FORGE_FILE=(
   [evelin-bin]="evelin.scm (re-vendor source)"
   [btp]="btp.scm (re-vendor source)"
   [mirim]="mirim.scm (re-vendor source)"
+  [torando]="torando.scm (re-vendor source)"
   [torando-gui]="torando-gui.scm (re-vendor source)"
   [zupt]="zupt.scm (re-vendor source)"
   [zupt-gui]="zupt.scm (re-vendor source)"
@@ -221,6 +227,9 @@ latest_forge() { # arg: host:repo  -> newest tag
     | sed -E 's#.*refs/tags/##; s#\^\{\}##' | grep -E '[0-9]' | head -1 || echo '?'
 }
 
+latest_hydra() { latest_forge github:vanhauser-thc/thc-hydra; }
+latest_proxychains() { latest_forge github:rofl0r/proxychains-ng; }
+
 # ---- check -------------------------------------------------------------------
 UPDATES_AUTO=()   # "pkg cur new"   (guix refresh can apply)
 UPDATES_MANUAL=() # "pkg cur new where"
@@ -247,8 +256,12 @@ do_check() {
     if [ -n "$new" ]; then
       printf '  %s%-22s%s %s -> %s%s%s   %s(guix refresh -u)%s\n' "$B" "$p" "$R" "$cur" "$GRN" "$new" "$R" "$D" "$R"
       UPDATES_AUTO+=("$p $cur $new")
-    else
+    elif printf '%s\n' "$out" | grep -Fq ": $cur is already the latest version of $p"; then
       printf '  %-22s %s%s (latest)%s\n' "$p" "$D" "$cur" "$R"
+    else
+      printf '  %-22s %s%s%s   %s? upstream version was not established%s\n' \
+        "$p" "$D" "$cur" "$R" "$YEL" "$R"
+      UNKNOWN_CHECKS+=("$p")
     fi
   done
 

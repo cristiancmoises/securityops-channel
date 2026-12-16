@@ -1,0 +1,35 @@
+Tailscale 1.106.4 vendored source subset
+Upstream commit 495fc46e0376ace00c2c941cafd9d43a7be01e73; Go 1.27.4.
+Start from go mod vendor at this commit, verified with go mod verify.
+Original vendor tar.xz SHA-256 bd55824c5548a5ebbe58a96d973691334f26177113b251345d494e2fcf90495c.
+Remove the following complete module directories and their exact package rows in vendor/modules.txt. Preserve module headers, explicit markers and go.mod and go.sum.
+Module-tree SHA-256 hashes cover sorted sha256sum --zero records with vendor/-prefixed filenames.
+3ce88c0aa9c9536f2dcade78da112fc75000dccd69e121e80611b1a2afd7ccc2  github.com/gokrazy/firmware v0.0.0-20261117115341-d8b761d7b4ca
+4df4082e6d736bf5c25f18375d754b05779f2ca9d54d2d8142cd0508da903b21  github.com/gokrazy/kernel.amd64 v0.0.0-20261122110609-17ff614bf8bc
+0ae086816ddc6ab86b48b0d255f37b03e1087f8ef42aaedd4c2bdc927d016262  github.com/gokrazy/kernel.arm64 v0.0.0-20261122124656-03045c240b24
+67fe18b1f023676790f48309ee3a7346f64dfbc13721f98c00eb7cacae004e10  github.com/gokrazy/kernel.rpi v0.0.0-20261122104422-a4a58496f7f6
+2ed987aac09b24ba1681fe95ffcdbb133991f9acb1e262515a3d0baefbbeca83  github.com/gokrazy/rpi-eeprom v0.0.0-20261118113622-fb3324aa4fc1
+
+The following individually pinned files are unused by the two Linux commands and four tested packages. They contain development instructions, environment fixtures, or public SSH private-key test vectors. Remove these exact paths (original SHA-256):
+1f4486f47c671ff0642bb7ca8314e3f8f553d1d69044577a75d3e0bd957578ed  github.com/alecthomas/chroma/v2/AGENTS.md
+2168a4157d60d8a297fdb81adf342c4680e9e59475c88af49d6d56aa7d7b127e  github.com/aws/smithy-go/AGENTS.md
+66e99c143c7212cd018b67c3c8e8cf7e77d6ab464e6eff92a85f067d25ca7781  github.com/clipperhouse/displaywidth/AGENTS.md
+4f18e644c5ea375e6df74def90e0b0a5c3d53af651363dee21cc92c78263e82d  github.com/coder/websocket/AGENTS.md
+0702d8f520008e16695624f5f3d4bedef37db242b2ff79e2f28e8613f2309b22  github.com/pelletier/go-toml/v2/AGENTS.md
+9b2c2f19304f6d42e8cc666462f32c57c3ae3602d4ef9534d7d7a06fc77fdd46  github.com/securego/gosec/v2/.env.example
+7de34397fee2dcff41acb40db03dac163b49d0d0a7c3cca91535af80c0be053d  github.com/securego/gosec/v2/CLAUDE.md
+7ab5d8d685b68c3c9e2a73beda1e487333f77d50d4f92864625ff28447e4e6ce  github.com/subosito/gotenv/.env
+92249c4297cde890c31c945b413656cec6b2501ca830f5983b39717390ba6717  github.com/subosito/gotenv/.env.invalid
+31ad55876105e55c7905eeda039e921aa7f7bd8194d54087bdb523f0f101a7be  github.com/timonwong/loggercheck/AGENTS.md
+10f57052605ac4e805a15043bb3c480fee44ed6fb04ba4f3b6dad8e71848167b  go.opentelemetry.io/otel/AGENTS.md
+bde446dddb0e6876ef2b015bad53a8f990ca8690e8122dc6f7360fcc4bc8620d  go.opentelemetry.io/otel/CLAUDE.md
+bc467be2566823604cf8cb40d36c1f1eae9d3cbb84e17e6021247a70e5312c3d  golang.org/x/crypto/ssh/testdata/keys.go
+
+All retained files mode 0640; directories 0750. No links.
+
+The 51 ZUPT archives each contain complete files under vendor/.
+Use tailscale-1.106.4-vendor.sha256 to verify the archives in extraction order.
+For the restored tree, the sorted SHA-256 file manifest has digest
+2300da5e96622a6c65b41edf7811e9cd06bd8551d0b9be9dfd5fd23329d2f8b6.
+The sorted file type, mode, path and link-target records have digest
+198e1ece79936e09852009d1cd06243e313f386e16f942d86d4ef253e5cfa9fe.

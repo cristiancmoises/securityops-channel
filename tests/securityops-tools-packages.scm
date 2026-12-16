@@ -8,9 +8,10 @@
   '((evelin evelin-bin "evelin-bin" "4.4.0" applications)
     (btp btp "btp" "0.7" applications)
     (mirim mirim "mirim" "1.1.1" applications)
-    (torando-gui torando-gui "torando-gui" "1.4.1" applications)
-    (zupt zupt "zupt" "5.2.9" applications)
-    (zupt zupt-gui "zupt-gui" "5.2.9" applications)
+    (torando torando "torando" "2.0.2" #f)
+    (torando-gui torando-gui "torando-gui" "1.4.2" applications)
+    (zupt zupt "zupt" "5.2.11" applications)
+    (zupt zupt-gui "zupt-gui" "5.2.11" applications)
     (turborec turborec "turborec" "3.10.4" applications)
     (turborec turborec-nvidia-new-feature "turborec-nvidia-new-feature" "3.10.4" applications)
     (moneyprinterturbo moneyprinterturbo "moneyprinterturbo" "1.3.10" applications)
@@ -79,6 +80,10 @@
                            (resolve-interface '(securityops packages apps))
                            symbol)))))))))
    %expected-projects)
+  (test-eq "Torando GUI uses the updated channel Tor"
+    (@ (securityops packages tor) tor)
+    (lookup-package-input
+     (@ (securityops packages torando-gui) torando-gui) "tor"))
   (let* ((load-errors '())
          ;; Use the real Guix/Toys helpers. A compatibility export may be visited
          ;; first, while the package location must still record its own source.

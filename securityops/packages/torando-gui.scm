@@ -5,16 +5,19 @@
   #:use-module (guix packages)
   #:use-module (guix gexp)
   #:use-module (guix build-system copy)
+  #:use-module (gnu packages base)
   #:use-module (gnu packages python)
-  #:use-module (gnu packages tor)
+  #:use-module (gnu packages nss)
+  #:use-module ((securityops packages tor) #:select (tor))
   #:use-module (gnu packages linux)
+  #:use-module (securityops packages zupt)
   #:use-module ((guix licenses) #:prefix license:))
 
 ;;; torando-gui — loopback web GUI + root daemon that routes ONE local user's
 ;;; egress through Tor (transparent proxy + killswitch), automating the upstream
 ;;; torando iptables rules plus torrc/resolv.conf management.  Pure-Python
 ;;; (stdlib only), so it is built FROM SOURCE with copy-build-system — no
-;;; compile, no patchelf.  Source is the vendored 1.4.1 release snapshot
+;;; compile, no patchelf.  Source is the vendored 1.4.2 release snapshot
 ;;; (vendored to keep the channel self-contained / buildable offline).  The two FHS shims call a
 ;;; bare `python3' and assume /usr/lib; the wrap-shims phase rewrites them to the
 ;;; store python3 and prepends the store bins of the tools the root daemon execs
@@ -27,10 +30,11 @@
 (define-public torando-gui
   (package
     (name "torando-gui")
-    (version "1.4.1")
-    (source (local-file "sources/torando-gui-1.4.1-src.tar.gz"))
+    (version "1.4.2")
+    (source (local-file "sources/torando-gui-1.4.2-source.zupt"))
     (build-system copy-build-system)
-    (inputs (list python tor iptables e2fsprogs))
+    (native-inputs (list zupt))
+    (inputs (list python tor iptables e2fsprogs nss-certs coreutils))
     (arguments
      (list
       #:install-plan
@@ -50,6 +54,11 @@
           ("LICENSE"         "share/doc/torando-gui/LICENSE"))
       #:phases
       #~(modify-phases %standard-phases
+          (replace 'unpack
+            (lambda* (#:key source #:allow-other-keys)
+              (invoke "zupt" "test" source)
+              (invoke "zupt" "extract" "-t" "1" "-o" "unpacked" source)
+              (chdir "unpacked/torando-gui-1.4.2")))
           ;; No ELF payload (pure Python + /bin/sh shims).
           (delete 'strip)
           (delete 'validate-runpath)
@@ -58,8 +67,12 @@
               (let* ((out    (assoc-ref outputs "out"))
                      (lib    (string-append out "/lib/torando-gui"))
                      (python (string-append (assoc-ref inputs "python") "/bin/python3"))
+                     (certificate-directory
+                      (string-append (assoc-ref inputs "nss-certs") "/etc/ssl/certs"))
+                     (certificates (string-append out "/etc/ssl/certs/ca-certificates.crt"))
                      (path   (string-join
-                              (list (string-append (assoc-ref inputs "python") "/bin")
+                              (list (string-append (assoc-ref inputs "coreutils") "/bin")
+                                  (string-append (assoc-ref inputs "python") "/bin")
                                     (string-append (assoc-ref inputs "iptables") "/sbin")
                                     (string-append (assoc-ref inputs "iptables") "/bin")
                                     (string-append (assoc-ref inputs "e2fsprogs") "/sbin")
@@ -74,9 +87,22 @@
 # produced by the securityops channel: self-contained launcher.
 export PYTHONPATH=\"~a${PYTHONPATH:+:$PYTHONPATH}\"
 export PATH=\"~a${PATH:+:$PATH}\"
-exec ~a -m ~a \"$@\"\n"
-                                lib path python module)))
+export SSL_CERT_FILE=\"~a\"
+exec ~a -B -m ~a \"$@\"\n"
+                                lib path certificates python module)))
                     (chmod p #o755)))
+                (let ((roots (sort (find-files certificate-directory "\\.pem$") string<?)))
+                  (when (null? roots) (error "Mozilla CA certificates are missing"))
+                  (mkdir-p (dirname certificates))
+                  (call-with-output-file certificates
+                    (lambda (port)
+                      (for-each
+                       (lambda (file)
+                         (call-with-input-file file
+                           (lambda (input)
+                             (display ((@ (ice-9 textual-ports) get-string-all) input) port))))
+                       roots)))
+                  (chmod certificates #o444))
                 (write-shim "torando-gui"  "torando_gui.launcher")
                 (write-shim "torando-guid" "torando_gui")
                 (substitute* (string-append out "/lib/systemd/system/torando-gui.service")

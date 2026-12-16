@@ -21,7 +21,8 @@ Este canal simplesmente não existiria sem esse trabalho.
 ## Destaques de segurança e produtividade
 
 O canal inclui Burp Suite 2026.10.1 para interceptação HTTP e testes de
-aplicações, além de Maltego 4.14.0 para análise de vínculos e investigações.
+aplicações, ZAP 2.17.1 (`zaproxy`) para testes de segurança em aplicações web
+e Maltego 4.14.0 para análise de vínculos e investigações.
 Essas ferramentas de segurança acompanham a suíte completa de produtividade
 ArtCraft: CADCraft, DeckCraft, DesignCraft, EffectCraft, FigCraft, FilmCraft,
 GridCraft, LightCraft, PdfCraft, PhotoCraft, SoundCraft, VectorCraft e
@@ -33,6 +34,10 @@ mostra os formatos verificados. As versões aparecem no catálogo abaixo.
 A tabela lista todos os pacotes exportados. A build farm avalia os
 pacotes marcados com `x86_64-linux`. As entradas marcadas com `Outro alvo`
 cobrem ARM, i686 ou PowerPC.
+
+O pacote Glances segue a tag `v5.0.0.1` do projeto. A correção alterou apenas
+a configuração do Docker Compose. Por isso, `glances --version` e os metadados
+do pacote Python indicam `5.0.0`. [Alterações no projeto](https://github.com/nicolargo/glances/compare/v5.0.0...v5.0.0.1)
 
 <!-- package-catalog:start -->
 
@@ -77,7 +82,7 @@ cobrem ARM, i686 ou PowerPC.
 | `security` | `fping` | `fping` | 5.6 | x86_64-linux |
 | `river` | `fuzzel-latest` | `fuzzel` | 1.15.0 | x86_64-linux |
 | `xmonad` | `ghc-xmonad-contrib` | `ghc-xmonad-contrib` | 0.18.2 | x86_64-linux |
-| `monitoring` | `glances` | `glances` | 5.0.0 | x86_64-linux |
+| `monitoring` | `glances` | `glances` | 5.0.0.1 | x86_64-linux |
 | `terminals` | `go-github-com-ebitengine-purego` | `go-github-com-ebitengine-purego` | 0.11.3 | x86_64-linux |
 | `terminals` | `go-github-com-emmansun-base64` | `go-github-com-emmansun-base64` | 0.11.0 | x86_64-linux |
 | `terminals` | `go-github-com-kovidgoyal-go-shm-v2` | `go-github-com-kovidgoyal-go-shm-v2` | 2.0.1 | x86_64-linux |
@@ -100,7 +105,7 @@ cobrem ARM, i686 ou PowerPC.
 | `river` | `libevdev-latest` | `libevdev` | 1.14.0 | x86_64-linux |
 | `river` | `libinput-minimal-latest` | `libinput-minimal` | 1.32.0 | x86_64-linux |
 | `electronics` | `libngspice` | `libngspice` | 47 | x86_64-linux |
-| `browsers` | `librewolf` | `librewolf` | 160.0-1 | x86_64-linux |
+| `browsers` | `librewolf` | `librewolf` | 162.0-1 | x86_64-linux |
 | `river` | `libxkbcommon-latest` | `libxkbcommon` | 1.13.2 | x86_64-linux |
 | `lightcraft` | `lightcraft` | `lightcraft` | 0.23.0 | x86_64-linux |
 | `linux-libre-7-2-11` | `linux-libre-7.2.11` | `linux-libre` | 7.2.11 | x86_64-linux |
@@ -122,6 +127,7 @@ cobrem ARM, i686 ou PowerPC.
 | `nvidia` | `nvidia-driver-new-feature` | `nvidia-driver-new-feature` | 615.78.08 | x86_64-linux |
 | `nvidia` | `nvidia-firmware-new-feature` | `nvidia-firmware-new-feature` | 615.78.08 | x86_64-linux |
 | `nvidia` | `nvidia-module-new-feature` | `nvidia-module-new-feature` | 615.78.08 | x86_64-linux |
+| `java` | `openjdk21-latest` | `openjdk` | 21.0.13.1 | x86_64-linux |
 | `openpace` | `openpace` | `openpace` | 1.1.4 | x86_64-linux |
 | `video` | `openshot` | `openshot` | 4.1.1 | x86_64-linux |
 | `pdfcraft` | `pdfcraft` | `pdfcraft` | 0.23.2 | x86_64-linux |
@@ -144,7 +150,8 @@ cobrem ARM, i686 ou PowerPC.
 | `river` | `swaybg-latest` | `swaybg` | 1.2.2 | x86_64-linux |
 | `river` | `swaylock-latest` | `swaylock` | 1.8.6 | x86_64-linux |
 | `tor` | `tor` | `tor` | 0.4.9.18 | x86_64-linux |
-| `applications` | `torando-gui` | `torando-gui` | 1.4.1 | x86_64-linux |
+| `applications` | `torando-gui` | `torando-gui` | 1.4.2 | x86_64-linux |
+| `torando` | `torando` | `torando` | 2.0.2 | x86_64-linux |
 | `tor` | `torbrowser-assets` | `torbrowser-assets` | 16.0.4 | x86_64-linux |
 | `tor` | `torbrowser` | `torbrowser` | 16.0.4 | x86_64-linux |
 | `applications` | `turborec-nvidia-new-feature` | `turborec-nvidia-new-feature` | 3.10.4 | x86_64-linux |
@@ -236,9 +243,11 @@ cobrem ARM, i686 ou PowerPC.
 | `zabbix` | `zabbix-sender` | `zabbix-sender` | 8.0.0 | x86_64-linux |
 | `zabbix` | `zabbix-server` | `zabbix-server` | 8.0.0 | x86_64-linux |
 | `zabbix` | `zabbix-web-service` | `zabbix-web-service` | 8.0.0 | x86_64-linux |
+| `tailscale` | `tailscale` | `tailscale` | 1.106.4 | x86_64-linux |
+| `zaproxy` | `zaproxy` | `zaproxy` | 2.17.1 | x86_64-linux |
 | `zen` | `zen-browser-bin` | `zen-browser-bin` | 1.23.4b | x86_64-linux |
-| `applications` | `zupt-gui` | `zupt-gui` | 5.2.9 | x86_64-linux |
-| `applications` | `zupt` | `zupt` | 5.2.9 | x86_64-linux |
+| `applications` | `zupt-gui` | `zupt-gui` | 5.2.11 | x86_64-linux |
+| `applications` | `zupt` | `zupt` | 5.2.11 | x86_64-linux |
 
 <!-- package-catalog:end -->
 
@@ -306,6 +315,26 @@ Instalar no perfil do usuário não substitui automaticamente um pacote do
 Guix Home ou do sistema. Reconfigure o perfil responsável pelo pacote.
 Use `(commit "...")` para fixar uma revisão reproduzível.
 
+### ZUPT 5.2.11
+
+`zupt` fornece a CLI em Rust e documentação em português e inglês.
+`zupt-gui` fornece a interface de desktop Rust/Qt Quick e usa a CLI
+correspondente do store. A criptografia híbrida nativa com chaves novas usa
+ML-KEM-1024 + X25519; backups antigos ML-KEM-768 continuam legíveis. Novos
+arquivos criptografados usam o formato 1.7 e precisam do leitor 5.2.11 ou
+posterior. O `libvuptsdk`, distribuído separadamente, não faz parte destes builds.
+
+```sh
+guix install zupt zupt-gui
+zupt --version
+zupt-gui --version
+zupt-gui
+```
+
+Consulte os guias de [instalação](https://github.com/cristiancmoises/zupt/blob/v5.2.11/INSTALL.md)
+e da [GUI](https://github.com/cristiancmoises/zupt/blob/v5.2.11/gui/README.md)
+do projeto para comandos, dependências e restauração dos dados.
+
 ## Pacotes pré-compilados
 
 O cache público de substitutos está disponível em
@@ -317,9 +346,9 @@ comunicação 1.6. Os demais pacotes dependem das verificações de build e redi
 um build concluído na [farm](https://farm.securityops.co/) não significa que
 ele já foi publicado.
 
-As versões selecionadas das receitas estão abaixo. A tabela descreve a revisão
-do canal, incluindo a versão candidata do XLibre. Consulte a farm para
-acompanhar o build e a disponibilidade pública dos substitutos.
+A tabela abaixo mostra versões selecionadas das receitas nesta revisão do
+canal. Consulte a farm para acompanhar os builds e a disponibilidade pública
+dos substitutos.
 
 | Receita | Versão |
 |---|---|
@@ -328,6 +357,8 @@ acompanhar o build e a disponibilidade pública dos substitutos.
 | sdb | 2.6.4 |
 | Tor | 0.4.9.18 |
 | Tor Browser | 16.0.4 |
+| [ZAP (Zed Attack Proxy)](https://www.zaproxy.org/) (`zaproxy`) | 2.17.1 |
+| [Tailscale](https://tailscale.com/) (`tailscale`) | 1.106.4 |
 | yt-dlp | 2026.12.12 |
 | OpenShot | 4.1.1 |
 | Kitty | 0.51.1 |
@@ -393,6 +424,18 @@ MatLivre e sua integração com o Emacs usam o mesmo módulo:
 |---|---|
 | `matlivre` | `(securityops packages matlivre)` |
 | `emacs-matlibre` | `(securityops packages matlivre)` |
+
+Alguns módulos de aplicativos:
+
+| Pacote Guix | Módulo da receita |
+|---|---|
+| `torando` | `(securityops packages torando)` |
+| `torando-gui` | `(securityops packages torando-gui)` |
+| `zupt`, `zupt-gui` | `(securityops packages zupt)` |
+| `matlivre` | `(securityops packages matlivre)` |
+| `emacs-matlibre` | `(securityops packages matlivre)` |
+| `tailscale` | `(securityops packages tailscale)` |
+| `zaproxy` | `(securityops packages zaproxy)` |
 
 ### Zen Browser
 
@@ -561,6 +604,9 @@ assinatura e não autentica pela introdução acima.
 Consulte o [README em inglês](README.md#build-and-check-a-local-checkout) para os
 comandos de validação local. O comando `./update-channel check` verifica somente
 os pacotes cadastrados no script, não o canal inteiro.
+Consultas sem confirmação da versão upstream são indicadas como incompletas
+e retornam código diferente de zero. Hydra, proxychains-ng e Torando têm
+consulta de versões para atualização deliberada das fontes.
 
 Fish exige dependências Cargo correspondentes; Emacs exige patches compatíveis.
 Pacotes binários e aplicativos com fontes incluídas precisam de atualização
@@ -596,3 +642,6 @@ Cada programa mantém sua própria licença. Veja [LICENSING.pt-BR.md](LICENSING
 `matlivre` 0.2.1 e `emacs-matlibre` oferecem computação científica no
 aplicativo gráfico e no Emacs gráfico ou terminal. Consulte [instalação,
 comandos e requisitos da buildfarm](docs/matlivre.md).
+
+O [guia do Torando](docs/torando.md) descreve o CLI 2.0.2, a atualização
+da GUI 1.4.2 e o ajuste dos certificados CA.

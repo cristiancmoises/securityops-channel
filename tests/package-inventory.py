@@ -6,15 +6,16 @@ Run from the checkout: python3 tests/package-inventory.py
 import subprocess
 
 expected = {
-    ("zupt", "zupt", "5.2.9"),
-    ("zupt", "zupt-gui", "5.2.9"),
+    ("zupt", "zupt", "5.2.11"),
+    ("zupt", "zupt-gui", "5.2.11"),
     ("evelin", "evelin-bin", "4.4.0"),
     ("turborec", "turborec", "3.10.4"),
     ("turborec", "turborec-nvidia-new-feature", "3.10.4"),
     ("mirim", "mirim", "1.1.1"),
     ("btp", "btp", "0.7"),
     ("whatsappel", "whatsappel", "3.3.1"),
-    ("torando-gui", "torando-gui", "1.4.1"),
+    ("torando", "torando", "2.0.2"),
+    ("torando-gui", "torando-gui", "1.4.2"),
     ("moneyprinterturbo", "moneyprinterturbo", "1.3.10"),
     ("guixvis", "guixvis", "0.10.0"),
     ("esquema", "esquema", "0.3.0"),

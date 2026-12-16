@@ -9,7 +9,7 @@
 (test-begin "runtime-release-parity")
 (test-equal "age stable" "1.4.0" (package-version security:age))
 (test-equal "sdb stable" "2.6.4" (package-version security:sdb))
-(test-equal "Glances stable" "5.0.0" (package-version monitoring:glances))
+(test-equal "Glances stable" "5.0.0.1" (package-version monitoring:glances))
 (test-equal "Kitty stable" "0.51.1" (package-version terminals:kitty))
 (test-assert "Glances declares its requests dependency"
   (lookup-package-propagated-input monitoring:glances "python-requests"))

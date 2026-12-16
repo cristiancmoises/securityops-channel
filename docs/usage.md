@@ -150,6 +150,28 @@ The test downloads toolchains and prints the retained state directory; use
 an adequately sized `TMPDIR`. Metadata: `guix repl -L . tests/arduino-packages.scm`.
 The graphical fixture needs Node 22+ and `xvfb-run` with the package closure.
 
+## Web application testing with ZAP
+
+`zaproxy` 2.17.1 includes the upstream desktop application and uses the
+`jdk` output of OpenJDK 21.0.13.1 from `(securityops packages java)`. The
+launcher selects that runtime without changing the session's Java settings.
+
+```sh
+guix install zaproxy
+zaproxy -version
+```
+
+Run `zaproxy` to open the desktop. The launcher prepares writable XML
+configuration in its own cache and keeps application state under `~/.ZAP`.
+Use the upstream `-dir` option for a separate state directory. Add-ons installed
+at runtime belong to that writable state, rather than the read-only store.
+
+Recipe checks:
+
+```sh
+guix repl -L . tests/zaproxy-packages.scm
+```
+
 ## Remote desktop
 
 Both packages are in `(securityops packages remote-desktop)`. Their releases
@@ -186,6 +208,23 @@ and whose profile contains the complete tested packages and test tools.
 
 Metadata: `guix repl -L . tests/rustdesk-packages.scm`.
 Runtime modes are documented by `python3 tests/rustdesk-runtime-test.py --help`.
+
+## Private networking with Tailscale
+
+`tailscale` 1.106.4 supplies the Linux client and `tailscaled` daemon. Install
+and inspect the versions with:
+
+```sh
+guix install tailscale
+tailscale version
+tailscaled --version
+```
+
+Service activation and account enrollment are separate administrator steps.
+The package does not enable a service during installation. Native checks cover
+four upstream Go test suites and a private userspace daemon before enrollment;
+live tailnet traffic is outside that check. Dependency notices and source
+provenance are installed under `share/licenses/tailscale`.
 
 ## Monitoring
 
