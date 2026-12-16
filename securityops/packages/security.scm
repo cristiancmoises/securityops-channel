@@ -51,13 +51,13 @@
 (define-public fping
   (package
     (inherit net:fping)
-    (version "5.5")                     ;Guix lags at 5.3
+    (version "5.6")                     ;Guix lags at 5.3
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://fping.org/dist/fping-" version ".tar.gz"))
        (sha256
-        (base32 "1zhqxs3pif3b68kp36mz67d2w6yaqy8qqgp0mxdi1zsmdhmy7i0m"))))))
+        (base32 "14sx0c026dmjcm7xz9f7c0j3vj0qi2hmp61x723z5s2wmphianpv"))))))
 ;; mtr — the official 0.96 release is a clean version/source bump over Guix's
 ;; 0.95 recipe.  Both packet/utils.h and ui/utils.h are present in the release;
 ;; no downstream include-path patch is required.
