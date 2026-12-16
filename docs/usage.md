@@ -61,7 +61,7 @@ The upstream minimum Emacs 28.1 was not independently tested here.
 | Package | Version | Module | Interface |
 |---|---|---|---|
 | `ngspice`, `libngspice` | 47 | `(securityops packages electronics)` | Netlist simulator and shared C API |
-| `arduino-ide` | 2.3.10 | `(securityops packages arduino)` | Desktop IDE and bundled `arduino-ide-cli` |
+| `arduino-ide` | 2.3.11 | `(securityops packages arduino)` | Desktop IDE with Arduino CLI 1.6.0 |
 
 ### Circuit simulation
 

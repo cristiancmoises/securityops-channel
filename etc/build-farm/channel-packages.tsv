@@ -1,7 +1,7 @@
 security	age	age	1.3.2	https://filippo.io/age
 security	aircrack-ng	aircrack-ng	1.7	https://www.aircrack-ng.org
 terminals	alacritty	alacritty	0.17.0	https://alacritty.org/
-arduino	arduino-ide	arduino-ide	2.3.10	https://www.arduino.cc/en/software
+arduino	arduino-ide	arduino-ide	2.3.11	https://www.arduino.cc/en/software
 reporting	arelle	arelle	2.47.4	https://arelle.org/
 security	arp-scan	arp-scan	1.10.0	https://github.com/royhills/arp-scan
 ausweisapp	ausweisapp	ausweisapp	2.6.1	https://github.com/Governikus/AusweisApp

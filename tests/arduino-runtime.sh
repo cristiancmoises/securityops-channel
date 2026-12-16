@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Usage: sh tests/arduino-runtime.sh /gnu/store/...-arduino-ide-2.3.10
+# Usage: sh tests/arduino-runtime.sh /gnu/store/...-arduino-ide-VERSION
 # Downloads the pinned AVR core and its toolchains; no board is required.
 set -eu
 arduino_prefix=${1:?Provide the built Arduino IDE store path}

@@ -11,7 +11,7 @@
                  'arduino-ide)))
   (test-assert "Arduino IDE package is public" (package? ide))
   (when (package? ide)
-    (test-equal "stable upstream release" "2.3.10" (package-version ide))
+    (test-equal "stable upstream release" "2.3.11" (package-version ide))
     (test-equal "only published Linux architecture" '("x86_64-linux")
       (package-supported-systems ide))
     (test-equal "no downgrade graft" #f (package-replacement ide))

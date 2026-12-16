@@ -24,12 +24,14 @@
   #:use-module (gnu packages nss)
   #:use-module (gnu packages package-management))
 
+(define %arduino-ide-version "2.3.11")
+
 ;; Keep the upstream Electron runtime and compiled native extensions together.
 ;; Electron 30 is unsupported upstream; see the package description.
 (define arduino-ide-bundle
   (package
     (name "arduino-ide-bundle")
-    (version "2.3.10")
+    (version %arduino-ide-version)
     (source
      (origin
        (method url-fetch)
@@ -37,7 +39,7 @@
              "https://github.com/arduino/arduino-ide/releases/download/"
              version "/arduino-ide_" version "_Linux_64bit.zip"))
        (sha256
-        (base32 "0xbrb93kzh290z66smdb2kxa12f3r0dhrrqccxmn9m33ww0hp2nc"))))
+        (base32 "1cg9nm14z398idacgsjrbn68w1amnzh0j677wkxfd4h0f8y9y00y"))))
     (build-system chromium-binary-build-system)
     (arguments
      (list
@@ -214,7 +216,7 @@ release does not imply a security-supported Electron runtime.")
                  (method url-fetch)
                  (uri (string-append
                        "https://raw.githubusercontent.com/arduino/"
-                       "arduino-ide/2.3.10/LICENSE.txt"))
+                       "arduino-ide/" %arduino-ide-version "/LICENSE.txt"))
                  (sha256
                   (base32
                    "1c5wk83xn43pma39yf6xm0mr312iinqi7xrh3xplnvddd3zs95hd")))
@@ -224,7 +226,7 @@ release does not imply a security-supported Electron runtime.")
                 (display
                  (string-append "Corresponding source: "
                                 "https://github.com/arduino/arduino-ide/"
-                                "tree/2.3.10\n")
+                                "tree/" #$%arduino-ide-version "\n")
                  port)))))))
     (native-inputs '())
     (inputs '())
