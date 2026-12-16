@@ -63,7 +63,7 @@
                    (package-native-inputs renderer)))))
   (test-equal "XLibre stable" "25.2.4"
     (package-version xlibre:xlibre-server))
-  (test-equal "Zabbix stable" "7.4.16"
+  (test-equal "Zabbix stable" "8.0.0"
     (package-version zabbix:zabbix-agentd))
   (let ((runner (test-runner-current)))
     (test-end "current-package-releases")

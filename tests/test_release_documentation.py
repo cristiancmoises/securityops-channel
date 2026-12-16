@@ -14,7 +14,7 @@ CURRENT_RELEASES = (
     ("XLibre Server", "25.2.4"),
     ("Google Chrome", "159.0.8154.107-1"),
     ("Ungoogled Chromium", "159.0.8154.58-2"),
-    ("Zabbix", "7.4.16"),
+    ("Zabbix", "8.0.0"),
     ("AusweisApp", "2.6.1"),
     ("MoneyPrinterTurbo", "1.3.10"),
     ("Wazuh agent/manager", "4.14.10"),

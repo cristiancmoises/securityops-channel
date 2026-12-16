@@ -2,7 +2,7 @@
 ;;; Complete component selection; installing it does not activate services.
 (use-modules (guix profiles)
              ((securityops packages zabbix) #:prefix z:)
-             (gnu packages databases)
+             (guix packages)
              (gnu packages php))
 
 (packages->manifest
@@ -12,4 +12,4 @@
        (list z:zabbix-server "front-end")
        (list z:zabbix-server "schema")
        (list z:zabbix-proxy "schema")
-       postgresql php))
+       (lookup-package-input z:zabbix-server "postgresql") php))

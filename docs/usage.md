@@ -189,13 +189,13 @@ Runtime modes are documented by `python3 tests/rustdesk-runtime-test.py --help`.
 
 ## Monitoring
 
-The Zabbix 7.4.16 components share one verified source release in
+The Zabbix 8.0.0 components share one verified source release in
 `(securityops packages zabbix)`.
 
 | Package | Provided component |
 |---|---|
 | `zabbix-agentd`, `zabbix-agent2` | Classic and Go collectors |
-| `zabbix-server` | PostgreSQL server; separate `front-end` and `schema` outputs |
+| `zabbix-server` | PostgreSQL-backed server; separate `front-end` and `schema` outputs |
 | `zabbix-proxy` | SQLite proxy and its `schema` output |
 | `zabbix-java-gateway` | Java/JMX collector with a foreground launcher |
 | `zabbix-web-service` | Scheduled PDF report renderer with pinned Chrome |
@@ -219,6 +219,12 @@ guix package -L . -p "$HOME/.guix-extra-profiles/zabbix/profile" \
 The PDF service and therefore this complete manifest require x86_64-linux,
 matching the supported Chrome archive.
 
+The complete manifest selects PostgreSQL 17, matching the server recipe.
+PostgreSQL 14 is not supported by this release. Plan the Zabbix 8.0 database
+and configuration migration before upgrading an existing deployment; package
+installation does not migrate persistent databases. See the [upstream upgrade
+notes](https://www.zabbix.com/documentation/8.0/en/manual/installation/upgrade_notes).
+
 The frontend is installed at `share/zabbix/php`; its immutable maintenance
 template remains available before setup. The administrator-managed database
 configuration is `/etc/zabbix/zabbix.conf.php`, and certificate configuration
@@ -228,7 +234,7 @@ Provision TLS, least-privilege accounts, persistent state and an appropriate
 PHP/web-server deployment separately.
 
 Native builds and temporary loopback tests cover both collectors, PostgreSQL
-schema initialization, server startup, SQLite proxy initialization and PHP 8.4/8.5
+schema initialization, server startup, SQLite proxy initialization and PHP 8.5.11
 setup rendering. The tests do not constitute a complete production deployment
 or a metrics-to-dashboard acceptance test. Metadata:
 `guix repl -L . tests/zabbix-packages.scm`.
@@ -250,7 +256,7 @@ the server's `WebServiceURL` and report writers, and the frontend URL before
 enabling scheduled reports. The upstream listener has no `ListenIP` setting;
 restrict its network exposure with a firewall or isolated network namespace.
 Do not expose it as an unauthenticated public rendering endpoint. See the
-[upstream report setup](https://www.zabbix.com/documentation/7.4/en/manual/config/reports).
+[upstream report setup](https://www.zabbix.com/documentation/8.0/en/manual/config/reports).
 
 Isolated tests perform real Java/JMX queries, verify peer/path rejection,
 generate a PDF from a local dashboard fixture and check its extracted text.

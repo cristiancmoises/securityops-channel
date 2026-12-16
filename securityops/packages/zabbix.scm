@@ -11,18 +11,19 @@
   #:use-module ((gnu packages bash) #:prefix bash:)
   #:use-module ((gnu packages monitoring) #:prefix upstream:)
   #:use-module (gnu packages java)
+  #:use-module ((gnu packages databases) #:select (postgresql-17))
   #:use-module ((securityops packages browsers) #:prefix browsers:)
   #:use-module (gnu packages sqlite))
 
-(define %zabbix-version "7.4.16")
+(define %zabbix-version "8.0.0")
 (define %zabbix-report-browser browsers:google-chrome-stable)
 (define %zabbix-source
   (origin
     (inherit (package-source upstream:zabbix-agentd))
-    (uri (string-append "https://cdn.zabbix.com/zabbix/sources/stable/7.4/"
+    (uri (string-append "https://cdn.zabbix.com/zabbix/sources/stable/8.0/"
                         "zabbix-" %zabbix-version ".tar.gz"))
     (sha256
-     (base32 "0qfjxi3n4lpmjy27priixsych68yllk763i56j7cxb44q4fkjb0f"))))
+     (base32 "0xya721l439y9wf731m6sfd10qjdbmjqhhng1qvl657xk72rlijm"))))
 
 (define-public zabbix-agentd
   (package
@@ -104,7 +105,7 @@ properties; the upstream startup scripts and example settings are also included.
                         #$(plain-file "zabbix-chromedp-sandbox.patch"
 "--- a/src/go/vendor/github.com/chromedp/chromedp/allocate.go
 +++ b/src/go/vendor/github.com/chromedp/chromedp/allocate.go
-@@ -160,6 +160,0 @@
+@@ -159,6 +159,0 @@
 -\tif _, ok := a.initFlags[\"no-sandbox\"]; !ok && os.Getuid() == 0 {
 -\t\t// Running as root, for example in a Linux container. Chrome
 -\t\t// needs --no-sandbox when running as root, so make that the
@@ -139,6 +140,15 @@ to preserve Chrome's sandbox; this package does not start services.")))
     (version %zabbix-version)
     (source %zabbix-source)
     (replacement #f)
+    ;; Net-SNMP public headers include OpenSSL types.  Use the same
+    ;; dependency for these headers as the linked Net-SNMP library.
+    (inputs
+     (modify-inputs (package-inputs upstream:zabbix-server)
+       ;; Zabbix 8 requires PostgreSQL 15 or newer.
+       (replace "postgresql" postgresql-17)
+       (prepend
+        (lookup-package-input
+         (lookup-package-input upstream:zabbix-server "net-snmp") "openssl"))))
     (arguments
      (substitute-keyword-arguments (package-arguments upstream:zabbix-server)
        ((#:phases phases)

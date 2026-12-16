@@ -6,6 +6,15 @@ tag rather than SemVer of the code.
 
 ## [Unreleased]
 
+### Zabbix 8.0.0
+
+- Update all nine components, frontend and schemas to the stable 8.0 release.
+- Select supported PostgreSQL 17 in both the server and complete manifest;
+  use the OpenSSL input matching Net-SNMP during the server build.
+- Verify agent protocols, UTF-8 PostgreSQL schema/server startup, SQLite proxy,
+  Java/JMX, sandboxed Chrome PDF rendering, JavaScript and PHP setup rendering
+  with isolated local fixtures. Existing databases need an 8.0 migration.
+
 ### RustDesk 1.5.5
 
 - Pin the client binary and its matching recursive source checkout; fail the
