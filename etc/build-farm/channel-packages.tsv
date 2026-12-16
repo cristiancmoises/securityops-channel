@@ -1,4 +1,4 @@
-security	age	age	1.3.2	https://filippo.io/age
+security	age	age	1.4.0	https://filippo.io/age
 security	aircrack-ng	aircrack-ng	1.7	https://www.aircrack-ng.org
 terminals	alacritty	alacritty	0.17.0	https://alacritty.org/
 arduino	arduino-ide	arduino-ide	2.3.11	https://www.arduino.cc/en/software
@@ -36,7 +36,7 @@ river	foot-latest	foot	1.28.0	https://codeberg.org/dnkl/foot
 security	fping	fping	5.6	https://fping.org/
 river	fuzzel-latest	fuzzel	1.15.0	https://codeberg.org/dnkl/fuzzel
 xmonad	ghc-xmonad-contrib	ghc-xmonad-contrib	0.18.2	https://xmonad.org/
-monitoring	glances	glances	4.5.9	https://github.com/nicolargo/glances
+monitoring	glances	glances	5.0.0	https://github.com/nicolargo/glances
 terminals	go-github-com-ebitengine-purego	go-github-com-ebitengine-purego	0.11.3	https://github.com/ebitengine/purego
 terminals	go-github-com-emmansun-base64	go-github-com-emmansun-base64	0.11.0	https://github.com/emmansun/base64
 terminals	go-github-com-kovidgoyal-go-shm-v2	go-github-com-kovidgoyal-go-shm-v2	2.0.1	https://github.com/kovidgoyal/go-shm
@@ -50,7 +50,7 @@ icp-brasil-chain	icp-brasil-ca-data	icp-brasil-ca-data	2026.08.26	https://www.go
 icp-brasil	icp-brasil-roots	icp-brasil-roots	2026.10.05	https://www.gov.br/iti/pt-br/assuntos/repositorio/repositorio-ac-raiz
 utils	keepassxc	keepassxc	2.8.0	https://keepassxc.org
 security	kismet	kismet	2026.10.R1	https://www.kismetwireless.net/
-terminals	kitty	kitty	0.50.0	https://sw.kovidgoyal.net/kitty/
+terminals	kitty	kitty	0.51.1	https://sw.kovidgoyal.net/kitty/
 einvoicing	kosit-validator	kosit-validator	1.6.3	https://github.com/itplr-kosit/validator
 webpki	lacuna-webpki	lacuna-webpki	2.16.0	https://docs.lacunasoftware.com/en-us/articles/web-pki
 utils	lf	lf	42	https://github.com/gokcehan/lf
@@ -94,7 +94,7 @@ river	river-xmonad-runtime	river-xmonad-runtime	0.4.8	https://isaacfreund.com/so
 security	rizin	rizin	0.9.1	https://rizin.re
 remote-desktop	rustdesk-server	rustdesk-server	1.1.16	https://github.com/rustdesk/rustdesk-server
 remote-desktop	rustdesk	rustdesk	1.5.5	https://rustdesk.com
-security	sdb	sdb	2.6.2	https://github.com/radareorg/sdb
+security	sdb	sdb	2.6.4	https://github.com/radareorg/sdb
 terminals	shader-slang-bin	shader-slang-bin	2026.20	https://github.com/shader-slang/slang
 soundcraft	soundcraft	soundcraft	0.21.0	https://github.com/storytold/soundcraft
 nvidia	steam-nvidia-new-feature	steam	1.0.0.87	https://store.steampowered.com

@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CURRENT_RELEASES = (
     ("PipeWire", "1.6.12"),
     ("Arelle", "2.48.1"),
-    ("sdb", "2.6.2"),
+    ("sdb", "2.6.4"),
     ("Tor", "0.4.9.18"),
     ("Tor Browser", "16.0.4"),
     ("yt-dlp", "2026.12.12"),
