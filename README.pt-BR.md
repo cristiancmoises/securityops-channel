@@ -40,7 +40,7 @@ build farm `x86_64-linux` avalia atualmente os outros 196 alvos.
 | `security` | `age` | `age` | 1.3.2 | x86_64-linux |
 | `security` | `aircrack-ng` | `aircrack-ng` | 1.7 | x86_64-linux |
 | `terminals` | `alacritty` | `alacritty` | 0.17.0 | x86_64-linux |
-| `arduino` | `arduino-ide` | `arduino-ide` | 2.3.10 | x86_64-linux |
+| `arduino` | `arduino-ide` | `arduino-ide` | 2.3.11 | x86_64-linux |
 | `reporting` | `arelle` | `arelle` | 2.47.4 | x86_64-linux |
 | `security` | `arp-scan` | `arp-scan` | 1.10.0 | x86_64-linux |
 | `ausweisapp` | `ausweisapp` | `ausweisapp` | 2.6.1 | x86_64-linux |

@@ -6,6 +6,11 @@ tag rather than SemVer of the code.
 
 ## [Unreleased]
 
+### Arduino IDE 2.3.11 (2026-12-15)
+
+- Update the Linux bundle to Arduino IDE 2.3.11, which includes Arduino CLI
+  1.6.0. Use the same release tag for the bundle and its documentation.
+
 ### Changed — stable package refresh (2026-11-01)
 
 - Updated PipeWire 1.6.11, Arelle 2.47.4, sdb 2.6.2, Tor 0.4.9.15,
