@@ -1,7 +1,9 @@
 ;;; SPDX-License-Identifier: GPL-3.0-or-later
 ;;; Run: guix repl -L . tests/zabbix-packages.scm
 (define-module (tests zabbix-packages))
-(use-modules (guix packages) (guix download) (srfi srfi-64)
+(use-modules (guix packages) (guix profiles) (guix download)
+             (srfi srfi-1) (srfi srfi-64)
+             ((gnu packages databases) #:select (postgresql-17))
              ((securityops packages zabbix) #:prefix z:))
 
 (define (run-tests)
@@ -9,7 +11,7 @@
   (for-each
    (lambda (package)
      (test-equal (string-append (package-name package) " stable release")
-       "7.4.16" (package-version package))
+       "8.0.0" (package-version package))
      (test-equal "all components share verified upstream source"
        (origin-hash (package-source z:zabbix-agentd))
        (origin-hash (package-source package)))
@@ -19,11 +21,21 @@
          z:zabbix-java-gateway z:zabbix-web-service))
   (for-each
    (lambda (package)
-     (test-equal "command package tracks stable agent" "7.4.16"
+     (test-equal "command package tracks stable agent" "8.0.0"
        (package-version package))
      (test-eq "command package reuses the native agent build"
        z:zabbix-agentd (lookup-package-input package "zabbix-agentd")))
    (list z:zabbix-get z:zabbix-sender))
+  (test-eq "server selects a supported PostgreSQL series"
+    postgresql-17 (lookup-package-input z:zabbix-server "postgresql"))
+  (let* ((complete (primitive-load "etc/zabbix-manifest.scm.in"))
+         (database (find (lambda (entry)
+                           (string=? (manifest-entry-name entry) "postgresql"))
+                         (manifest-entries complete))))
+    (test-assert "complete stack uses the server PostgreSQL dependency"
+      (and database
+           (eq? (manifest-entry-item database)
+                (lookup-package-input z:zabbix-server "postgresql")))))
   (test-equal "server includes frontend and database schema"
     '("out" "front-end" "schema") (package-outputs z:zabbix-server))
   (test-eq "JavaScript command reuses the native server build"

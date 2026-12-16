@@ -227,15 +227,15 @@ cobrem ARM, i686 ou PowerPC.
 | `einvoicing` | `xrechnung-validator-configuration` | `xrechnung-validator-configuration` | 2026-08-31 | x86_64-linux |
 | `video` | `yt-dlp` | `yt-dlp` | 2026.12.12 | x86_64-linux |
 | `video` | `ytfzf` | `ytfzf` | 2.6.2 | x86_64-linux |
-| `zabbix` | `zabbix-agent2` | `zabbix-agent2` | 7.4.16 | x86_64-linux |
-| `zabbix` | `zabbix-agentd` | `zabbix-agentd` | 7.4.16 | x86_64-linux |
-| `zabbix` | `zabbix-get` | `zabbix-get` | 7.4.16 | x86_64-linux |
-| `zabbix` | `zabbix-java-gateway` | `zabbix-java-gateway` | 7.4.16 | x86_64-linux |
-| `zabbix` | `zabbix-js` | `zabbix-js` | 7.4.16 | x86_64-linux |
-| `zabbix` | `zabbix-proxy` | `zabbix-proxy` | 7.4.16 | x86_64-linux |
-| `zabbix` | `zabbix-sender` | `zabbix-sender` | 7.4.16 | x86_64-linux |
-| `zabbix` | `zabbix-server` | `zabbix-server` | 7.4.16 | x86_64-linux |
-| `zabbix` | `zabbix-web-service` | `zabbix-web-service` | 7.4.16 | x86_64-linux |
+| `zabbix` | `zabbix-agent2` | `zabbix-agent2` | 8.0.0 | x86_64-linux |
+| `zabbix` | `zabbix-agentd` | `zabbix-agentd` | 8.0.0 | x86_64-linux |
+| `zabbix` | `zabbix-get` | `zabbix-get` | 8.0.0 | x86_64-linux |
+| `zabbix` | `zabbix-java-gateway` | `zabbix-java-gateway` | 8.0.0 | x86_64-linux |
+| `zabbix` | `zabbix-js` | `zabbix-js` | 8.0.0 | x86_64-linux |
+| `zabbix` | `zabbix-proxy` | `zabbix-proxy` | 8.0.0 | x86_64-linux |
+| `zabbix` | `zabbix-sender` | `zabbix-sender` | 8.0.0 | x86_64-linux |
+| `zabbix` | `zabbix-server` | `zabbix-server` | 8.0.0 | x86_64-linux |
+| `zabbix` | `zabbix-web-service` | `zabbix-web-service` | 8.0.0 | x86_64-linux |
 | `zen` | `zen-browser-bin` | `zen-browser-bin` | 1.23.4b | x86_64-linux |
 | `applications` | `zupt-gui` | `zupt-gui` | 5.2.9 | x86_64-linux |
 | `applications` | `zupt` | `zupt` | 5.2.9 | x86_64-linux |
@@ -334,7 +334,7 @@ disponibilidade pública dos substitutos.
 | XLibre Server | 25.2.4 |
 | Google Chrome | 159.0.8154.107-1 |
 | Ungoogled Chromium | 159.0.8154.58-2 |
-| Zabbix | 7.4.16 |
+| Zabbix | 8.0.0 |
 | AusweisApp | 2.6.1 |
 | MoneyPrinterTurbo | 1.3.10 |
 | Wazuh agent/manager | 4.14.10 |

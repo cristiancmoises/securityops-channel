@@ -100,7 +100,7 @@ def main():
                     )
 
                 wait_for(lambda: query("agent.ping").stdout.strip() == "1", process)
-                assert query("agent.version").stdout.strip() == "7.4.16"
+                assert query("agent.version").stdout.strip() == "8.0.0"
                 # An unrelated host metric must be rejected by the test allowlist.
                 forbidden = query("system.uptime")
                 assert forbidden.stdout.startswith("ZBX_NOTSUPPORTED"), (
@@ -124,6 +124,7 @@ def main():
                 "-D",
                 str(pgdata),
                 "--no-locale",
+                "--encoding=UTF8",
                 "-A",
                 "trust",
             )
@@ -147,7 +148,7 @@ def main():
             def pgready():
                 return (
                     subprocess.run(
-                        [str(postgres / "bin/pg_isready"), "-h", str(pgsocket)],
+                        [str(postgres / "bin/pg_isready"), "-h", str(pgsocket), "-d", "postgres"],
                         stdout=subprocess.DEVNULL,
                         stderr=subprocess.DEVNULL,
                         check=False,
