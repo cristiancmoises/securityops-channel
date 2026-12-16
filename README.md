@@ -550,9 +550,11 @@ All repositories use the same channel introduction.
 | Role | Repository |
 |---|---|
 | Canonical | [git.securityops.com.br](https://git.securityops.com.br/cristiancmoises/securityops-channel) |
-| Mirror | [git.securityops.co](https://git.securityops.co/cristiancmoises/securityops-channel) |
 | Mirror | [Codeberg](https://codeberg.org/berkeley/securityops-channel) |
 | Mirror (authenticated branch) | [GitHub](https://github.com/cristiancmoises/securityops-channel), `packages/matlivre-authenticated` |
+
+`git.securityops.co` serves the same Forgejo instance as the canonical address.
+Publish Forgejo changes through `git.securityops.com.br`.
 
 For Guix signature authentication on GitHub, configure branch
 `packages/matlivre-authenticated`; GitHub’s default `main` contains unsigned
@@ -571,6 +573,8 @@ guix build -L . fish
 The update helper checks its registered packages, not the entire channel.
 Fish requires matching Cargo inputs; Emacs requires version-specific patches.
 Binary packages and vendored applications need deliberate source/hash updates.
+The Mullvad check requires a desktop release with a Linux AMD64 package.
+Ungoogled Chromium follows the Portable Linux release.
 
 ## Authentication
 
