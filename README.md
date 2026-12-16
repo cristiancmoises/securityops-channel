@@ -41,7 +41,7 @@ drivers marked `Other target` are retained for ARM, i686 or PowerPC; the
 | `security` | `aircrack-ng` | `aircrack-ng` | 1.7 | x86_64-linux |
 | `terminals` | `alacritty` | `alacritty` | 0.17.0 | x86_64-linux |
 | `arduino` | `arduino-ide` | `arduino-ide` | 2.3.11 | x86_64-linux |
-| `reporting` | `arelle` | `arelle` | 2.47.4 | x86_64-linux |
+| `reporting` | `arelle` | `arelle` | 2.48.1 | x86_64-linux |
 | `security` | `arp-scan` | `arp-scan` | 1.10.0 | x86_64-linux |
 | `ausweisapp` | `ausweisapp` | `ausweisapp` | 2.6.1 | x86_64-linux |
 | `autofirma` | `autofirma` | `autofirma` | 1.9 | x86_64-linux |
@@ -81,7 +81,7 @@ drivers marked `Other target` are retained for ARM, i686 or PowerPC; the
 | `terminals` | `go-github-com-emmansun-base64` | `go-github-com-emmansun-base64` | 0.11.0 | x86_64-linux |
 | `terminals` | `go-github-com-kovidgoyal-go-shm-v2` | `go-github-com-kovidgoyal-go-shm-v2` | 2.0.1 | x86_64-linux |
 | `terminals` | `go-github-com-sgtdi-fswatcher` | `go-github-com-sgtdi-fswatcher` | 1.3.0 | x86_64-linux |
-| `browsers` | `google-chrome-stable` | `google-chrome-stable` | 158.0.8127.36-1 | x86_64-linux |
+| `browsers` | `google-chrome-stable` | `google-chrome-stable` | 159.0.8154.107-1 | x86_64-linux |
 | `gridcraft` | `gridcraft` | `gridcraft` | 0.7.0 | x86_64-linux |
 | `xsearch` | `guix-xsearch` | `guix-xsearch` | 2.3-0.1af46e0 | x86_64-linux |
 | `applications` | `guixvis` | `guixvis` | 0.10.0 | x86_64-linux |
@@ -112,7 +112,7 @@ drivers marked `Other target` are retained for ARM, i686 or PowerPC; the
 | `applications` | `moneyprinterturbo` | `moneyprinterturbo` | 1.3.10 | x86_64-linux |
 | `video` | `mpv` | `mpv` | 0.42.0 | x86_64-linux |
 | `security` | `mtr` | `mtr` | 0.96 | x86_64-linux |
-| `vpn` | `mullvad-vpn-desktop` | `mullvad-vpn-desktop` | 2026.5 | x86_64-linux |
+| `vpn` | `mullvad-vpn-desktop` | `mullvad-vpn-desktop` | 2026.6 | x86_64-linux |
 | `security` | `netdiscover` | `netdiscover` | 0.21 | x86_64-linux |
 | `electronics` | `ngspice` | `ngspice` | 47 | x86_64-linux |
 | `security` | `nmap` | `nmap` | 7.993 | x86_64-linux |
@@ -144,12 +144,12 @@ drivers marked `Other target` are retained for ARM, i686 or PowerPC; the
 | `river` | `swaylock-latest` | `swaylock` | 1.8.6 | x86_64-linux |
 | `tor` | `tor` | `tor` | 0.4.9.17 | x86_64-linux |
 | `applications` | `torando-gui` | `torando-gui` | 1.4.1 | x86_64-linux |
-| `tor` | `torbrowser-assets` | `torbrowser-assets` | 16.0.1 | x86_64-linux |
-| `tor` | `torbrowser` | `torbrowser` | 16.0.1 | x86_64-linux |
+| `tor` | `torbrowser-assets` | `torbrowser-assets` | 16.0.4 | x86_64-linux |
+| `tor` | `torbrowser` | `torbrowser` | 16.0.4 | x86_64-linux |
 | `applications` | `turborec-nvidia-new-feature` | `turborec-nvidia-new-feature` | 3.10.4 | x86_64-linux |
 | `applications` | `turborec` | `turborec` | 3.10.4 | x86_64-linux |
 | `utils` | `ueberzugpp` | `ueberzugpp` | 2.9.11 | x86_64-linux |
-| `browsers` | `ungoogled-chromium-bin` | `ungoogled-chromium-bin` | 156.0.8078.79-1 | x86_64-linux |
+| `browsers` | `ungoogled-chromium-bin` | `ungoogled-chromium-bin` | 159.0.8154.58-2 | x86_64-linux |
 | `browsers` | `ungoogled-chromium` | `ungoogled-chromium` | 156.0.8078.47-1 | x86_64-linux |
 | `vectorcraft` | `vectorcraft` | `vectorcraft` | 0.10.0 | x86_64-linux |
 | `video` | `vlc` | `vlc` | 3.0.24 | x86_64-linux |
@@ -323,16 +323,16 @@ and public substitute status.
 | Recipe | Version |
 |---|---|
 | PipeWire | 1.6.11 |
-| Arelle | 2.47.4 |
+| Arelle | 2.48.1 |
 | sdb | 2.6.2 |
 | Tor | 0.4.9.17 |
-| Tor Browser | 16.0.1 |
+| Tor Browser | 16.0.4 |
 | yt-dlp | 2026.10.26 |
 | OpenShot | 4.1.1 |
 | Kitty | 0.51.0 |
 | XLibre Server | 25.2.4-rc1 |
-| Google Chrome | 158.0.8127.36-1 |
-| Ungoogled Chromium | 156.0.8078.79-1 |
+| Google Chrome | 159.0.8154.107-1 |
+| Ungoogled Chromium | 159.0.8154.58-2 |
 | Zabbix | 7.4.16 |
 | AusweisApp | 2.6.1 |
 | MoneyPrinterTurbo | 1.3.10 |

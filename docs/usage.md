@@ -509,7 +509,7 @@ default grafting and substitute authentication.
 
 | Package | Version | Module | Interface |
 |---|---|---|---|
-| `arelle` | 2.47.4 | `(securityops packages reporting)` | `arelle`, upstream `arelleCmdLine` and Python modules |
+| `arelle` | 2.48.1 | `(securityops packages reporting)` | `arelle`, upstream `arelleCmdLine` and Python modules |
 
 ### Offline XBRL validation
 

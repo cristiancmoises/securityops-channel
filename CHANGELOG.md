@@ -6,6 +6,12 @@ tag rather than SemVer of the code.
 
 ## [Unreleased]
 
+### Browser, VPN and XBRL updates
+
+- Update Tor Browser to 16.0.4 with Firefox ESR 153.9 and matched translations.
+- Update Google Chrome to 159.0.8154.107-1 and Ungoogled Chromium to 159.0.8154.58-2.
+- Update Mullvad VPN to 2026.6 and Arelle to 2.48.1.
+
 ### Arduino IDE 2.3.11 (2026-12-15)
 
 - Update the Linux bundle to Arduino IDE 2.3.11, which includes Arduino CLI

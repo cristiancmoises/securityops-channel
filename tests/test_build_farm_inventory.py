@@ -292,7 +292,7 @@ class InventoryTests(unittest.TestCase):
         self.assertIn(("wazuh-agent", "4.14.10"), packages)
         self.assertIn(("nmap", "7.993"), packages)
         self.assertIn(("glances", "4.5.9"), packages)
-        self.assertIn(("arelle", "2.47.4"), packages)
+        self.assertIn(("arelle", "2.48.1"), packages)
         self.assertIn(("go-github-com-emmansun-base64", "0.11.0"), packages)
         self.assertIn(("go-github-com-ebitengine-purego", "0.11.3"), packages)
         self.assertIn(("zabbix-server", "7.4.16"), packages)

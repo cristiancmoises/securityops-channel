@@ -16,6 +16,8 @@
   #:use-module (gnu build icecat-extension)
   #:use-module (gnu packages browser-extensions)
   #:use-module (gnu packages compression)
+  #:use-module ((gnu packages icu4c)
+                #:prefix icu4c:)
   #:use-module ((gnu packages rust-apps)
                 #:prefix rust-apps:)
   #:use-module ((guix licenses)
@@ -33,16 +35,16 @@
 (define-public tor
   (package
     (inherit tor:tor)
-    (version "0.4.9.17")
+    (version "0.4.9.18")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://dist.torproject.org/tor-" version
                            ".tar.gz"))
        (sha256
-        (base32 "1qmb5xl929f0hz5rziarg5xb4l4rj1ndkb5pwmzma4vhxr0jqdzz"))))))
+        (base32 "0nfwdicgvqzvs60nw72b31jjqbsrhrjn1lf9wa1qgpgsp7ij20yl"))))))
 
-;; All browser inputs below follow tbb-16.0.1-build1 of tor-browser-build.
+;; All browser inputs below follow tbb-16.0.4-build1 of tor-browser-build.
 ;; Translation commits come from projects/translation/config; Firefox locale
 ;; data is the revision in the released source's l10n-changesets.json.
 (define torbrowser-translation-base
@@ -50,21 +52,21 @@
     (method git-fetch)
     (uri (git-reference
           (url "https://gitlab.torproject.org/tpo/translation.git")
-          (commit "a92b2df1444ff83dca9278b97dd4a5746ea95a92")))
+          (commit "4c39222497665d8cd25524a7339a8ac6e45a6161")))
     (file-name "translation-base-browser")
-    (sha256 (base32 "0hynm4h7y5lznzk86rkdqqh2gjv1wl4b3va82f5j5fxc5my1dh78"))))
+    (sha256 (base32 "19chq4hrf1d86d07lrx1k3f2ciai6p72gfwlrphjr9rv6q0bvqiz"))))
 
 (define torbrowser-translation-specific
   (origin
     (method git-fetch)
     (uri (git-reference
           (url "https://gitlab.torproject.org/tpo/translation.git")
-          (commit "509783257e9707323d1509622cb711f518fde965")))
+          (commit "4b4d5ef435e6422d73449364700ae16eafb55041")))
     (file-name "translation-tor-browser")
-    (sha256 (base32 "0blajm0n4p6xflldznvnvzlgii0h6s3h42zlkpi3nzcc0l8g30lw"))))
+    (sha256 (base32 "00h96s8g9k44gkd4pqvs8hna1qxbaz1ilivvsf28wafmdn6jsi57"))))
 
 (define torbrowser-firefox-locales
-  (let ((commit "4e2e25a0b94740a84c357e93346ec4f4c94521e3"))
+  (let ((commit "7098ff573b1c7bd1983e7fbb8ac33f18717a923f"))
     (package
       (inherit (@@ (gnu packages tor-browsers) firefox-locales))
       (version (git-version "0.0.0" "2" commit))
@@ -76,20 +78,24 @@
                (commit commit)))
          (file-name (git-file-name "firefox-locales" version))
          (sha256
-          (base32 "0n3c3r9piyyvygh7f1f1w899minc1rlsgrqg5g3cd08aikwdfr25")))))))
+          (base32 "16lw6bswspw71a40arf87k9iill19cw9kf9s7gv19zn795nnvcm3")))))))
 
 (define torbrowser-tor-client
   (package
     (inherit tor:tor-client)
-    (version (package-version tor))
+    (version "0.4.9.18")
     (source
-     (package-source tor))))
+     (origin
+       (method url-fetch)
+       (uri (string-append "https://dist.torproject.org/tor-" version ".tar.gz"))
+       (sha256
+        (base32 "0nfwdicgvqzvs60nw72b31jjqbsrhrjn1lf9wa1qgpgsp7ij20yl"))))))
 
 (define torbrowser-noscript
   (let ((base (@@ (gnu packages browser-extensions) noscript)))
     (make-icecat-extension (package
                              (inherit base)
-                             (version "13.6.38.1984")
+                             (version "13.6.40.1984")
                              (source
                               (origin
                                 (inherit (package-source base))
@@ -99,14 +105,14 @@
                                       ".xpi"))
                                 (sha256
                                  (base32
-                                  "1djaaqddgkqzw3lphwyz76dbg5vc3jcbjpm6ivqqvn0pa3b69mxv"))))
+                                  "0dj1iz7vi8cf856lk1ap3qifsc8gj3lnnqy4793rz9yf37qqid4q"))))
                              ;; Bundled flextabs and he JavaScript libraries use the Expat license.
                              (license (list license:gpl3+ license:expat))))))
 
 (define-public torbrowser-assets
   (package
     (name "torbrowser-assets")
-    (version "16.0.1")
+    (version "16.0.4")
     (source
      (origin
        (method url-fetch)
@@ -114,7 +120,7 @@
              "https://archive.torproject.org/tor-package-archive/torbrowser/"
              version "/tor-browser-linux-x86_64-" version ".tar.xz"))
        (sha256
-        (base32 "1c3qp8b00h41qp7b88634yii87x1scf7vwnafam1zj101ihssdjv"))))
+        (base32 "0m8q2b53vjdmwgdb9l60s9r4dccx8930d7fxdxg4w9lpnqhjlalc"))))
     (build-system copy-build-system)
     (arguments
      (list
@@ -196,8 +202,8 @@ Browser bundle, matching the @code{torbrowser} version in this channel.")
                                 "vi"
                                 "zh-CN"
                                 "zh-TW")
-                    #:build-date "20261109080000"
-                    #:base-browser-version "16.0.1"))
+                    #:build-date "20261207140000"
+                    #:base-browser-version "16.0.4"))
          ;; Bind inputs before evaluating the inherited arguments.  Guix's
          ;; phases use this-package-input for Tor's geoip data and locales.
          ;; Evaluating the upstream arguments first captures the old inputs.
@@ -206,26 +212,29 @@ Browser bundle, matching the @code{torbrowser} version in this channel.")
                  (inputs (modify-inputs (package-inputs upstream)
                            (replace "firefox-locales"
                                     torbrowser-firefox-locales)
-                           (replace "tor-client" torbrowser-tor-client))))))
+                           (replace "tor-client" torbrowser-tor-client)
+                           ;; Firefox 153.9.0esr requires ICU >= 78.1; the
+                           ;; baseline still ships ICU 76.1 in make-torbrowser.
+                           (replace "icu4c" icu4c:icu4c-78))))))
     (package
       (inherit base)
-      (version "16.0.1")
+      (version "16.0.4")
       (source
        (origin
          (inherit (package-source base))
          (uri (string-append
                "https://archive.torproject.org/tor-package-archive/torbrowser/"
                version
-               "/src-firefox-tor-browser-153.7.0esr-16.0-1-build2.tar.xz"))
+               "/src-firefox-tor-browser-153.9.0esr-16.0-1-build2.tar.xz"))
          (sha256
-          (base32 "1g1mdqk0nxl2v8pn014ym211fx0l43x4gwrs133aqn8wi5fn91dx"))))
+          (base32 "00imdyb1kc7hrd7ahk85rwvpv6wjf6zlip6sdsaw9ajbcsargpy4"))))
       (arguments
        (substitute-keyword-arguments (package-arguments base)
          ((#:configure-flags flags
            #~'())
           #~(append #$flags
                     (list "--enable-lto=thin")))))
-      ;; Tor Browser 16.0.1 (Firefox 153.7.0esr) requires cbindgen >= 0.29.4;
+      ;; Tor Browser 16.0.4 (Firefox 153.9.0esr) requires cbindgen >= 0.29.4;
       ;; the Guix baseline still pins rust-cbindgen-0.28 in make-torbrowser.
       (native-inputs (modify-inputs (package-native-inputs base)
                        (replace "rust-cbindgen"
