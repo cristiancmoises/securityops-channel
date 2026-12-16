@@ -577,6 +577,11 @@ Binary packages and vendored applications need deliberate source/hash updates.
 The Mullvad check requires a desktop release with a Linux AMD64 package.
 Ungoogled Chromium follows the Portable Linux release.
 
+LibreWolf checks stable source releases on the project's Forgejo. If the
+release API is unavailable, it checks the current Codeberg tags.
+Drafts and prereleases are excluded. An unavailable result is reported
+as unknown.
+
 ## Authentication
 
 The introduction pins commit `1662809a25bf267088b0c066eed8992bd52da8d7`
