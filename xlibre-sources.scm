@@ -19,17 +19,17 @@
 (hash-set!
   %xlibre-sources
   "xlibre-server"
-  (cons "25.2.3"
+  (cons "25.2.4"
         (origin
           (method git-fetch)
           (uri (git-reference
                  (url "https://github.com/X11Libre/xserver")
-                 (commit "xlibre-xserver-25.2.3")))
+                 (commit "xlibre-xserver-25.2.4")))
           (sha256
             (base32
-              "1kyr3zk9zz9j1vrhip7crsw1k6xyr2lghybcjnsnwf33j9n7g2yw"))
+              "088kzlpc32l98jzrrn9px6y1css16gv0n647f1yh694n4cmnrpyx"))
           (file-name
-            (git-file-name "xlibre-server" "25.2.3")))))
+            (git-file-name "xlibre-server" "25.2.4")))))
 
 ;; this file was automatically generated
 

@@ -6,6 +6,42 @@ tag rather than SemVer of the code.
 
 ## [Unreleased]
 
+### ArtCraft desktop applications
+
+- Update DeckCraft 0.20.0, DesignCraft 0.22.0, EffectCraft 0.26.0, FigCraft
+  0.20.0, FilmCraft 0.21.1, LightCraft 0.23.0, PhotoCraft 0.24.6, SoundCraft
+  0.21.0, and VectorCraft 0.25.3.
+- Refresh the notices for the bundled fonts, accessibility libraries,
+  translations, and media codecs to match the releases' sources.
+
+### CADCraft 0.21.0 (2026-12-15)
+
+- Update the Linux bundle and the notices for its locked dependencies.
+- Check DXF import, DWG conversion and DWG reimport with the same reference
+  drawing during the package build.
+
+### PdfCraft 0.23.2
+
+- Update the Linux bundle and the notices for AccessKit, egui, and fonts.
+- Check text extraction and page rendering from a PDF whose filename contains
+  spaces during the package build.
+
+### GridCraft 0.20.0
+
+- Update the Linux bundle and the notices for its locked dependencies.
+- Verify that importing CSV and reopening the resulting XLSX preserves cells
+  with accented characters.
+
+### WordCraft 0.21.0
+
+- Update the Linux bundle and the notices for its locked dependencies.
+- Verify that WordCraft preserves text after saving and reopening a DOCX.
+
+### XLibre and yt-dlp
+
+- Update XLibre Server to the stable 25.2.4 tag.
+- Update yt-dlp to 2026.12.12.
+
 ### Browser, VPN and XBRL updates
 
 - Update Tor Browser to 16.0.4 with Firefox ESR 153.9 and matched translations.

@@ -21,10 +21,13 @@
            "https://github.com/storytold/gridcraft"
            "Official upstream binary; source code is MIT or Apache-2.0 while the ArtCraft brand assets carry separate non-free terms."))
 
+(define gridcraft-craft-libs-commit "8fa4db64a9bb943520259ea95331a303ba788f21")
+(define gridcraft-egui-commit "b9770908e0f304896f9658d239a7b29cf8af1564")
+
 (define-public gridcraft
   (package
     (name "gridcraft")
-    (version "0.7.0")
+    (version "0.20.0")
     (source
      (origin
        (method url-fetch)
@@ -32,7 +35,7 @@
              "https://github.com/storytold/gridcraft/releases/download/v"
              version "/gridcraft-" version "-linux-x86_64.tar.gz"))
        (sha256
-        (base32 "074yndlw09h6w41s2my1aa2khn1zbald9zhdh59nymcm8bfc46y0"))))
+        (base32 "0r9i4dbpymgmj30igmfc45xd6k6vjg5hjjqrqlm3hl4d2s0vp469"))))
     (build-system copy-build-system)
     (inputs
      `(("glibc" ,glibc)
@@ -54,31 +57,35 @@
               (method url-fetch)
               (uri (string-append
                     "https://github.com/storytold/gridcraft/archive/refs/tags/"
-                    "v0.7.0.tar.gz"))
+                    "v" version ".tar.gz"))
               (sha256
-               (base32 "08q1wqlb841qw28yahp6z9xlfza98xx7rw9mp3dd0i1h3vr5v6z7"))))
+               (base32 "06ibkcyj0q19cvpd0q1gzh81h2kmgag34qj9gz7d0fvcf6cmf72w"))))
       (list "craft-libs-notices"
             (origin
               (method url-fetch)
               (uri (string-append
-                    "https://github.com/storytold/craft-libs/archive/"
-                    "d27646a5f7c8b4fc85d9dd3213b8c88b58e0088d.tar.gz"))
+                    "https://codeload.github.com/storytold/craft-libs/tar.gz/"
+                    gridcraft-craft-libs-commit))
+              (file-name (string-append "craft-libs-" gridcraft-craft-libs-commit
+                                        ".tar.gz"))
               (sha256
-               (base32 "13rih8b25yjwf1aw85b6hlm0q8z6zdrzq8sh2nna8pjzmhrff4ph"))))
+               (base32 "0344ygliy60xys7yaphnzldbh32vz9hvfi2dx0j3psd2hqzmpk5c"))))
       (list "egui-font-notices"
             (origin
               (method url-fetch)
               (uri (string-append
-                    "https://static.crates.io/crates/epaint_default_fonts/"
-                    "epaint_default_fonts-0.36.2.crate"))
+                    "https://codeload.github.com/storytold/egui/tar.gz/"
+                    gridcraft-egui-commit))
+              (file-name (string-append "gridcraft-egui-" gridcraft-egui-commit
+                                        ".tar.gz"))
               (sha256
-               (base32 "04zs5mqa62jpfzgl2q4fsvjcqhgifxhyvl1rgs4fznyhdp4sjgvp"))))
+               (base32 "11d6cbmznsphyxwg2l8xxjbafkc9jbyfhgc4jmdnivxv34c2crdn"))))
       (list "accesskit-chromium-notice"
             (origin
               (method url-fetch)
               (uri (string-append
                     "https://raw.githubusercontent.com/AccessKit/accesskit/"
-                    "f40dfc01a0c0e76de535969f82fb35e19513737d/"
+                    "ce8164ba92995cfa86005b6259115e08c8244253/"
                     "LICENSE.chromium"))
               (sha256
                (base32 "024kxp0d8n75ib3x7nar6c7jkv3lnv2d6k5slr0vn6nvq7h24l44"))))))
@@ -95,54 +102,48 @@
             (lambda* (#:key inputs #:allow-other-keys)
               (use-modules (guix build utils))
               (let ((doc (string-append #$output "/share/doc/gridcraft"))
-                    (source-docs (assoc-ref inputs "source-docs")))
+                    (source-docs (assoc-ref inputs "source-docs"))
+                    (prefix (string-append "gridcraft-" #$version "/")))
                 (unless source-docs
                   (error "fixed GridCraft source archive missing"))
                 (mkdir-p doc)
-                (invoke "tar" "-xzf" source-docs "-C" doc
-                        "--strip-components=1"
-                        "gridcraft-0.7.0/NOTICE"
-                        "gridcraft-0.7.0/ATTRIBUTION.md"
-                        "gridcraft-0.7.0/assets/app-icon/LICENSE.txt"))))
+                (apply invoke "tar" "-xzf" source-docs "-C" doc
+                       "--strip-components=1"
+                       (map (lambda (path) (string-append prefix path))
+                            '("NOTICE" "ATTRIBUTION.md" "LICENSE-MIT"
+                              "LICENSE-APACHE" "assets/app-icon/LICENSE.txt"
+                              "docs/brand/LICENSE-brand.txt"))))))
           (add-after 'install-source-notices 'install-craft-libs-notices
             (lambda* (#:key inputs #:allow-other-keys)
               (use-modules (guix build utils))
               (let ((doc (string-append
                           #$output "/share/doc/gridcraft/craft-libs"))
-                    (libs (assoc-ref inputs "craft-libs-notices")))
+                    (libs (assoc-ref inputs "craft-libs-notices"))
+                    (prefix (string-append "craft-libs-"
+                                           #$gridcraft-craft-libs-commit "/")))
                 (unless libs
                   (error "fixed craft-libs archive missing"))
                 (mkdir-p doc)
-                (invoke "tar" "-xzf" libs "-C" doc
-                        "--strip-components=1"
-                        "craft-libs-d27646a5f7c8b4fc85d9dd3213b8c88b58e0088d/NOTICE"
-                        (string-append
-                         "craft-libs-d27646a5f7c8b4fc85d9dd3213b8c88b58e0088d/"
-                         "ATTRIBUTION.md")
-                        (string-append
-                         "craft-libs-d27646a5f7c8b4fc85d9dd3213b8c88b58e0088d/"
-                         "LICENSE-MIT")
-                        (string-append
-                         "craft-libs-d27646a5f7c8b4fc85d9dd3213b8c88b58e0088d/"
-                         "LICENSE-APACHE")))))
+                (apply invoke "tar" "-xzf" libs "-C" doc
+                       "--strip-components=1"
+                       (map (lambda (path) (string-append prefix path))
+                            '("NOTICE" "ATTRIBUTION.md" "LICENSE-MIT"
+                              "LICENSE-APACHE"))))))
           (add-after 'install-craft-libs-notices 'install-font-notices
             (lambda* (#:key inputs #:allow-other-keys)
               (use-modules (guix build utils))
-              (let ((doc (string-append
-                          #$output
-                          "/share/doc/gridcraft/crates/epaint_default_fonts-0.36.2"))
-                    (fonts (assoc-ref inputs "egui-font-notices")))
+              (let ((doc (string-append #$output "/share/doc/gridcraft/crates/"
+                                        "epaint_default_fonts-0.37.0"))
+                    (fonts (assoc-ref inputs "egui-font-notices"))
+                    (prefix (string-append "egui-" #$gridcraft-egui-commit
+                                           "/crates/epaint_default_fonts/fonts/")))
                 (unless fonts
                   (error "fixed epaint font source missing"))
                 (mkdir-p doc)
-                (invoke
-                 "tar" "-xzf" fonts "-C" doc "--strip-components=1"
-                 "epaint_default_fonts-0.36.2/fonts/Hack-Regular.txt"
-                 "epaint_default_fonts-0.36.2/fonts/OFL.txt"
-                 "epaint_default_fonts-0.36.2/fonts/UFL.txt"
-                 (string-append
-                  "epaint_default_fonts-0.36.2/fonts/"
-                  "emoji-icon-font-mit-license.txt")))))
+                (apply invoke "tar" "-xzf" fonts "-C" doc "--strip-components=3"
+                       (map (lambda (path) (string-append prefix path))
+                            '("Hack-Regular.txt" "OFL.txt" "UFL.txt"
+                              "emoji-icon-font-mit-license.txt"))))))
           (add-after 'install-font-notices 'install-chromium-notice
             (lambda* (#:key inputs #:allow-other-keys)
               (use-modules (guix build utils))
@@ -197,11 +198,30 @@
               (invoke (string-append #$output "/bin/gridcraft-cli")
                       "--version")
               (invoke (string-append #$output "/bin/gridcraft-cli")
-                      "eval" "=SUM(1,2,3)"))))))
+                      "eval" "=SUM(1,2,3)")))
+          (add-after 'smoke-versions 'check-spreadsheet-import
+            (lambda _
+              (use-modules (ice-9 textual-ports))
+              (let ((cli (string-append #$output "/bin/gridcraft-cli"))
+                    (source "Import sample.csv")
+                    (workbook "Saved sheet.xlsx")
+                    (reopened "Reopened sheet.csv")
+                    (cells "Nome,Quantidade\r\nCafé,3\r\nChá,8\r\n"))
+                (call-with-output-file source
+                  (lambda (port)
+                    (set-port-encoding! port "UTF-8")
+                    (display cells port)))
+                (invoke cli "convert" source workbook)
+                (invoke cli "convert" workbook reopened)
+                (call-with-input-file reopened
+                  (lambda (port)
+                    (set-port-encoding! port "UTF-8")
+                    (unless (equal? cells (get-string-all port))
+                      (error "GridCraft changed cells during the import round trip"))))))))))
     (supported-systems '("x86_64-linux"))
     (synopsis "GridCraft spreadsheet")
     (description
-     "Official GridCraft 0.7.0 Linux binaries, repacked without modification
+     "Official GridCraft Linux binaries, repacked without modification
 and installed with the upstream source and third-party license notices.  The
 application source is MIT or Apache-2.0; ArtCraft brand assets use separate
 non-free terms.")

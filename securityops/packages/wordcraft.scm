@@ -8,6 +8,7 @@
   #:use-module (guix build-system copy)
   #:use-module (gnu packages base)
   #:use-module (gnu packages bash)
+  #:use-module (gnu packages elf)
   #:use-module (gnu packages gcc)
   #:use-module (gnu packages glib)
   #:use-module (gnu packages gnome)
@@ -21,10 +22,12 @@
            "https://github.com/storytold/wordcraft"
            "Official upstream binary; source code is MIT or Apache-2.0 while the ArtCraft brand assets carry separate non-free terms."))
 
+(define wordcraft-egui-commit "c4550042e06a4bb43b2c453464b21e247e295dff")
+
 (define-public wordcraft
   (package
     (name "wordcraft")
-    (version "0.7.0")
+    (version "0.21.0")
     (source
      (origin
        (method url-fetch)
@@ -32,7 +35,7 @@
              "https://github.com/storytold/wordcraft/releases/download/v"
              version "/wordcraft-" version "-linux-x86_64.tar.gz"))
        (sha256
-        (base32 "0bwk0fz1lmd2bmf1fa98sdslgqasap4ap3rpq45agbnvwf49y033"))))
+        (base32 "1ryxnplw41aiba9fzjdmi18d0rzvhv7j74s336ykgvcfl698lln2"))))
     (build-system copy-build-system)
     (inputs
      `(("glibc" ,glibc)
@@ -50,20 +53,21 @@
        ("wayland" ,freedesktop:wayland)))
     (native-inputs
      (list
+      (list "patchelf" patchelf)
       (list "source-docs"
             (origin
               (method url-fetch)
               (uri (string-append
                     "https://github.com/storytold/wordcraft/archive/refs/tags/"
-                    "v0.7.0.tar.gz"))
+                    "v" version ".tar.gz"))
               (sha256
-               (base32 "1h4id1zkn6mj6kbigvarjddb5pzx5xhxwcbx9cn7wz487cfy6w7f"))))
+               (base32 "1j4f6y6kzaaxssisdgsb619wvhbkvqi8pwjzp5n3d57fkidh6ykd"))))
       (list "accesskit-chromium-notice"
             (origin
               (method url-fetch)
               (uri (string-append
                     "https://raw.githubusercontent.com/AccessKit/accesskit/"
-                    "f40dfc01a0c0e76de535969f82fb35e19513737d/"
+                    "ce8164ba92995cfa86005b6259115e08c8244253/"
                     "LICENSE.chromium"))
               (sha256
                (base32 "024kxp0d8n75ib3x7nar6c7jkv3lnv2d6k5slr0vn6nvq7h24l44"))))
@@ -71,10 +75,12 @@
             (origin
               (method url-fetch)
               (uri (string-append
-                    "https://static.crates.io/crates/epaint_default_fonts/"
-                    "epaint_default_fonts-0.36.2.crate"))
+                    "https://codeload.github.com/storytold/egui/tar.gz/"
+                    wordcraft-egui-commit))
+              (file-name (string-append "wordcraft-egui-" wordcraft-egui-commit
+                                        ".tar.gz"))
               (sha256
-               (base32 "04zs5mqa62jpfzgl2q4fsvjcqhgifxhyvl1rgs4fznyhdp4sjgvp"))))))
+               (base32 "1ih3clgnblv91zznj4p13qizspbi21pwn6dzk4zp08p81jwj4451"))))))
     (arguments
      (list
       #:install-plan
@@ -88,23 +94,24 @@
             (lambda* (#:key inputs #:allow-other-keys)
               (use-modules (guix build utils))
               (let ((doc (string-append #$output "/share/doc/wordcraft"))
-                    (source-docs (assoc-ref inputs "source-docs")))
+                    (source-docs (assoc-ref inputs "source-docs"))
+                    (prefix (string-append "wordcraft-" #$version "/")))
                 (unless source-docs
                   (error "fixed WordCraft source archive missing"))
                 (mkdir-p doc)
-                (invoke "tar" "-xzf" source-docs "-C" doc
-                        "--strip-components=1"
-                        "wordcraft-0.7.0/NOTICE"
-                        "wordcraft-0.7.0/ATTRIBUTION.md"
-                        "wordcraft-0.7.0/LICENSE-MIT"
-                        "wordcraft-0.7.0/LICENSE-APACHE")
-                (invoke "tar" "-xzf" source-docs "-C" doc
-                        "--strip-components=3"
-                        "wordcraft-0.7.0/docs/brand/LICENSE-brand.txt"
-                        "wordcraft-0.7.0/assets/fonts/OFL-Inter.txt"
-                        "wordcraft-0.7.0/assets/fonts/OFL-JetBrainsMono.txt"
-                        "wordcraft-0.7.0/assets/fonts/OFL-SourceSans3.txt"
-                        "wordcraft-0.7.0/assets/fonts/OFL-SourceSerif4.txt"))))
+                (apply invoke "tar" "-xzf" source-docs "-C" doc
+                       "--strip-components=1"
+                       (map (lambda (path) (string-append prefix path))
+                            '("NOTICE" "ATTRIBUTION.md" "LICENSE-MIT"
+                              "LICENSE-APACHE")))
+                (apply invoke "tar" "-xzf" source-docs "-C" doc
+                       "--strip-components=3"
+                       (map (lambda (path) (string-append prefix path))
+                            '("docs/brand/LICENSE-brand.txt"
+                              "assets/fonts/OFL-Inter.txt"
+                              "assets/fonts/OFL-JetBrainsMono.txt"
+                              "assets/fonts/OFL-SourceSans3.txt"
+                              "assets/fonts/OFL-SourceSerif4.txt"))))))
           (add-after 'install-source-notices 'install-chromium-notice
             (lambda* (#:key inputs #:allow-other-keys)
               (use-modules (guix build utils))
@@ -120,18 +127,17 @@
               (use-modules (guix build utils))
               (let ((doc (string-append #$output
                                         "/share/doc/wordcraft/crates/"
-                                        "epaint_default_fonts-0.36.2"))
-                    (fonts (assoc-ref inputs "egui-font-notices")))
+                                        "epaint_default_fonts-0.37.0"))
+                    (fonts (assoc-ref inputs "egui-font-notices"))
+                    (prefix (string-append "egui-" #$wordcraft-egui-commit
+                                           "/crates/epaint_default_fonts/fonts/")))
                 (unless fonts
                   (error "fixed epaint font source missing"))
                 (mkdir-p doc)
-                (invoke "tar" "-xzf" fonts "-C" doc "--strip-components=1"
-                        "epaint_default_fonts-0.36.2/fonts/Hack-Regular.txt"
-                        "epaint_default_fonts-0.36.2/fonts/OFL.txt"
-                        "epaint_default_fonts-0.36.2/fonts/UFL.txt"
-                        (string-append
-                         "epaint_default_fonts-0.36.2/fonts/"
-                         "emoji-icon-font-mit-license.txt")))))
+                (apply invoke "tar" "-xzf" fonts "-C" doc "--strip-components=3"
+                       (map (lambda (path) (string-append prefix path))
+                            '("Hack-Regular.txt" "OFL.txt" "UFL.txt"
+                              "egui-icons.txt" "emoji-icon-font-mit-license.txt"))))))
           (add-after 'install-font-notices 'create-launchers
             (lambda* (#:key inputs #:allow-other-keys)
               (use-modules (guix build utils) (ice-9 format) (srfi srfi-13))
@@ -160,6 +166,10 @@
                          (original (string-append out "/libexec/wordcraft/" name)))
                      (unless (file-exists? original)
                        (error "official binary missing" name))
+                     ;; Keep /proc/self/exe pointing at the application so
+                     ;; it can start its document workers with the same binary.
+                     (chmod original #o755)
+                     (invoke "patchelf" "--set-interpreter" loader original)
                      (call-with-output-file launcher
                        (lambda (port)
                          (format port
@@ -167,9 +177,8 @@
                                   "#!~a~%"
                                   "LD_LIBRARY_PATH=~a; export LD_LIBRARY_PATH~%"
                                   "PATH=" #$(file-append zenity "/bin") ":$PATH; export PATH~%"
-                                  "exec ~a --library-path ~a ~a \"$@\"~%")
-                                 shell library-path loader library-path
-                                 original)))
+                                  "exec \"~a\" \"$@\"~%")
+                                 shell library-path original)))
                      (chmod launcher #o755)))
                  '("wordcraft" "wordcraft-cli"))
                 (substitute* desktop
@@ -181,11 +190,27 @@
             (lambda _
               (invoke (string-append #$output "/bin/wordcraft") "--version")
               (invoke (string-append #$output "/bin/wordcraft-cli")
-                      "--version"))))))
+                      "--version")))
+          (add-after 'smoke-versions 'check-document-import
+            (lambda _
+              (use-modules (ice-9 popen) (ice-9 textual-ports) (srfi srfi-13))
+              (let ((cli (string-append #$output "/bin/wordcraft-cli"))
+                    (source "Import sample.txt")
+                    (document "Saved sample.docx")
+                    (content "SecurityOps document fixture"))
+                (call-with-output-file source
+                  (lambda (port) (display content port) (newline port)))
+                (invoke cli "convert" source document)
+                (let* ((port (open-pipe* OPEN_READ cli "text" document))
+                       (text (get-string-all port))
+                       (status (close-pipe port)))
+                  (unless (and (zero? status) (string? text)
+                               (string-contains text content))
+                    (error "WordCraft changed the text when reopening a DOCX")))))))))
     (supported-systems '("x86_64-linux"))
     (synopsis "WordCraft word processor")
     (description
-     "Official WordCraft 0.7.0 Linux binaries, repacked without modification
+     "Official WordCraft Linux binaries, repacked for Guix
 and installed with the upstream source and third-party license notices.  The
 application source is MIT or Apache-2.0; ArtCraft brand assets use separate
 non-free terms.")
