@@ -74,7 +74,7 @@ cobrem ARM, i686 ou PowerPC.
 | `filmcraft` | `filmcraft` | `filmcraft` | 0.21.1 | x86_64-linux |
 | `shells` | `fish` | `fish` | 4.9.3 | x86_64-linux |
 | `river` | `foot-latest` | `foot` | 1.28.0 | x86_64-linux |
-| `security` | `fping` | `fping` | 5.5 | x86_64-linux |
+| `security` | `fping` | `fping` | 5.6 | x86_64-linux |
 | `river` | `fuzzel-latest` | `fuzzel` | 1.15.0 | x86_64-linux |
 | `xmonad` | `ghc-xmonad-contrib` | `ghc-xmonad-contrib` | 0.18.2 | x86_64-linux |
 | `monitoring` | `glances` | `glances` | 4.5.9 | x86_64-linux |

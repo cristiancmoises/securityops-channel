@@ -6,6 +6,11 @@ tag rather than SemVer of the code.
 
 ## [Unreleased]
 
+### fping 5.6
+
+- Update the source to the stable 5.6 release and its published checksum.
+- Pass all four upstream test programs for output, sockets, fping and statistics.
+
 ### ArtCraft desktop applications
 
 - Update DeckCraft 0.20.0, DesignCraft 0.22.0, EffectCraft 0.26.0, FigCraft
