@@ -1,7 +1,7 @@
 # MatLivre and MatLibre for Emacs
 
 `(securityops packages matlivre)` exports `matlivre` (the official x86_64
-Linux AppImage v0.1.9, extracted without FUSE) and `emacs-matlibre` (the
+Linux AppImage v0.2.1, extracted without FUSE) and `emacs-matlibre` (the
 MatLibre Emacs integration). The binary is pinned by SHA-256; this is a
 repackaging, not a reproducible source build. Guix manages updates. Upstream's
 update helper is excluded. Upstream MIT and bundled font notices accompany

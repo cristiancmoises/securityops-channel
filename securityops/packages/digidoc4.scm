@@ -47,7 +47,7 @@
   (package
     (inherit upstream:qdigidoc)
     (name "digidoc4")
-    (version "4.11.1")
+    (version "4.11.2")
     (source
       (origin
         (method git-fetch)
@@ -57,7 +57,7 @@
           (recursive? #t)))
         (file-name (git-file-name name version))
         (sha256
-          (base32 "0y0lr8mdxr0zpy79n6b64sq8gc4wmkhday57546k68bvkwkmm9z9"))))
+          (base32 "0520c1ll8y0a788k372w4hqr8n3zkfsviz9i5ldz9vk1ihlj7w2g"))))
     (arguments
       (substitute-keyword-arguments (package-arguments upstream:qdigidoc)
         ((#:configure-flags flags #~'())

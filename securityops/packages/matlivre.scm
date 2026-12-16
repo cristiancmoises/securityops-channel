@@ -52,7 +52,7 @@
 (define-public matlivre
   (package
     (name "matlivre")
-    (version "0.1.9")
+    (version "0.2.1")
     (source
      (origin
        (method url-fetch)
@@ -60,7 +60,7 @@
              "https://github.com/campuslivre/matlivre/releases/download/v"
              version "/matlivre.AppImage"))
        (sha256
-        (base32 "1apak8k9nsxg101mqaa0xz7nggq3ha6f67drj5h7fdcjs5v4sbc7"))))
+        (base32 "1z3zazwnrgfsh16gz2sbi83giwjh7cck4h66bjygqp3vak5kv3hc"))))
     (build-system copy-build-system)
     (arguments
      (list
@@ -127,8 +127,8 @@
                 (call-with-output-file (string-append doc "/SOURCE.txt")
                   (lambda (port)
                     (display
-                     "Official MatLivre v0.1.9 AppImage, extracted and relocated for Guix.
-Source: https://github.com/campuslivre/matlivre/tree/efcd31a39ef5b61ab8a2a96a3ab7e8de19e394b9
+                     "Official MatLivre v0.2.1 AppImage, extracted and relocated for Guix.
+Source: https://github.com/campuslivre/matlivre/tree/d23a4643a4fb44e9a131907ba793244d04203af4
 Bundled updater omitted; updates managed through Guix.
 Binary provenance is upstream's release, not a locally reproduced source build.
 "

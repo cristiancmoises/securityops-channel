@@ -18,7 +18,7 @@
 
 (define (run-tests)
   (test-begin "current-package-releases")
-  (test-equal "PipeWire stable" "1.6.11"
+  (test-equal "PipeWire stable" "1.6.12"
     (package-version audio:pipewire-latest))
   (test-equal "Arelle stable" "2.48.1"
     (package-version reporting:arelle))

@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import shutil
+import socket
 import subprocess
 import tempfile
 import time
@@ -33,7 +34,8 @@ def main():
     parser.add_argument("state", type=Path)
     args = parser.parse_args()
     assert os.getuid() != 0
-    assert {entry.name for entry in Path("/sys/class/net").iterdir()} == {"lo"}
+    # Sysfs may show the parent namespace inside a container.
+    assert {name for _, name in socket.if_nameindex()} == {"lo"}
     assert str(args.desktop.resolve()).startswith("/gnu/store/")
     bootstrap = args.desktop / "share/digidoc4/bootstrap"
     metadata = json.loads((bootstrap / "config.json").read_text())["META-INF"]
@@ -186,7 +188,7 @@ def main():
                             print("WINDOWS:", document.name, windows)
                             maps = Path(f"/proc/{desktop.pid}/maps").read_text()
                             for version in (
-                                "libdigidocpp-4.5.1",
+                                "libdigidocpp-4.5.2",
                                 "openssl-3.5.9",
                                 "libxml2-2.15.4",
                                 "libxslt-1.1.45",

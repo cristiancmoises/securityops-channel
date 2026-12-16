@@ -13,17 +13,17 @@
 (define-public pipewire-latest
   (package
     (inherit guix:pipewire)
-    (version "1.6.11")
+    (version "1.6.12")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
              (url "https://gitlab.freedesktop.org/pipewire/pipewire.git")
-             ;; Upstream stable tag 1.6.11, released 2026-10-29.
-             (commit "4287f31510771fc999f8a58a024c81ca10b8d55f")))
+             ;; Upstream stable tag 1.6.12.
+             (commit "d3069f761fe7d6e54980d55d59de22ce8cdf6bb4")))
        (file-name (git-file-name "pipewire" version))
        (sha256
-        (base32 "0940sbgmpn9c1wa2wkfqs7kx7b0zwn2g6zc37b9zz7zgfgg19la0"))))
+        (base32 "0v20kw00jakb0lwf9f5wssrjhzq27afhvp9h2h8qvj7gd6q1hb8s"))))
     (arguments
      (substitute-keyword-arguments (package-arguments guix:pipewire)
        ((#:configure-flags flags
@@ -38,7 +38,7 @@
   (package
     ;; Keep the session manager on the same PipeWire API as pipewire-latest.
     (inherit guix:wireplumber)
-    (version "0.5.18")
+    (version "0.5.19")
     (source
      (origin
        (method url-fetch)
@@ -47,7 +47,7 @@
              version "/wireplumber-" version ".tar.gz"))
        (file-name (string-append "wireplumber-" version ".tar.gz"))
        (sha256
-        (base32 "18c3sjkr5g5j0ib82690hsx59k70zkqq6g2hq60hcmrabdm352lc"))))
+        (base32 "03z879h44a6r26xkxb7zn1zrblyp8xz2mbayq01sjv2s7ap4wigr"))))
     (arguments
      (substitute-keyword-arguments (package-arguments guix:wireplumber)
        ((#:configure-flags flags

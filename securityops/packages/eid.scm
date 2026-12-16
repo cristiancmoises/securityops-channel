@@ -35,7 +35,7 @@
 (define-public libdigidocpp
   (package
     (inherit guix:libdigidocpp)
-    (version "4.5.1")
+    (version "4.5.2")
     (source
      (origin
        (inherit (package-source guix:libdigidocpp))
@@ -44,7 +44,7 @@
              (commit (string-append "v" version))))
        (file-name (git-file-name "libdigidocpp" version))
        (sha256
-        (base32 "1v5sxk9dcjsgra5q7y0bw8xsf4w6kr2bnvfvzqvyg2g5191qjg9d"))))
+        (base32 "1smfrhhi3qci6bc83wvsi1i22z8inzk49lmw7gy1lpimhi16qpij"))))
     (arguments
      (list
       #:cmake cmake-minimal
