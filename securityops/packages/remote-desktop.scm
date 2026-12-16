@@ -20,6 +20,7 @@
   #:use-module (gnu packages gtk)
   #:use-module (gnu packages linux)
   #:use-module (gnu packages pulseaudio)
+  #:use-module (gnu packages python)
   #:use-module (gnu packages video)
   #:use-module (gnu packages xdisorg)
   #:use-module (gnu packages xorg))
@@ -27,14 +28,14 @@
 (define-public rustdesk
   (package
     (name "rustdesk")
-    (version "1.5.3")
+    (version "1.5.5")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://github.com/rustdesk/rustdesk/releases/download/"
                            version "/rustdesk-" version "-x86_64.deb"))
        (sha256
-        (base32 "109vgfwmrwpzx6alrylydwm2lwdhbfhvqlf380jkahzxclpns2c1"))))
+        (base32 "0vzjyi9c9yzyl4g495hmlk4d5n4z5hrzazi8f08hcbh4217dh6im"))))
     (build-system binary-build-system)
     (arguments
      (list
@@ -84,6 +85,14 @@
               (copy-recursively
                (assoc-ref inputs "upstream-source")
                (string-append #$output "/share/doc/rustdesk/source"))))
+          (add-after 'preserve-upstream-source 'check-upstream-source-version
+            (lambda* (#:key inputs #:allow-other-keys)
+              (invoke (string-append (assoc-ref inputs "python") "/bin/python3")
+                      "-c"
+                      "import sys,tomllib; found=tomllib.load(open(sys.argv[1], \"rb\"))[\"package\"][\"version\"]; sys.exit(0 if found == sys.argv[2] else \"source version does not match the binary release\")"
+                      (string-append (assoc-ref inputs "upstream-source")
+                                     "/Cargo.toml")
+                      #$version)))
           (add-after 'preserve-upstream-source 'wrap-runtime-tools
             (lambda* (#:key inputs #:allow-other-keys)
               (wrap-program (string-append #$output "/libexec/rustdesk/rustdesk")
@@ -106,17 +115,17 @@
                   (string-append #$output "/share/doc/rustdesk/PACKAGING-NOTICE")
                 (lambda (port)
                   (display
-                   "Guix packaging modifications dated 2026-11-11
+                   "Guix packaging modifications dated 2026-12-16
 
-This package repackages the official RustDesk 1.5.3 Linux binary release.
+This package repackages the official RustDesk 1.5.5 Linux binary release.
 It changes the ELF interpreter and executable/shared-library runpaths for
 Guix, adjusts desktop launch commands, and adds a scoped shell wrapper for
 runtime tools and GStreamer plugins.  It does not rebuild the application.
 
 The matching upstream repository and recursive submodule checkout are
 retained in source/ beside this notice, including libs/hbb_common/.
-Repository: https://github.com/rustdesk/rustdesk/tree/1.5.3
-Commit: 95cca3f661f635b3cc85c04935fe8d96d8f432ef
+Repository: https://github.com/rustdesk/rustdesk/tree/1.5.5
+Commit: c8fcee54fa301850cbe22190e0c2dc38ba4f67bf
 License and Corresponding Source requirements: source/LICENCE (AGPLv3).
 Upstream build instructions: https://rustdesk.com/docs/en/dev/build/
 Retained build scripts: source/build.py and
@@ -133,16 +142,17 @@ and satisfy the applicable Corresponding Source and notice requirements.
     (native-inputs
      (list
       (list "bash-minimal" bash-minimal)
+      (list "python" python)
       (list "upstream-source"
             (origin
               (method git-fetch)
               (uri (git-reference
                     (url "https://github.com/rustdesk/rustdesk")
-                    (commit "95cca3f661f635b3cc85c04935fe8d96d8f432ef")
+                    (commit "c8fcee54fa301850cbe22190e0c2dc38ba4f67bf")
                     (recursive? #t)))
               (file-name (git-file-name "rustdesk-source" version))
               (sha256
-               (base32 "0rq14naipz3j90c7qp2k490aygxax1h56wflfp8bns88sbqn1rax"))))))
+               (base32 "1942y04gg18ff04yyb6mnmwjvja6fl530rsn5q38084l3ac1vyq7"))))))
     (inputs
      `(("glibc" ,glibc) ("gcc:lib" ,gcc "lib")
        ("gtk+" ,gtk+) ("glib" ,glib) ("pango" ,pango) ("cairo" ,cairo)

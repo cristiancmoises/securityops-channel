@@ -135,7 +135,7 @@ i686 or PowerPC.
 | `river` | `river-xmonad-runtime` | `river-xmonad-runtime` | 0.4.8 | x86_64-linux |
 | `security` | `rizin` | `rizin` | 0.9.1 | x86_64-linux |
 | `remote-desktop` | `rustdesk-server` | `rustdesk-server` | 1.1.16 | x86_64-linux |
-| `remote-desktop` | `rustdesk` | `rustdesk` | 1.5.3 | x86_64-linux |
+| `remote-desktop` | `rustdesk` | `rustdesk` | 1.5.5 | x86_64-linux |
 | `security` | `sdb` | `sdb` | 2.6.2 | x86_64-linux |
 | `terminals` | `shader-slang-bin` | `shader-slang-bin` | 2026.20 | x86_64-linux |
 | `soundcraft` | `soundcraft` | `soundcraft` | 0.21.0 | x86_64-linux |
