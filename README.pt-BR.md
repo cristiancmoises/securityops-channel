@@ -554,6 +554,11 @@ deliberada dos arquivos e hashes.
 O verificador do Mullvad exige uma versão desktop com pacote Linux AMD64.
 O Ungoogled Chromium segue as versões publicadas pelo projeto Portable Linux.
 
+O LibreWolf consulta as versões estáveis no Forgejo oficial do projeto.
+Se a API de releases estiver indisponível, consulta as tags atuais do
+Codeberg. Rascunhos e pré-lançamentos são excluídos. Uma consulta sem
+resultado é indicada como desconhecida.
+
 A introdução fixa o commit `1662809a25bf267088b0c066eed8992bd52da8d7`
 e a chave `0CFA 43B9 AA96 42EA AF2B E983 C4C6 61C9 ECFB 46E8`.
 O Guix verifica as assinaturas ao atualizar o canal.
