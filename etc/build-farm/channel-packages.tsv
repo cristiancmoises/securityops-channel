@@ -93,7 +93,7 @@ security	reaver	reaver	1.6.6	https://github.com/t6x/reaver-wps-fork-t6x/
 river	river-xmonad-runtime	river-xmonad-runtime	0.4.8	https://isaacfreund.com/software/river/
 security	rizin	rizin	0.9.1	https://rizin.re
 remote-desktop	rustdesk-server	rustdesk-server	1.1.16	https://github.com/rustdesk/rustdesk-server
-remote-desktop	rustdesk	rustdesk	1.5.3	https://rustdesk.com
+remote-desktop	rustdesk	rustdesk	1.5.5	https://rustdesk.com
 security	sdb	sdb	2.6.2	https://github.com/radareorg/sdb
 terminals	shader-slang-bin	shader-slang-bin	2026.20	https://github.com/shader-slang/slang
 soundcraft	soundcraft	soundcraft	0.21.0	https://github.com/storytold/soundcraft

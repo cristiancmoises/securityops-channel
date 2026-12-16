@@ -153,7 +153,7 @@ The graphical fixture needs Node 22+ and `xvfb-run` with the package closure.
 ## Remote desktop
 
 Both packages are in `(securityops packages remote-desktop)`. Their releases
-are independent: client 1.4.9 and Server OSS 1.1.16.
+are independent: client 1.5.5 and Server OSS 1.1.16.
 
 ```sh
 guix package -L . -e '(@ (securityops packages remote-desktop) rustdesk)'
@@ -170,7 +170,9 @@ state, server keys, authenticated clients, firewall rules and service accounts
 separately before exposing a deployment.
 
 The packages adapt official binaries, preserve matching source checkouts with
-submodules, and retain upstream notices. Client ELF paths and subprocess tools
+submodules, and retain upstream notices. The client build verifies that the
+preserved Cargo manifest matches the binary release; a mismatched source tree
+fails the build. Client ELF paths and subprocess tools
 are scoped to the application; no global library paths or PAM configuration
 are changed. See [licensing boundaries](../LICENSING.md) before distributing
 binary substitutes.

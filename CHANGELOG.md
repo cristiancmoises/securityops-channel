@@ -6,6 +6,13 @@ tag rather than SemVer of the code.
 
 ## [Unreleased]
 
+### RustDesk 1.5.5
+
+- Pin the client binary and its matching recursive source checkout; fail the
+  build when the Cargo package version differs from the binary release.
+- Verify client startup, server interfaces and local peer registration in an
+  isolated network. Server OSS remains at its independent 1.1.16 release.
+
 ### Scientific desktop, identity and audio updates
 
 | Package | Version | Validation |
