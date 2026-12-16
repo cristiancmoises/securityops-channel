@@ -111,6 +111,10 @@ is_newer() {
   local a b; a="$(norm "$1")"; b="$(norm "$2")"
   [ -n "$b" ] && [ "$b" != "?" ] || return 1
   [ "$a" = "$b" ] && return 1
+  # A final release supersedes candidates for the same version.
+  if [[ $b =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && $a == "$b"-rc* && ${a#"$b"-rc} =~ ^[0-9]+$ ]]; then
+    return 0
+  fi
   [ "$(printf '%s\n%s\n' "$a" "$b" | sort -V | tail -1)" = "$b" ]
 }
 
@@ -125,8 +129,19 @@ latest_librewolf() { # source moved to Codeberg; fall back to GitLab tags
     | python3 -c "import sys,json;d=json.load(sys.stdin);print(d[0]['name'] if d else '?')" 2>/dev/null || echo '?'; }
 
 latest_mullvad() { # desktop releases are tagged YYYY.N (skip android/ios/* releases)
-  "${CURL[@]}" "https://api.github.com/repos/mullvad/mullvadvpn-app/releases?per_page=100" 2>/dev/null \
-    | python3 -c "import sys,json,re;t=[r['tag_name'] for r in json.load(sys.stdin) if re.fullmatch(r'\d{4}\.\d+',r['tag_name'])];print(sorted(t,key=lambda s:[int(p) for p in s.split('.')])[-1] if t else '?')" 2>/dev/null || echo '?'; }
+  local repo=https://github.com/mullvad/mullvadvpn-app version
+  if version="$(timeout 20 git ls-remote --tags --refs --sort=-v:refname \
+      "$repo.git" 'refs/tags/20*' 2>/dev/null \
+      | awk '$2 ~ /^refs\/tags\/[0-9][0-9][0-9][0-9]\.[0-9]+$/ && !found++ {
+          sub("refs/tags/", "", $2); print $2
+        }')" && [[ -n $version ]] \
+      && "${CURL[@]}" --head --output /dev/null \
+        "$repo/releases/download/$version/MullvadVPN-${version}_amd64.deb" 2>/dev/null; then
+    printf '%s\n' "$version"
+  else
+    echo '?'
+  fi
+}
 
 latest_chrome() { "${CURL[@]}" "https://versionhistory.googleapis.com/v1/chrome/platforms/linux/channels/stable/versions" 2>/dev/null \
   | python3 -c "import sys,json;print(json.load(sys.stdin)['versions'][0]['version'])" 2>/dev/null || echo '?'; }
@@ -137,12 +152,23 @@ latest_steam() { "${CURL[@]}" "https://repo.steampowered.com/steam/archive/preci
 # ungoogled-chromium-bin ships the official PREBUILT portablelinux release, so
 # compare against that repo's releases — NOT the ungoogled-chromium source tags,
 # which run ahead whenever a new tag has no prebuilt yet (false "bump needed").
-latest_ungoogled() { "${CURL[@]}" "https://api.github.com/repos/ungoogled-software/ungoogled-chromium-portablelinux/releases?per_page=1" 2>/dev/null \
-  | python3 -c "import sys,json;d=json.load(sys.stdin);print(d[0]['tag_name'] if d else '?')" 2>/dev/null || echo '?'; }
+latest_ungoogled() {
+  local repo=https://github.com/ungoogled-software/ungoogled-chromium-portablelinux url version
+  if url="$("${CURL[@]}" --head --output /dev/null --write-out '%{url_effective}' \
+      "$repo/releases/latest" 2>/dev/null)"; then
+    version="${url#"$repo/releases/tag/"}"
+    if [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+-[0-9]+$ ]]; then
+      printf '%s\n' "$version"
+      return
+    fi
+  fi
+  echo '?'
+}
 
 latest_xlibre() { git ls-remote --tags --refs --sort=-v:refname \
   https://github.com/X11Libre/xserver.git 'xlibre-xserver-*' 2>/dev/null \
-  | sed 's#.*refs/tags/xlibre-xserver-##' | head -1 || echo '?'; }
+  | awk -F 'xlibre-xserver-' '$2 ~ /^[0-9]+\.[0-9]+\.[0-9]+$/ && !found++ {print $2}
+                             END {if (!found) print "?"}' || echo '?'; }
 
 # Esquema has no release tags on either public forge.  Its ABI version macro is
 # the upstream project's authoritative version marker, so check that directly.

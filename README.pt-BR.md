@@ -535,9 +535,11 @@ Todos utilizam a mesma introdução do canal.
 | Função | Repositório |
 |---|---|
 | Principal | [git.securityops.com.br](https://git.securityops.com.br/cristiancmoises/securityops-channel) |
-| Espelho | [git.securityops.co](https://git.securityops.co/cristiancmoises/securityops-channel) |
 | Espelho | [Codeberg](https://codeberg.org/berkeley/securityops-channel) |
-| Espelho | [GitHub](https://github.com/cristiancmoises/securityops-channel) |
+| Espelho (branch autenticada) | [GitHub](https://github.com/cristiancmoises/securityops-channel), `packages/matlivre-authenticated` |
+
+`git.securityops.co` aponta para a mesma instância Forgejo do endereço
+principal. Publique no Forgejo pelo endereço `git.securityops.com.br`.
 
 ## Manutenção e autenticação
 
@@ -548,6 +550,8 @@ os pacotes cadastrados no script, não o canal inteiro.
 Fish exige dependências Cargo correspondentes; Emacs exige patches compatíveis.
 Pacotes binários e aplicativos com fontes incluídas precisam de atualização
 deliberada dos arquivos e hashes.
+O verificador do Mullvad exige uma versão desktop com pacote Linux AMD64.
+O Ungoogled Chromium segue as versões publicadas pelo projeto Portable Linux.
 
 A introdução fixa o commit `1662809a25bf267088b0c066eed8992bd52da8d7`
 e a chave `0CFA 43B9 AA96 42EA AF2B E983 C4C6 61C9 ECFB 46E8`.
