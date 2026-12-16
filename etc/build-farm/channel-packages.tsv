@@ -13,7 +13,7 @@ cadcraft	cadcraft	cadcraft	0.21.0	https://github.com/storytold/cadcraft
 river	channel-river-input	channel-river-input	0.5.1	https://codeberg.org/Sivecano/channel
 deckcraft	deckcraft	deckcraft	0.20.0	https://github.com/storytold/deckcraft
 designcraft	designcraft	designcraft	0.22.0	https://github.com/storytold/designcraft
-digidoc4	digidoc4	digidoc4	4.11.1	https://www.id.ee/en/
+digidoc4	digidoc4	digidoc4	4.11.2	https://www.id.ee/en/
 containers	docker-cli-latest	docker-cli	29.9.3	https://www.docker.com/
 containers	docker-latest	docker	29.9.3	https://mobyproject.org/
 effectcraft	effectcraft	effectcraft	0.26.0	https://github.com/storytold/effectcraft
@@ -54,8 +54,8 @@ terminals	kitty	kitty	0.50.0	https://sw.kovidgoyal.net/kitty/
 einvoicing	kosit-validator	kosit-validator	1.6.3	https://github.com/itplr-kosit/validator
 webpki	lacuna-webpki	lacuna-webpki	2.16.0	https://docs.lacunasoftware.com/en-us/articles/web-pki
 utils	lf	lf	42	https://github.com/gokcehan/lf
-eid	libdigidocpp-acceptance	libdigidocpp-acceptance	4.5.1	https://github.com/open-eid/libdigidocpp
-eid	libdigidocpp	libdigidocpp	4.5.1	https://github.com/open-eid/libdigidocpp
+eid	libdigidocpp-acceptance	libdigidocpp-acceptance	4.5.2	https://github.com/open-eid/libdigidocpp
+eid	libdigidocpp	libdigidocpp	4.5.2	https://github.com/open-eid/libdigidocpp
 river	libevdev-latest	libevdev	1.14.0	https://www.freedesktop.org/wiki/Software/libevdev/
 river	libinput-minimal-latest	libinput-minimal	1.32.0	https://www.freedesktop.org/wiki/Software/libinput/
 electronics	libngspice	libngspice	47	https://ngspice.sourceforge.io/
@@ -85,7 +85,7 @@ video	openshot	openshot	4.1.1	https://www.openshot.org/
 pdfcraft	pdfcraft	pdfcraft	0.23.2	https://github.com/storytold/pdfcraft
 phive	phive	phive	12.2.0	https://github.com/phax/phive
 photocraft	photocraft	photocraft	0.24.6	https://github.com/storytold/photocraft
-audio	pipewire-latest	pipewire	1.6.11	https://pipewire.org/
+audio	pipewire-latest	pipewire	1.6.12	https://pipewire.org/
 containers	podman-latest	podman	6.2.0	https://podman.io
 security	proxychains-ng	proxychains-ng	4.17	https://github.com/rofl0r/proxychains-ng
 security	radare2	radare2	6.2.6	https://radare.org/
@@ -122,7 +122,7 @@ wazuh	wazuh-manager	wazuh-manager	4.14.10	https://wazuh.com
 video	wf-recorder-nvidia-new-feature	wf-recorder-nvidia-new-feature	0.6.0	https://github.com/ammen99/wf-recorder
 applications	whatsappel	whatsappel	3.3.1	https://git.securityops.co/cristiancmoises/whatsappel
 security	whois	whois	5.6.6	https://github.com/rfc1036/whois
-audio	wireplumber-latest	wireplumber	0.5.18	https://gitlab.freedesktop.org/pipewire/wireplumber
+audio	wireplumber-latest	wireplumber	0.5.19	https://gitlab.freedesktop.org/pipewire/wireplumber
 river	wlr-randr-latest	wlr-randr	0.5.0	https://gitlab.freedesktop.org/emersion/wlr-randr
 river	wlroots-latest	wlroots	0.20.2	https://gitlab.freedesktop.org/wlroots/wlroots/
 wordcraft	wordcraft	wordcraft	0.21.0	https://github.com/storytold/wordcraft
@@ -197,3 +197,5 @@ zabbix	zabbix-web-service	zabbix-web-service	7.4.16	https://www.zabbix.com/
 zen	zen-browser-bin	zen-browser-bin	1.23.4b	https://zen-browser.app/
 applications	zupt-gui	zupt-gui	5.2.9	https://github.com/cristiancmoises/zupt
 applications	zupt	zupt	5.2.9	https://github.com/cristiancmoises/zupt
+matlivre	emacs-matlibre	emacs-matlibre	0.1.0	https://github.com/cristiancmoises/matlibre
+matlivre	matlivre	matlivre	0.2.1	https://campuslivre.github.io/matlivre/

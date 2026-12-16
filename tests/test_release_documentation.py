@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 CURRENT_RELEASES = (
-    ("PipeWire", "1.6.11"),
+    ("PipeWire", "1.6.12"),
     ("Arelle", "2.48.1"),
     ("sdb", "2.6.2"),
     ("Tor", "0.4.9.18"),
@@ -42,13 +42,17 @@ class ReleaseDocumentationTests(unittest.TestCase):
             module, export, package, version, _home_page = fields
             inventory.append((module, export, package, version))
 
-        self.assertEqual(len(inventory), 199)
+        self.assertEqual(len(inventory), 201)
         self.assertEqual(len({row[1] for row in inventory}), len(inventory))
 
         for name in ("README.md", "README.pt-BR.md"):
             document = (ROOT / name).read_text(encoding="utf-8")
             catalog = document.split("<!-- package-catalog:start -->", 1)[1]
             catalog = catalog.split("<!-- package-catalog:end -->", 1)[0]
+            rows = [line for line in catalog.splitlines() if line.startswith("| `")]
+            self.assertEqual(len(rows), len(inventory), name)
+            for row in rows:
+                self.assertEqual(len(row.strip("|").split("|")), 5, (name, row))
             with self.subTest(document=name):
                 for module, export, package, version in inventory:
                     self.assertIn(

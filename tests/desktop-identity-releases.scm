@@ -7,7 +7,7 @@
 
 (define (run-tests)
   (test-begin "desktop-identity-releases")
-  (test-equal "libdigidocpp stable" "4.5.1" (package-version e:libdigidocpp))
+  (test-equal "libdigidocpp stable" "4.5.2" (package-version e:libdigidocpp))
   (test-equal "libevdev stable" "1.14.0" (package-version r:libevdev-latest))
   (test-equal "Xwayland stable" "24.1.14" (package-version r:xwayland-latest))
   (test-eq "libinput uses the updated event library" r:libevdev-latest

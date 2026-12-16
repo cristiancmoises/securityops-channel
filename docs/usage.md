@@ -596,8 +596,8 @@ or change user, Home or system profiles when you add the channel.
 
 | Package | Module | Installed interface |
 |---|---|---|
-| `libdigidocpp` 4.5.1 | `(securityops packages eid)` | Native library, headers and upstream `digidoc-tool` |
-| `digidoc4` 4.11.1 | `(securityops packages digidoc4)` | Native Qt desktop, `qdigidoc4`, desktop entry and signed bootstrap |
+| `libdigidocpp` 4.5.2 | `(securityops packages eid)` | Native library, headers and upstream `digidoc-tool` |
+| `digidoc4` 4.11.2 | `(securityops packages digidoc4)` | Native Qt desktop, `qdigidoc4`, desktop entry and signed bootstrap |
 | `eid-mw` 5.1.31 | `(securityops packages belgian-eid)` | Belgian eID GTK3 viewer and `lib/libbeidpkcs11.so` |
 | `ausweisapp` 2.6.1 | `(securityops packages ausweisapp)` | Native `AusweisApp` desktop and loopback SDK |
 | `openpace` 1.1.4 | `(securityops packages openpace)` | Native `libeac.so.3`, C headers, `libeac.pc` and CVC tools |
@@ -646,7 +646,7 @@ guix install digidoc4
 qdigidoc4
 ```
 
-The native Qt application includes libdigidocpp 4.5.1 and libcdoc. Its own XML
+The native Qt application includes libdigidocpp 4.5.2 and libcdoc. Its own XML
 input is aligned with the signature library: libxml2 2.15.4, libxslt 1.1.45 and
 OpenSSL 3.5.9 are checked in the running process after default grafting. The
 signed public configuration bootstrap has serial 212; invalid cached payloads

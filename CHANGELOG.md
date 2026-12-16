@@ -6,6 +6,19 @@ tag rather than SemVer of the code.
 
 ## [Unreleased]
 
+### Scientific desktop, identity and audio updates
+
+| Package | Version | Validation |
+|---|---|---|
+| MatLivre | 0.2.1 | Documents, persistent workspace and installed Emacs integration |
+| DigiDoc4 | 4.11.2 | ASiC import, malformed input rejection and signed configuration |
+| libdigidocpp | 4.5.2 | Installed library acceptance and tamper rejection |
+| PipeWire | 1.6.12 | Upstream tests and isolated audio playback/capture |
+| WirePlumber | 0.5.19 | Upstream tests and session management with PipeWire |
+
+Audio checks use a virtual sink. Card readers and live signature services
+require separate hardware and network validation.
+
 ### fping 5.6
 
 - Update the source to the stable 5.6 release and its published checksum.

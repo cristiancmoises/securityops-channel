@@ -53,7 +53,7 @@ i686 or PowerPC.
 | `river` | `channel-river-input` | `channel-river-input` | 0.5.1 | x86_64-linux |
 | `deckcraft` | `deckcraft` | `deckcraft` | 0.20.0 | x86_64-linux |
 | `designcraft` | `designcraft` | `designcraft` | 0.22.0 | x86_64-linux |
-| `digidoc4` | `digidoc4` | `digidoc4` | 4.11.1 | x86_64-linux |
+| `digidoc4` | `digidoc4` | `digidoc4` | 4.11.2 | x86_64-linux |
 | `containers` | `docker-cli-latest` | `docker-cli` | 29.9.3 | x86_64-linux |
 | `containers` | `docker-latest` | `docker` | 29.9.3 | x86_64-linux |
 | `effectcraft` | `effectcraft` | `effectcraft` | 0.26.0 | x86_64-linux |
@@ -91,11 +91,12 @@ i686 or PowerPC.
 | `utils` | `keepassxc` | `keepassxc` | 2.8.0 | x86_64-linux |
 | `security` | `kismet` | `kismet` | 2026.10.R1 | x86_64-linux |
 | `terminals` | `kitty` | `kitty` | 0.50.0 | x86_64-linux |
+| `matlivre` | `emacs-matlibre` | `emacs-matlibre` | 0.1.0 | x86_64-linux |
 | `einvoicing` | `kosit-validator` | `kosit-validator` | 1.6.3 | x86_64-linux |
 | `webpki` | `lacuna-webpki` | `lacuna-webpki` | 2.16.0 | x86_64-linux |
 | `utils` | `lf` | `lf` | 42 | x86_64-linux |
-| `eid` | `libdigidocpp-acceptance` | `libdigidocpp-acceptance` | 4.5.1 | x86_64-linux |
-| `eid` | `libdigidocpp` | `libdigidocpp` | 4.5.1 | x86_64-linux |
+| `eid` | `libdigidocpp-acceptance` | `libdigidocpp-acceptance` | 4.5.2 | x86_64-linux |
+| `eid` | `libdigidocpp` | `libdigidocpp` | 4.5.2 | x86_64-linux |
 | `river` | `libevdev-latest` | `libevdev` | 1.14.0 | x86_64-linux |
 | `river` | `libinput-minimal-latest` | `libinput-minimal` | 1.32.0 | x86_64-linux |
 | `electronics` | `libngspice` | `libngspice` | 47 | x86_64-linux |
@@ -107,6 +108,7 @@ i686 or PowerPC.
 | `river` | `mako-latest` | `mako` | 1.11.0 | x86_64-linux |
 | `maltego` | `maltego` | `maltego` | 4.14.0 | x86_64-linux |
 | `security` | `masscan` | `masscan` | 1.3.2 | x86_64-linux |
+| `matlivre` | `matlivre` | `matlivre` | 0.2.1 | x86_64-linux |
 | `applications` | `mirim` | `mirim` | 1.1.1 | x86_64-linux |
 | `applications` | `moneyprinterturbo` | `moneyprinterturbo` | 1.3.10 | x86_64-linux |
 | `video` | `mpv` | `mpv` | 0.42.0 | x86_64-linux |
@@ -125,7 +127,7 @@ i686 or PowerPC.
 | `pdfcraft` | `pdfcraft` | `pdfcraft` | 0.23.2 | x86_64-linux |
 | `phive` | `phive` | `phive` | 12.2.0 | x86_64-linux |
 | `photocraft` | `photocraft` | `photocraft` | 0.24.6 | x86_64-linux |
-| `audio` | `pipewire-latest` | `pipewire` | 1.6.11 | x86_64-linux |
+| `audio` | `pipewire-latest` | `pipewire` | 1.6.12 | x86_64-linux |
 | `containers` | `podman-latest` | `podman` | 6.2.0 | x86_64-linux |
 | `security` | `proxychains-ng` | `proxychains-ng` | 4.17 | x86_64-linux |
 | `security` | `radare2` | `radare2` | 6.2.6 | x86_64-linux |
@@ -162,7 +164,7 @@ i686 or PowerPC.
 | `video` | `wf-recorder-nvidia-new-feature` | `wf-recorder-nvidia-new-feature` | 0.6.0 | x86_64-linux |
 | `applications` | `whatsappel` | `whatsappel` | 3.3.1 | x86_64-linux |
 | `security` | `whois` | `whois` | 5.6.6 | x86_64-linux |
-| `audio` | `wireplumber-latest` | `wireplumber` | 0.5.18 | x86_64-linux |
+| `audio` | `wireplumber-latest` | `wireplumber` | 0.5.19 | x86_64-linux |
 | `river` | `wlr-randr-latest` | `wlr-randr` | 0.5.0 | x86_64-linux |
 | `river` | `wlroots-latest` | `wlroots` | 0.20.2 | x86_64-linux |
 | `wordcraft` | `wordcraft` | `wordcraft` | 0.21.0 | x86_64-linux |
@@ -237,6 +239,7 @@ i686 or PowerPC.
 | `zen` | `zen-browser-bin` | `zen-browser-bin` | 1.23.4b | x86_64-linux |
 | `applications` | `zupt-gui` | `zupt-gui` | 5.2.9 | x86_64-linux |
 | `applications` | `zupt` | `zupt` | 5.2.9 | x86_64-linux |
+
 
 <!-- package-catalog:end -->
 
@@ -321,7 +324,7 @@ substitute status.
 
 | Recipe | Version |
 |---|---|
-| PipeWire | 1.6.11 |
+| PipeWire | 1.6.12 |
 | Arelle | 2.48.1 |
 | sdb | 2.6.2 |
 | Tor | 0.4.9.18 |
