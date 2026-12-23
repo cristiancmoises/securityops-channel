@@ -12,6 +12,7 @@ class CoupledUpdateTests(unittest.TestCase):
         fake=r'''
 CURL=(fixture_curl)
 fixture_curl() { printf '%s\n' "$DATA"; return "$CODE"; }
+git() { printf "deadbeef\trefs/tags/xlibre-xserver-25.3.0\n"; }
 '''
         result=subprocess.run(["bash","-c",FUNCTIONS+fake+"\n"+function],
            env={**os.environ,"DATA":json.dumps(fixture),"CODE":str(rc)},
@@ -27,6 +28,16 @@ fixture_curl() { printf '%s\n' "$DATA"; return "$CODE"; }
     def test_openshot_prerelease_or_failed_api_unknown(self):
         self.assertEqual(self.checker("latest_openshot",{"tag_name":"v4.4.0","draft":False,"prerelease":True}),"?")
         self.assertEqual(self.checker("latest_openshot",{},rc=1),"?")
+    def test_xlibre_numeric_tag_may_still_be_prerelease(self):
+        self.assertEqual(self.checker("latest_xlibre",[
+            {"tag_name":"xlibre-xserver-25.3.0","draft":False,"prerelease":True},
+            {"tag_name":"xlibre-xserver-25.1.12","draft":False,"prerelease":False},
+            {"tag_name":"xlibre-xserver-25.2.4","draft":False,"prerelease":False},
+            {"tag_name":"xlibre-xserver-25.4.0","draft":True,"prerelease":False}]),"25.2.4")
+    def test_xlibre_no_confirmed_release_is_unknown(self):
+        self.assertEqual(self.checker("latest_xlibre",[
+            {"tag_name":"xlibre-xserver-25.3.0","draft":False,"prerelease":True}]),"?")
+        self.assertEqual(self.checker("latest_xlibre",[],rc=1),"?")
     def test_coupled_package_cannot_be_auto_refreshed(self):
         result=subprocess.run(["bash","-c",FUNCTIONS+"\ndo_update --only openshot"],cwd=ROOT,capture_output=True,text=True,timeout=10)
         self.assertNotEqual(result.returncode,0)

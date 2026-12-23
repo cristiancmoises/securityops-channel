@@ -207,10 +207,20 @@ latest_ungoogled() {
   echo '?'
 }
 
-latest_xlibre() { git ls-remote --tags --refs --sort=-v:refname \
-  https://github.com/X11Libre/xserver.git 'xlibre-xserver-*' 2>/dev/null \
-  | awk -F 'xlibre-xserver-' '$2 ~ /^[0-9]+\.[0-9]+\.[0-9]+$/ && !found++ {print $2}
-                             END {if (!found) print "?"}' || echo '?'; }
+# A numeric XLibre tag can still be explicitly marked as a pre-release
+# (e.g. 25.3.0).  Compare published stable release metadata, not Git tags.
+latest_xlibre() {
+  "${CURL[@]}" "https://api.github.com/repos/X11Libre/xserver/releases?per_page=100" 2>/dev/null |
+    python3 -c 'import json,re,sys
+versions=[]
+for r in json.load(sys.stdin):
+    tag=r.get("tag_name","")
+    if r.get("draft") is False and r.get("prerelease") is False:
+        match=re.fullmatch(r"xlibre-xserver-(\d+\.\d+\.\d+(?:\.\d+)?)",tag)
+        if match:
+            versions.append(match.group(1))
+print(max(versions,key=lambda version:tuple(map(int,version.split(".")))))' 2>/dev/null || echo '?'
+}
 
 # Esquema has no release tags on either public forge.  Its ABI version macro is
 # the upstream project's authoritative version marker, so check that directly.
