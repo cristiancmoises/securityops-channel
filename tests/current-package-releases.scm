@@ -22,9 +22,9 @@
     (package-version audio:pipewire-latest))
   (test-equal "Arelle stable" "2.48.1"
     (package-version reporting:arelle))
-  (test-equal "Chrome stable" "159.0.8154.107-1"
+  (test-equal "Chrome stable" "159.0.8154.112-1"
     (package-version browsers:google-chrome-stable))
-  (test-equal "portable Chromium stable" "159.0.8154.58-2"
+  (test-equal "portable Chromium stable" "159.0.8154.112-1"
     (package-version chromium:ungoogled-chromium-bin))
   (test-equal "Xwayland stable, not a release candidate" "24.1.14"
     (package-version river:xwayland-latest))

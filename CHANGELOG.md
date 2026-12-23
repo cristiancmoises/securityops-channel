@@ -6,6 +6,16 @@ tag rather than SemVer of the code.
 
 ## [Unreleased]
 
+### Browser security updates
+
+- Update Google Chrome and portable Ungoogled Chromium to 159.0.8154.112-1.
+  Verify the upstream archive hashes, both Guix wrapper builds, local JavaScript,
+  canvas and PNG rendering, and namespace/seccomp sandbox status in a loopback-only
+  test namespace. Chromium's matching chromedriver version was checked.
+- The test builds remain private. Chrome's redistribution restrictions and
+  portable Chromium's non-substitutable setting are unchanged. Desktop
+  integration and users' existing profiles were not tested.
+
 ### Zabbix 8.0.0
 
 - Update all nine components, frontend and schemas to the stable 8.0 release.

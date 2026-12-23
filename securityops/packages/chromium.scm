@@ -33,17 +33,16 @@
 (define-public ungoogled-chromium-bin
   (package
     (name "ungoogled-chromium-bin")
-    (version "159.0.8154.58-2")
+    (version "159.0.8154.112-1")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://github.com/ungoogled-software/"
              "ungoogled-chromium-portablelinux/releases/download/"
              version
-             ;; The -2 release retains the -1 filename for the Linux tarball.
-             "/ungoogled-chromium-159.0.8154.58-1-x86_64_linux.tar.xz"))
+             "/ungoogled-chromium-" version "-x86_64_linux.tar.xz"))
        (sha256
-        (base32 "0fsmw4fh38s8sarfmvgjgfi743fk7gmpflspf0djgwggrv9l2c3n"))))
+        (base32 "077zrqxmynkcdi6jhwbmaqpggzr4vkkh726jjdnjww9pfqcj02nq"))))
     (build-system chromium-binary-build-system)
     (arguments
      (list

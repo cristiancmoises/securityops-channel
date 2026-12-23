@@ -87,7 +87,7 @@ do pacote Python indicam `5.0.0`. [Alterações no projeto](https://github.com/n
 | `terminals` | `go-github-com-emmansun-base64` | `go-github-com-emmansun-base64` | 0.11.0 | x86_64-linux |
 | `terminals` | `go-github-com-kovidgoyal-go-shm-v2` | `go-github-com-kovidgoyal-go-shm-v2` | 2.0.1 | x86_64-linux |
 | `terminals` | `go-github-com-sgtdi-fswatcher` | `go-github-com-sgtdi-fswatcher` | 1.3.0 | x86_64-linux |
-| `browsers` | `google-chrome-stable` | `google-chrome-stable` | 159.0.8154.107-1 | x86_64-linux |
+| `browsers` | `google-chrome-stable` | `google-chrome-stable` | 159.0.8154.112-1 | x86_64-linux |
 | `gridcraft` | `gridcraft` | `gridcraft` | 0.20.0 | x86_64-linux |
 | `xsearch` | `guix-xsearch` | `guix-xsearch` | 2.3-0.1af46e0 | x86_64-linux |
 | `applications` | `guixvis` | `guixvis` | 0.10.0 | x86_64-linux |
@@ -157,7 +157,7 @@ do pacote Python indicam `5.0.0`. [Alterações no projeto](https://github.com/n
 | `applications` | `turborec-nvidia-new-feature` | `turborec-nvidia-new-feature` | 3.10.4 | x86_64-linux |
 | `applications` | `turborec` | `turborec` | 3.10.4 | x86_64-linux |
 | `utils` | `ueberzugpp` | `ueberzugpp` | 2.9.11 | x86_64-linux |
-| `browsers` | `ungoogled-chromium-bin` | `ungoogled-chromium-bin` | 159.0.8154.58-2 | x86_64-linux |
+| `browsers` | `ungoogled-chromium-bin` | `ungoogled-chromium-bin` | 159.0.8154.112-1 | x86_64-linux |
 | `browsers` | `ungoogled-chromium` | `ungoogled-chromium` | 156.0.8078.47-1 | x86_64-linux |
 | `vectorcraft` | `vectorcraft` | `vectorcraft` | 0.25.3 | x86_64-linux |
 | `video` | `vlc` | `vlc` | 3.0.24 | x86_64-linux |
@@ -363,8 +363,8 @@ dos substitutos.
 | OpenShot | 4.1.1 |
 | Kitty | 0.51.1 |
 | XLibre Server | 25.2.4 |
-| Google Chrome | 159.0.8154.107-1 |
-| Ungoogled Chromium | 159.0.8154.58-2 |
+| Google Chrome | 159.0.8154.112-1 |
+| Ungoogled Chromium | 159.0.8154.112-1 |
 | Zabbix | 8.0.0 |
 | AusweisApp | 2.6.1 |
 | MoneyPrinterTurbo | 1.3.10 |
