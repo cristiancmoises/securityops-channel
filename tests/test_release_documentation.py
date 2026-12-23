@@ -10,7 +10,9 @@ CURRENT_RELEASES = (
     ("Tor", "0.4.9.18"),
     ("Tor Browser", "16.0.4"),
     ("yt-dlp", "2026.12.12"),
-    ("OpenShot", "4.1.1"),
+    ("OpenShot", "4.3.0"),
+    ("libopenshot", "1.3.0"),
+    ("libopenshot-audio", "1.2.0"),
     ("Kitty", "0.51.1"),
     ("XLibre Server", "25.2.4"),
     ("Google Chrome", "159.0.8154.112-1"),
@@ -43,7 +45,7 @@ class ReleaseDocumentationTests(unittest.TestCase):
             module, export, package, version, _home_page = fields
             inventory.append((module, export, package, version))
 
-        self.assertEqual(len(inventory), 205)
+        self.assertEqual(len(inventory), 207)
         self.assertEqual(len({row[1] for row in inventory}), len(inventory))
 
         for name in ("README.md", "README.pt-BR.md"):

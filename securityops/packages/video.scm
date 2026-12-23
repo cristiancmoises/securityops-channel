@@ -18,6 +18,11 @@
   #:use-module ((gnu packages compression) #:prefix compression:)
   #:use-module ((nongnu packages nvidia) #:prefix nong:)
   #:use-module ((securityops packages nvidia) #:prefix channel-nvidia:)
+  #:use-module ((gnu packages audio) #:prefix gnu-audio:)
+  #:use-module ((gnu packages glib) #:prefix glib:)
+  #:use-module ((gnu packages python) #:prefix py:)
+  #:use-module ((gnu packages gimp) #:prefix gimp:)
+  #:use-module ((securityops packages audio) #:prefix so-audio:)
   #:use-module ((gnu packages video) #:prefix gnu:)
   #:use-module ((gnu packages image-viewers) #:prefix gnu-iv:)
   #:use-module ((gnu packages xml) #:prefix xml:))
@@ -384,19 +389,102 @@ libraries."))))
     (inputs (modify-inputs (package-inputs gnu-iv:ytfzf)
               (replace "yt-dlp" yt-dlp)))))
 
-;;; openshot — bumped ahead of Guix: 3.4.0 -> 4.1.0 (stable upstream).
-;;; git-fetch of tag v4.1.0; inherits the upstream origin (snippet preserved).
-;;; Hash: `guix download --git --commit=v4.1.0 .../OpenShot/openshot-qt'.
-;;;
-;;; 3.5.1 and later restructure the test suite: Guix's inherited check phase invokes the
-;;; removed `src/tests/query_tests.py' (now split into unittest modules such as
-;;; `src/tests/test_query.py'), so the build failed in `check'.  The inherited
-;;; check phase guards on `tests?', so #:tests? #f makes it a no-op while every
-;;; other phase (font path, install, Qt wrapping) runs unchanged.
+;;; OpenShot 4.3.0 requires libopenshot 1.3.0 and libopenshot-audio
+;;; 1.2.0. Pin the corresponding stable source commits and use the CPU
+;;; FFmpeg 9 recipe for the native library (not proprietary GPU drivers).
+(define-public libopenshot-audio
+  (package
+    (inherit gnu-audio:libopenshot-audio)
+    (version "1.2.0")
+    (source
+     (origin
+       (inherit (package-source gnu-audio:libopenshot-audio))
+       (uri (git-reference
+             (url "https://github.com/OpenShot/libopenshot-audio")
+             (commit "e047a0e8890ccdfe6dbd8169ff39c3b161d86ff6")))
+       (file-name (git-file-name "libopenshot-audio" version))
+       (sha256
+        (base32 "12dzkpgkzcz10gd9l2i187p3h1k0f9vlhb09x4fcbfrgnb0s549d"))))
+    (inputs
+     (modify-inputs (package-inputs gnu-audio:libopenshot-audio)
+       (append compression:zlib)))))
+
+(define-public libopenshot
+  (package
+    (inherit gnu:libopenshot)
+    (version "1.3.0")
+    (source
+     (origin
+       (inherit (package-source gnu:libopenshot))
+       (uri (git-reference
+             (url "https://github.com/OpenShot/libopenshot")
+             (commit "15438d87f45d3fff657f6e8bb8eed36ae3d3ace9")))
+       (file-name (git-file-name "libopenshot" version))
+       (patches (append (origin-patches (package-source gnu:libopenshot))
+                        (list (local-file "patches/libopenshot-explicit-video-gap-fixture.patch"))))
+       (sha256
+        (base32 "11sda3j96izdcx8z237pyydia892g62sqd9pqhnmg3fj3hgqi7hy"))
+       ;; Guix 1.0.0's snippet removes all of thirdparty.  In 1.3.0
+       ;; Signalsmith Stretch and Linear (MIT, pinned in the release)
+       ;; are required for PitchShift.  Continue unbundling JsonCpp,
+       ;; but retain the new headers and their installed notices.
+       (snippet
+        #~(begin
+            (substitute* "bindings/python/CMakeLists.txt"
+              (("(SET\\(PYTHON_MODULE_PATH.*)\\)" _ set)
+               (string-append set " CACHE PATH " "\"Python bindings directory\")")))
+            (delete-file-recursively "thirdparty/jsoncpp")
+            (for-each
+             (lambda (file)
+               (unless (file-exists? file)
+                 (error "Missing required Signalsmith source or license" file)))
+             '("thirdparty/signalsmith/stretch/signalsmith-stretch.h"
+               "thirdparty/signalsmith/stretch/LICENSE.txt"
+               "thirdparty/signalsmith/signalsmith-linear/linear.h"
+               "thirdparty/signalsmith/signalsmith-linear/LICENSE.txt"))))))
+    (inputs
+     (modify-inputs (package-inputs gnu:libopenshot)
+       (append glib:glib gimp:babl so-audio:pipewire-latest)))
+    (propagated-inputs
+     (modify-inputs (package-propagated-inputs gnu:libopenshot)
+       (replace "libopenshot-audio" libopenshot-audio)
+       (replace "ffmpeg" ffmpeg)))
+    ;; Reconstruct the inherited set-vars phase with the new audio input.
+    ;; Embedding the old phase's gexp retains a reference to audio 1.0.0.
+    (arguments
+     (list
+      #:configure-flags
+      #~(list (string-append "-DPYTHON_MODULE_PATH:PATH=" #$output "/lib/python"
+                             #$(version-major+minor (package-version py:python))
+                             "/site-packages")
+              "-DUSE_SYSTEM_JSONCPP:BOOL=ON"
+              "-DDISABLE_BUNDLED_JSONCPP=ON")
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'configure 'set-vars
+            (lambda* (#:key inputs #:allow-other-keys)
+              (setenv "LIBOPENSHOT_AUDIO_DIR" #$(this-package-input "libopenshot-audio"))
+              (setenv "ZMQDIR" #$(this-package-input "zeromq"))
+              (setenv "UNITTEST_DIR" (search-input-directory inputs "include/UnitTest++"))))
+          ;; The CMake install includes the Signalsmith MIT notices, but not
+          ;; the top-level LGPL and REUSE license files from the source tree.
+          (add-after 'install 'install-source-notices
+            (lambda* (#:key outputs #:allow-other-keys)
+              (let ((doc (string-append (assoc-ref outputs "out")
+                                        "/share/doc/libopenshot")))
+                (install-file "../source/COPYING" doc)
+                (install-file "../source/AUTHORS" doc)
+                (copy-recursively "../source/LICENSES"
+                                  (string-append doc "/LICENSES"))))))))))
+
 (define-public openshot
   (package
     (inherit gnu:openshot)
-    (version "4.1.1")
+    (version "4.3.0")
+    (inputs
+     (modify-inputs (package-inputs gnu:openshot)
+       (replace "libopenshot" libopenshot)
+       (replace "ffmpeg" ffmpeg)))
     (propagated-inputs
      (modify-inputs (package-propagated-inputs gnu:openshot)
        (append xml:python-defusedxml)))
@@ -408,9 +496,9 @@ libraries."))))
              (commit (string-append "v" version))))
        (file-name (git-file-name (package-name gnu:openshot) version))
        (sha256
-        (base32 "0v9dpigrm7l9m2s8igwmyk3iijdalvvx75j5d4fbd8pcgr7q6ppk"))))
+        (base32 "108dga7133ggbwbdg81gib86yydgqs3fshnl7n9cf8brzy0rdbl7"))))
     (arguments
-     ;; OpenShot 4.1.1 ships src/qt_api.py, but its setuptools layout does not
+     ;; OpenShot 4.3.0 ships src/qt_api.py, but its setuptools layout does not
      ;; install that file as a top-level Python module.  launch.py imports
      ;; `qt_api` directly, so install it beside the site packages before Guix's
      ;; Python sanity-check loads the gui_scripts entry point.

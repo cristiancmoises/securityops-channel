@@ -6,6 +6,19 @@ tag rather than SemVer of the code.
 
 ## [Unreleased]
 
+### OpenShot 4.3.0
+
+- Update OpenShot, libopenshot 1.3.0 and libopenshot-audio 1.2.0 together.
+  The library uses CPU FFmpeg 9.0.2; NVIDIA package selection is unchanged.
+- Preserve required MIT Signalsmith sources and install all upstream notices;
+  make the video-gap test fixture explicit while retaining its assertions.
+- The native library passed all 691 tests; isolated CLI validation rendered
+  50 H.264/AAC frames with matching video/audio duration and verified an octave
+  pitch shift from 440 Hz to 880 Hz. The final library's ten license/author
+  files match upstream byte for byte. GUI and the inherited disabled app test
+  suite remain unverified; these are private build-farm results, not public
+  substitute availability.
+
 ### Browser security updates
 
 - Update Google Chrome and portable Ungoogled Chromium to 159.0.8154.112-1.

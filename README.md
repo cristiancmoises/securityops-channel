@@ -105,6 +105,8 @@ package metadata report `5.0.0`. [Upstream changes](https://github.com/nicolargo
 | `river` | `libevdev-latest` | `libevdev` | 1.14.0 | x86_64-linux |
 | `river` | `libinput-minimal-latest` | `libinput-minimal` | 1.32.0 | x86_64-linux |
 | `electronics` | `libngspice` | `libngspice` | 47 | x86_64-linux |
+| `video` | `libopenshot` | `libopenshot` | 1.3.0 | x86_64-linux |
+| `video` | `libopenshot-audio` | `libopenshot-audio` | 1.2.0 | x86_64-linux |
 | `browsers` | `librewolf` | `librewolf` | 162.0-1 | x86_64-linux |
 | `river` | `libxkbcommon-latest` | `libxkbcommon` | 1.13.2 | x86_64-linux |
 | `lightcraft` | `lightcraft` | `lightcraft` | 0.23.0 | x86_64-linux |
@@ -129,7 +131,7 @@ package metadata report `5.0.0`. [Upstream changes](https://github.com/nicolargo
 | `nvidia` | `nvidia-module-new-feature` | `nvidia-module-new-feature` | 615.78.08 | x86_64-linux |
 | `java` | `openjdk21-latest` | `openjdk` | 21.0.13.1 | x86_64-linux |
 | `openpace` | `openpace` | `openpace` | 1.1.4 | x86_64-linux |
-| `video` | `openshot` | `openshot` | 4.1.1 | x86_64-linux |
+| `video` | `openshot` | `openshot` | 4.3.0 | x86_64-linux |
 | `pdfcraft` | `pdfcraft` | `pdfcraft` | 0.23.2 | x86_64-linux |
 | `phive` | `phive` | `phive` | 12.2.0 | x86_64-linux |
 | `photocraft` | `photocraft` | `photocraft` | 0.24.6 | x86_64-linux |
@@ -359,7 +361,9 @@ The farm reports current build and public substitute status.
 | [ZAP (Zed Attack Proxy)](https://www.zaproxy.org/) (`zaproxy`) | 2.17.1 |
 | [Tailscale](https://tailscale.com/) (`tailscale`) | 1.106.4 |
 | yt-dlp | 2026.12.12 |
-| OpenShot | 4.1.1 |
+| OpenShot | 4.3.0 |
+| libopenshot | 1.3.0 |
+| libopenshot-audio | 1.2.0 |
 | Kitty | 0.51.1 |
 | XLibre Server | 25.2.4 |
 | Google Chrome | 159.0.8154.112-1 |

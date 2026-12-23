@@ -66,8 +66,16 @@
     (package-version tor:torbrowser-assets))
   (test-equal "yt-dlp stable" "2026.12.12"
     (package-version video:yt-dlp))
-  (test-equal "OpenShot stable" "4.1.1"
+  (test-equal "OpenShot stable" "4.3.0"
     (package-version video:openshot))
+  (test-equal "libopenshot stable" "1.3.0"
+    (package-version video:libopenshot))
+  (test-equal "libopenshot-audio stable" "1.2.0"
+    (package-version video:libopenshot-audio))
+  (test-equal "OpenShot uses the matching library" "1.3.0"
+    (package-version (lookup-package-input video:openshot "libopenshot")))
+  (test-equal "libopenshot uses CPU FFmpeg 9.0.2" "9.0.2"
+    (package-version (lookup-package-propagated-input video:libopenshot "ffmpeg")))
   (let ((renderer (lookup-package-propagated-input video:mpv "libplacebo")))
     (test-assert "mpv renderer satisfies its upstream minimum"
       (version>=? (package-version renderer) "7.387.0"))

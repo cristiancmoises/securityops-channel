@@ -1,0 +1,29 @@
+FFmpeg 9 may normalize initial stream timestamps equally; remux a synthetic video offset so the upstream gap precondition remains true. Keep all existing checks.
+
+--- a/tests/FFmpegReader.cpp
++++ b/tests/FFmpegReader.cpp
+@@ -884,6 +884,7 @@
+ 	}
+ 	const auto suffix = std::to_string(std::chrono::steady_clock::now().time_since_epoch().count());
+ 	TemporaryFileGuard source("initial-gap-source-" + suffix + ".mp4");
++	TemporaryFileGuard trimmed("initial-gap-trim-" + suffix + ".mkv");
+ 	TemporaryFileGuard gap("initial-gap-" + suffix + ".mkv");
+ 	const std::string encode = "ffmpeg -y -hide_banner -loglevel error "
+ 		"-f lavfi -i testsrc2=size=160x90:rate=30 "
+@@ -893,8 +894,15 @@
+ 	// Preserve non-key packets at the start: decoding cannot produce a picture
+ 	// until the next keyframe. Audio starts earlier, and B-frames require reordering.
+ 	const std::string trim = "ffmpeg -y -hide_banner -loglevel error -i " + source.path
+-		+ " -ss 0.5 -c copy -copyinkf -avoid_negative_ts disabled " + gap.path;
++		+ " -ss 0.5 -c copy -copyinkf -avoid_negative_ts disabled " + trimmed.path;
+ 	REQUIRE(std::system(trim.c_str()) == 0);
++	// Some FFmpeg releases normalize the audio and video stream start
++	// times equally when copying this trim. Explicitly delay only video
++	// in a second stream-copy step, preserving its packets and next keyframe.
++	const std::string offset = "ffmpeg -y -hide_banner -loglevel error -itsoffset 0.1 -i "
++		+ trimmed.path + " -i " + trimmed.path
++		+ " -map 0:v:0 -map 1:a:0 -c copy -copyinkf -avoid_negative_ts disabled " + gap.path;
++	REQUIRE(std::system(offset.c_str()) == 0);
+ 	HardwareDecoderSettingsGuard guard;
+ 	Settings::Instance()->HARDWARE_DECODER = 0;
+ 	FFmpegReader normal(source.path);
