@@ -3,6 +3,7 @@
 (define-module (tests current-package-releases))
 (use-modules (guix packages)
              (guix base32)
+             (guix gexp)
              (guix utils)
              (srfi srfi-64)
              ((securityops packages audio) #:prefix audio:)
@@ -16,6 +17,12 @@
              ((securityops packages zabbix) #:prefix zabbix:)
              ((xlibre) #:prefix xlibre:))
 
+(define (contains-value? tree value)
+  (cond ((equal? tree value) #t)
+        ((pair? tree) (or (contains-value? (car tree) value)
+                          (contains-value? (cdr tree) value)))
+        (else #f)))
+
 (define (run-tests)
   (test-begin "current-package-releases")
   (test-equal "PipeWire stable" "1.6.12"
@@ -28,14 +35,14 @@
     (package-version chromium:ungoogled-chromium-bin))
   (test-equal "Xwayland stable, not a release candidate" "24.1.14"
     (package-version river:xwayland-latest))
-  (test-equal "sdb stable" "2.6.2"
+  (test-equal "sdb stable" "2.6.4"
     (package-version security:sdb))
   (test-equal "Tor stable" "0.4.9.18"
     (package-version tor:tor))
   (test-equal "Tor Browser stable" "16.0.4"
     (package-version tor:torbrowser))
-  ;; The source bundles ICU data, while Firefox configure still needs a
-  ;; declared system ICU whose version satisfies its minimum.
+  ;; The pinned source contains ICU 78.3. Guix may use the bundled ICU
+  ;; when Mozilla patches are needed, rather than --with-system-icu.
   (let ((source (package-source tor:torbrowser)))
     (test-equal "Tor Browser pins the source with bundled ICU 78.3"
       (string-append
@@ -45,9 +52,16 @@
     (test-equal "Tor Browser source digest pins bundled ICU 78.3"
       "00imdyb1kc7hrd7ahk85rwvpv6wjf6zlip6sdsaw9ajbcsargpy4"
       (bytevector->nix-base32-string (content-hash-value (origin-hash source))))
-    (let ((icu (lookup-package-input tor:torbrowser "icu4c")))
-      (test-assert "Tor Browser satisfies the Firefox 153 ICU minimum"
-        (and icu (version>=? (package-version icu) "78.1")))))
+    (let* ((icu (lookup-package-input tor:torbrowser "icu4c"))
+           (flags (apply (lambda* (#:key configure-flags #:allow-other-keys)
+                           configure-flags)
+                         (package-arguments tor:torbrowser)))
+           (system-icu? (contains-value? (gexp->approximate-sexp flags)
+                                         "--with-system-icu")))
+      (test-assert "Tor Browser ICU mode matches its dependency"
+        (if system-icu?
+            (and icu (version>=? (package-version icu) "78.1"))
+            (not icu)))))
   (test-equal "Tor Browser assets match" "16.0.4"
     (package-version tor:torbrowser-assets))
   (test-equal "yt-dlp stable" "2026.12.12"
