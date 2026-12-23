@@ -112,20 +112,20 @@
        (sha256
         (base32 "0xxasx229jlg3v73zfhdlqi90wqhhcdrcydw8h1ibfa9sylk25mn"))))))
 
-;;; Password / login cracking — THC-Hydra, bumped ahead of Guix (9.6 -> 9.7).
+;;; Password / login cracking — THC-Hydra, bumped ahead of Guix (9.6 -> 9.9).
 (define-public hydra
   (package
     (inherit pw:hydra)
-    (version "9.7")
+    (version "9.9")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
              (url "https://github.com/vanhauser-thc/thc-hydra")
-             (commit (string-append "v" version))))
+             (commit "bcd14dc4b3e0798a52227468a1b4a646475f891a")))
        (file-name (git-file-name "hydra" version))
        (sha256
-        (base32 "13l0kfi97mmiizk0j68wyfmwrr9hiz48s4rxc8crjd1zv75lg0z9"))))))
+        (base32 "1gab1v69ch9j1gq35mqzxjd1fclybpw6j54s2w22vn2r00j8cfgz"))))))
 
 ;;; Reverse engineering / firmware / forensics.
 ;; radare2 needs the system-Zydis option and a current sdb.  Guix has

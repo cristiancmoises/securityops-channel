@@ -6,6 +6,12 @@ tag rather than SemVer of the code.
 
 ## [Unreleased]
 
+### Package maintenance
+
+- Update the Hydra recipe to 9.9 with the pinned stable upstream commit.
+  The private build succeeded, and an isolated version-only invocation
+  confirmed the executable; no network targets or credential tests were used.
+
 ### OpenShot 4.3.0
 
 - Update OpenShot, libopenshot 1.3.0 and libopenshot-audio 1.2.0 together.

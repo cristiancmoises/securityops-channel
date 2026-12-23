@@ -35,6 +35,8 @@
     (package-version chromium:ungoogled-chromium-bin))
   (test-equal "Xwayland stable, not a release candidate" "24.1.14"
     (package-version river:xwayland-latest))
+  (test-equal "Hydra stable package version" "9.9"
+    (package-version security:hydra))
   (test-equal "sdb stable" "2.6.4"
     (package-version security:sdb))
   (test-equal "Tor stable" "0.4.9.18"

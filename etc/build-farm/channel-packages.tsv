@@ -46,7 +46,7 @@ browsers	google-chrome-stable	google-chrome-stable	159.0.8154.112-1	https://www.
 gridcraft	gridcraft	gridcraft	0.20.0	https://github.com/storytold/gridcraft
 xsearch	guix-xsearch	guix-xsearch	2.3-0.1af46e0	https://codeberg.org/Baleine/guix-xsearch
 applications	guixvis	guixvis	0.10.0	https://codeberg.org/berkeley/guixvis
-security	hydra	hydra	9.7	https://github.com/vanhauser-thc/thc-hydra
+security	hydra	hydra	9.9	https://github.com/vanhauser-thc/thc-hydra
 icp-brasil-chain	icp-brasil-ca-data	icp-brasil-ca-data	2026.08.26	https://www.gov.br/iti/pt-br/assuntos/repositorio/certificados-das-acs-da-icp-brasil-arquivo-unico-compactado
 icp-brasil	icp-brasil-roots	icp-brasil-roots	2026.10.05	https://www.gov.br/iti/pt-br/assuntos/repositorio/repositorio-ac-raiz
 utils	keepassxc	keepassxc	2.8.0	https://keepassxc.org
