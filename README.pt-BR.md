@@ -135,7 +135,7 @@ do pacote Python indicam `5.0.0`. [Alterações no projeto](https://github.com/n
 | `photocraft` | `photocraft` | `photocraft` | 0.24.6 | x86_64-linux |
 | `audio` | `pipewire-latest` | `pipewire` | 1.6.12 | x86_64-linux |
 | `containers` | `podman-latest` | `podman` | 6.2.0 | x86_64-linux |
-| `security` | `proxychains-ng` | `proxychains-ng` | 4.17 | x86_64-linux |
+| `security` | `proxychains-ng` | `proxychains-ng` | 4.18 | x86_64-linux |
 | `security` | `radare2` | `radare2` | 6.2.6 | x86_64-linux |
 | `security` | `reaver` | `reaver` | 1.6.6 | x86_64-linux |
 | `river` | `river-xmonad-runtime` | `river-xmonad-runtime` | 0.4.8 | x86_64-linux |

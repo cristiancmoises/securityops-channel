@@ -73,7 +73,21 @@
        (sha256
         (base32 "0yh3544x4rhrhcp92s2svznbqf8jknzrznphl8g6qqazingrmlgz"))))))
 (define-public whois net:whois)
-(define-public proxychains-ng net:proxychains-ng)
+;; ProxyChains NG 4.18, upstream stable release.
+(define-public proxychains-ng
+  (package
+    (inherit net:proxychains-ng)
+    (version "4.18")
+    (source
+     (origin
+       (inherit (package-source net:proxychains-ng))
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/rofl0r/proxychains-ng.git")
+             (commit "0d8f57e7d8c007804d6dff085a88d8eff5aad2ca")))
+       (file-name (git-file-name "proxychains-ng" version))
+       (sha256
+        (base32 "16m3znqc7q8zsxrfrgv3nndqm3qfxgvbkxqqgasja1sjxhmcjpyy"))))))
 
 ;;; Wireless
 (define-public aircrack-ng net:aircrack-ng)
