@@ -609,6 +609,9 @@ Unconfirmed upstream results are reported as incomplete and return a nonzero
 status. Hydra, proxychains-ng and Torando are checked for deliberate source
 updates.
 Fish requires matching Cargo inputs; Emacs requires version-specific patches.
+Glances checks stable numeric tags including packaging hotfixes. OpenShot is
+checked separately because its matching libopenshot and libopenshot-audio
+versions must be qualified together; it is not an auto-refresh target.
 Binary packages and vendored applications need deliberate source/hash updates.
 The Mullvad check requires a desktop release with a Linux AMD64 package.
 Ungoogled Chromium follows the Portable Linux release.

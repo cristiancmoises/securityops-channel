@@ -609,6 +609,9 @@ e retornam código diferente de zero. Hydra, proxychains-ng e Torando têm
 consulta de versões para atualização deliberada das fontes.
 
 Fish exige dependências Cargo correspondentes; Emacs exige patches compatíveis.
+Glances consulta tags numéricas estáveis, incluindo hotfixes de empacotamento.
+OpenShot é verificado separadamente porque libopenshot e libopenshot-audio
+precisam ser homologados juntos; não é alvo de atualização automática.
 Pacotes binários e aplicativos com fontes incluídas precisam de atualização
 deliberada dos arquivos e hashes.
 O verificador do Mullvad exige uma versão desktop com pacote Linux AMD64.

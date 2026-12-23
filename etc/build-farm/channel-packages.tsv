@@ -90,7 +90,7 @@ phive	phive	phive	12.2.0	https://github.com/phax/phive
 photocraft	photocraft	photocraft	0.24.6	https://github.com/storytold/photocraft
 audio	pipewire-latest	pipewire	1.6.12	https://pipewire.org/
 containers	podman-latest	podman	6.2.0	https://podman.io
-security	proxychains-ng	proxychains-ng	4.17	https://github.com/rofl0r/proxychains-ng
+security	proxychains-ng	proxychains-ng	4.18	https://github.com/rofl0r/proxychains-ng
 security	radare2	radare2	6.2.6	https://radare.org/
 security	reaver	reaver	1.6.6	https://github.com/t6x/reaver-wps-fork-t6x/
 river	river-xmonad-runtime	river-xmonad-runtime	0.4.8	https://isaacfreund.com/software/river/

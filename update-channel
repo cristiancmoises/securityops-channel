@@ -44,11 +44,13 @@ die()  { printf '%serror:%s %s\n' "$RED" "$R" "$*" >&2; exit 1; }
 # Packages Guix can auto-update (have a working `guix refresh` updater).
 # Fish needs a matching Cargo.lock inventory; Emacs needs version-specific
 # patches. Keep those updates deliberate instead of changing only the version.
-REFRESH_PKGS=(kitty openshot tor glances nmap sdb radare2 age)
+REFRESH_PKGS=(kitty tor nmap sdb radare2 age)
 
 # Check-only packages -> shell function that echoes the latest upstream version.
 declare -A CHECKER=(
   [torbrowser]=latest_torbrowser
+  [glances]=latest_glances
+  [openshot]=latest_openshot
   [librewolf]=latest_librewolf
   [mullvad-vpn-desktop]=latest_mullvad
   [google-chrome-stable]=latest_chrome
@@ -61,6 +63,8 @@ declare -A CHECKER=(
 )
 declare -A CHECK_FILE=(
   [torbrowser]="tor.scm"
+  [glances]="monitoring.scm (stable tag may be a packaging hotfix)"
+  [openshot]="video.scm (update libopenshot and libopenshot-audio together)"
   [librewolf]="librewolf.scm"
   [mullvad-vpn-desktop]="vpn.scm"
   [google-chrome-stable]="browsers.scm"
@@ -227,6 +231,32 @@ latest_forge() { # arg: host:repo  -> newest tag
     | sed -E 's#.*refs/tags/##; s#\^\{\}##' | grep -E '[0-9]' | head -1 || echo '?'
 }
 
+# Glances may tag a hotfix without publishing a GitHub Release. Compare
+# only numeric stable tags, not release candidates or drafts.
+latest_glances() {
+  "${CURL[@]}" "https://api.github.com/repos/nicolargo/glances/tags?per_page=100" 2>/dev/null |
+    python3 -c 'import json,re,sys
+data=json.load(sys.stdin)
+if not isinstance(data,list): raise ValueError("invalid tag list")
+versions=[]
+for item in data:
+    tag=item.get("name","") if isinstance(item,dict) else ""
+    if re.fullmatch(r"v?\d+(?:\.\d+){1,3}",tag):
+        versions.append(tag.removeprefix("v"))
+if not versions: raise ValueError("no stable tag")
+print(max(versions,key=lambda v:tuple(map(int,v.split(".")))))' 2>/dev/null || echo '?'
+}
+# OpenShot must not be auto-bumped independently of its native libraries.
+latest_openshot() {
+  "${CURL[@]}" "https://api.github.com/repos/OpenShot/openshot-qt/releases/latest" 2>/dev/null |
+    python3 -c 'import json,re,sys
+r=json.load(sys.stdin)
+tag=r.get("tag_name","")
+if r.get("draft") is not False or r.get("prerelease") is not False or not re.fullmatch(r"v?\d+(?:\.\d+){1,3}",tag):
+    raise ValueError("no stable release")
+print(tag.removeprefix("v"))' 2>/dev/null || echo '?'
+}
+
 latest_hydra() { latest_forge github:vanhauser-thc/thc-hydra; }
 latest_proxychains() { latest_forge github:rofl0r/proxychains-ng; }
 
@@ -320,7 +350,17 @@ do_update() {
   esac; shift; done
 
   local -a targets=("${REFRESH_PKGS[@]}")
-  [ "${#only[@]}" -gt 0 ] && targets=("${only[@]}")
+  if [ "${#only[@]}" -gt 0 ]; then
+    local requested registered match
+    for requested in "${only[@]}"; do
+      match=false
+      for registered in "${REFRESH_PKGS[@]}"; do
+        if [ "$requested" = "$registered" ]; then match=true; break; fi
+      done
+      [ "$match" = true ] || die "$requested requires a deliberate recipe update (not an auto-refresh target)"
+    done
+    targets=("${only[@]}")
+  fi
 
   # A refresh rewrites package files in place.  Refuse to mix those edits with
   # pre-existing package work, and never let an existing staged change hitch a
