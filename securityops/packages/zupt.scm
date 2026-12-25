@@ -32,9 +32,9 @@
              (gnu packages pkg-config)
              (gnu packages qt))
 
-(define %zupt-version "5.2.11")
-;; The signed v5.2.11 tag resolves to this commit.
-(define %zupt-commit "a24aa335ab7ef6d35024a894615a40b8a6c0149c")
+(define %zupt-version "5.2.12")
+;; The signed v5.2.12 tag resolves to this commit.
+(define %zupt-commit "b126974e9cd22b267d26eb4ec4aa98b77a038667")
 
 (define %zupt-source
   (origin
@@ -44,7 +44,7 @@
           %zupt-commit))
     (file-name (string-append "zupt-" %zupt-version ".tar.gz"))
     (sha256
-     (base32 "089vz7pcqbfzjxf6y8alcg87car8rbxsawd3ri9il5hjhvbwb4cy"))))
+     (base32 "01hldi7qsa3blipcpm6dc56rzg1jh047y1cn0v7gcd4wjmsrz4ww"))))
 
 (define %rust-native-inputs
   (list rust (list rust "cargo") gcc-toolchain))
@@ -127,7 +127,10 @@ release is implemented entirely in Rust.")
     (native-inputs
      (modify-inputs (package-native-inputs zupt)
        (append pkg-config qtbase qtdeclarative)))
-    (inputs (list zupt qtbase qtdeclarative qtwayland))
+    ;; Qt Multimedia plays vault audio and video, Qt Image Formats decodes WebP,
+    ;; and Qt PDF (part of QtWebEngine in Guix) renders vault PDF pages.
+    (inputs (list zupt qtbase qtdeclarative qtwayland qtmultimedia
+                  qtimageformats qtwebengine))
     (arguments
      (list
       #:make-flags
@@ -159,6 +162,21 @@ release is implemented entirely in Rust.")
                 (setenv "RUSTC" (search-input-file tools "/bin/rustc"))
                 (setenv "QMAKE" (search-input-file tools "/bin/qmake"))
                 (setenv "CARGO_NET_OFFLINE" "true")
+                (let ((media (search-input-directory
+                              (append (or native-inputs '()) (or inputs '()))
+                              "include/qt6/QtMultimedia"))
+                      (pdf (search-input-directory
+                            (append (or native-inputs '()) (or inputs '()))
+                            "include/qt6/QtPdf")))
+                  (setenv "ZUPT_QT_MULTIMEDIA_INCLUDE" (dirname media))
+                  (setenv "ZUPT_QT_PDF_INCLUDE" (dirname pdf))
+                  (setenv "ZUPT_QT_PDF_LIBRARY"
+                          (string-append (dirname (dirname (dirname pdf))) "/lib"))
+                  (setenv "LIBRARY_PATH"
+                          (string-append
+                           (dirname (dirname (dirname media))) "/lib:"
+                           (dirname (dirname (dirname pdf))) "/lib:"
+                           (or (getenv "LIBRARY_PATH") ""))))
                 ;; qmake6 reports QtBase's prefix. QtQml headers and libraries
                 ;; live in QtDeclarative's separate Guix input prefix.
                 (for-each
@@ -189,7 +207,10 @@ release is implemented entirely in Rust.")
                        (private-tmp (string-append temporary "/zupt-gui-check-tmp"))
                        (qtbase (assoc-ref tools "qtbase"))
                        (qtdeclarative (assoc-ref tools "qtdeclarative"))
-                       (qtwayland (assoc-ref tools "qtwayland")))
+                       (qtwayland (assoc-ref tools "qtwayland"))
+                       (qtmultimedia (assoc-ref tools "qtmultimedia"))
+                       (qtimageformats (assoc-ref tools "qtimageformats"))
+                       (qtwebengine (assoc-ref tools "qtwebengine")))
                   (for-each
                    (lambda (entry)
                      (let ((existing (getenv (car entry))))
@@ -219,19 +240,26 @@ release is implemented entirely in Rust.")
                   (setenv "QMLTESTRUNNER"
                           (search-input-file tools "/bin/qmltestrunner"))
                   (setenv "QML_IMPORT_PATH"
-                          (string-append qtdeclarative "/lib/qt6/qml"))
+                          (string-append qtdeclarative "/lib/qt6/qml:"
+                                         qtmultimedia "/lib/qt6/qml"))
                   (setenv "QT_PLUGIN_PATH"
-                          (string-append qtbase "/lib/qt6/plugins:"
-                                         qtwayland "/lib/qt6/plugins"))
+                          (string-join
+                           (list (string-append qtbase "/lib/qt6/plugins")
+                                 (string-append qtimageformats "/lib/qt6/plugins")
+                                 (string-append qtmultimedia "/lib/qt6/plugins")
+                                 (string-append qtwayland "/lib/qt6/plugins")) ":"))
                   (setenv "LD_LIBRARY_PATH"
                           (string-join
                            (list (string-append qtbase "/lib")
                                  (string-append qtdeclarative "/lib")
+                                 (string-append qtmultimedia "/lib")
+                                 (string-append qtwebengine "/lib")
                                  (string-append qtwayland "/lib")) ":"))
                   (unsetenv "QT_QPA_PLATFORM_PLUGIN_PATH")
                   (apply invoke "make"
                          (append make-flags
-                                 (list "check-gui" "test-rust-gui-install")))))))
+                                 (list "check-gui" "test-rust-gui-install"
+                                       "check-vault-documents")))))))
           (replace 'install
             (lambda* (#:key inputs outputs make-flags #:allow-other-keys)
               (apply invoke "make" (append make-flags (list "install-gui")))
@@ -241,24 +269,34 @@ release is implemented entirely in Rust.")
                      (cli-bin (dirname cli))
                      (qtbase (assoc-ref inputs "qtbase"))
                      (qtdeclarative (assoc-ref inputs "qtdeclarative"))
-                     (qtwayland (assoc-ref inputs "qtwayland")))
+                     (qtwayland (assoc-ref inputs "qtwayland"))
+                     (qtmultimedia (assoc-ref inputs "qtmultimedia"))
+                     (qtimageformats (assoc-ref inputs "qtimageformats"))
+                     (qtwebengine (assoc-ref inputs "qtwebengine")))
                 ;; PATH supplies the packaged CLI only as discovery fallback;
                 ;; an explicit ZUPT_BIN remains under the user's control.
                 (wrap-program binary
                   (list "PATH" ":" 'prefix (list cli-bin))
                   (list "QML_IMPORT_PATH" ":" 'prefix
-                        (list (string-append qtdeclarative "/lib/qt6/qml")))
+                        (list (string-append qtdeclarative "/lib/qt6/qml")
+                              (string-append qtmultimedia "/lib/qt6/qml")))
                   (list "QT_PLUGIN_PATH" ":" 'prefix
                         (list (string-append qtbase "/lib/qt6/plugins")
+                              (string-append qtimageformats "/lib/qt6/plugins")
+                              (string-append qtmultimedia "/lib/qt6/plugins")
                               (string-append qtwayland "/lib/qt6/plugins")))
                   (list "LD_LIBRARY_PATH" ":" 'prefix
                         (list (string-append qtbase "/lib")
                               (string-append qtdeclarative "/lib")
+                              (string-append qtmultimedia "/lib")
+                              (string-append qtwebengine "/lib")
                               (string-append qtwayland "/lib")))))))))
     )
     (supported-systems '("x86_64-linux"))
     (home-page "https://github.com/cristiancmoises/zupt")
     (synopsis "Qt desktop interface for ZUPT")
     (description
-     "Rust and Qt Quick desktop interface for the ZUPT archive tool.")
+     "Rust and Qt Quick desktop interface for the ZUPT archive tool.  Its
+read-only vault previews images, video, audio, PDF pages, text and Office
+documents from encrypted archives without extracting them.")
     (license (list license:agpl3+ license:asl2.0 license:expat))))

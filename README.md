@@ -246,8 +246,8 @@ package metadata report `5.0.0`. [Upstream changes](https://github.com/nicolargo
 | `tailscale` | `tailscale` | `tailscale` | 1.106.4 | x86_64-linux |
 | `zaproxy` | `zaproxy` | `zaproxy` | 2.17.1 | x86_64-linux |
 | `zen` | `zen-browser-bin` | `zen-browser-bin` | 1.23.4b | x86_64-linux |
-| `applications` | `zupt-gui` | `zupt-gui` | 5.2.11 | x86_64-linux |
-| `applications` | `zupt` | `zupt` | 5.2.11 | x86_64-linux |
+| `applications` | `zupt-gui` | `zupt-gui` | 5.2.12 | x86_64-linux |
+| `applications` | `zupt` | `zupt` | 5.2.12 | x86_64-linux |
 
 <!-- package-catalog:end -->
 
@@ -315,13 +315,15 @@ A package installed in the user profile does not automatically replace one in
 Guix Home or the system profile. Reconfigure the profile that owns the package.
 Adding a `(commit "...")` field pins the channel to a reproducible revision.
 
-### ZUPT 5.2.11
+### ZUPT 5.2.12
 
 `zupt` provides the Rust CLI and bilingual documentation. `zupt-gui` provides
 the Rust/Qt Quick desktop interface and uses the matching CLI from the store.
-Native hybrid encryption with newly generated keys uses ML-KEM-1024 + X25519;
-older ML-KEM-768 backups remain readable. New encrypted archives use format
-1.7 and need the 5.2.11 reader or later. The separate `libvuptsdk` is not
+Its read-only vault previews images, video, audio, PDF pages, text and Office
+documents (DOCX, XLSX, PPTX, DOC, XLS, PPT, ODF, RTF) from encrypted archives
+without extracting them. Native hybrid encryption with newly generated keys
+uses ML-KEM-1024 + X25519; older ML-KEM-768 backups remain readable. New
+encrypted archives use format 1.7 and need the 5.2.11 reader or later. The separate `libvuptsdk` is not
 part of these package builds.
 
 ```sh
@@ -331,8 +333,8 @@ zupt-gui --version
 zupt-gui
 ```
 
-See the upstream [installation guide](https://github.com/cristiancmoises/zupt/blob/v5.2.11/INSTALL.md)
-and [GUI guide](https://github.com/cristiancmoises/zupt/blob/v5.2.11/gui/README.md)
+See the upstream [installation guide](https://github.com/cristiancmoises/zupt/blob/v5.2.12/INSTALL.md)
+and [GUI guide](https://github.com/cristiancmoises/zupt/blob/v5.2.12/gui/README.md)
 for commands, dependencies and restore workflows.
 
 ## Prebuilt packages

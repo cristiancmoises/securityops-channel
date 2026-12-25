@@ -246,8 +246,8 @@ do pacote Python indicam `5.0.0`. [Alterações no projeto](https://github.com/n
 | `tailscale` | `tailscale` | `tailscale` | 1.106.4 | x86_64-linux |
 | `zaproxy` | `zaproxy` | `zaproxy` | 2.17.1 | x86_64-linux |
 | `zen` | `zen-browser-bin` | `zen-browser-bin` | 1.23.4b | x86_64-linux |
-| `applications` | `zupt-gui` | `zupt-gui` | 5.2.11 | x86_64-linux |
-| `applications` | `zupt` | `zupt` | 5.2.11 | x86_64-linux |
+| `applications` | `zupt-gui` | `zupt-gui` | 5.2.12 | x86_64-linux |
+| `applications` | `zupt` | `zupt` | 5.2.12 | x86_64-linux |
 
 <!-- package-catalog:end -->
 
@@ -315,11 +315,13 @@ Instalar no perfil do usuário não substitui automaticamente um pacote do
 Guix Home ou do sistema. Reconfigure o perfil responsável pelo pacote.
 Use `(commit "...")` para fixar uma revisão reproduzível.
 
-### ZUPT 5.2.11
+### ZUPT 5.2.12
 
 `zupt` fornece a CLI em Rust e documentação em português e inglês.
 `zupt-gui` fornece a interface de desktop Rust/Qt Quick e usa a CLI
-correspondente do store. A criptografia híbrida nativa com chaves novas usa
+correspondente do store. O cofre somente leitura mostra imagens, vídeo,
+áudio, páginas de PDF, texto e documentos Office (DOCX, XLSX, PPTX, DOC, XLS,
+PPT, ODF, RTF) de arquivos criptografados sem extraí-los. A criptografia híbrida nativa com chaves novas usa
 ML-KEM-1024 + X25519; backups antigos ML-KEM-768 continuam legíveis. Novos
 arquivos criptografados usam o formato 1.7 e precisam do leitor 5.2.11 ou
 posterior. O `libvuptsdk`, distribuído separadamente, não faz parte destes builds.
@@ -331,8 +333,8 @@ zupt-gui --version
 zupt-gui
 ```
 
-Consulte os guias de [instalação](https://github.com/cristiancmoises/zupt/blob/v5.2.11/INSTALL.md)
-e da [GUI](https://github.com/cristiancmoises/zupt/blob/v5.2.11/gui/README.md)
+Consulte os guias de [instalação](https://github.com/cristiancmoises/zupt/blob/v5.2.12/INSTALL.md)
+e da [GUI](https://github.com/cristiancmoises/zupt/blob/v5.2.12/gui/README.md)
 do projeto para comandos, dependências e restauração dos dados.
 
 ## Pacotes pré-compilados
