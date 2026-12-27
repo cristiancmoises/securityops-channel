@@ -1,0 +1,8 @@
+;;; SPDX-License-Identifier: GPL-3.0-or-later
+(use-modules (securityops packages fonts) (guix packages) ((guix licenses) #:prefix license:))
+(unless (and (string=? (package-name font-securityops) "font-securityops")
+             (string=? (package-version font-securityops) "0.2.2")
+             (string-contains (license:license-name (package-license font-securityops)) "All rights reserved")
+             (member "x86_64-linux" (package-supported-systems font-securityops)))
+  (error "Unexpected typeface package identity, license, or supported system"))
+(display "PASS: Security Ops Typeface package identity and copyright") (newline)

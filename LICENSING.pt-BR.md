@@ -134,3 +134,7 @@ a suas condições; este checkout não declara opção comercial separada para B
 Consultas para componentes próprios elegíveis: `sac@securityops.co`. Informe o
 projeto e commit exatos. Este texto resume escopo e não constitui
 aconselhamento jurídico.
+
+## Tipografia Security Ops
+
+A receita `font-securityops` 0.2.2 é GPL-3.0-or-later; os oito binários TTF originais e seus avisos permanecem Copyright © 2026 Security Ops® — todos os direitos reservados. O titular autorizou distribuição pelo canal e build farm oficiais. Isso não concede uma licença de fonte livre nem direitos de redistribuição a terceiros. Os fontes editáveis privados não estão incluídos.

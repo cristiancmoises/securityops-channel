@@ -78,6 +78,7 @@ do pacote Python indicam `5.0.0`. [Alterações no projeto](https://github.com/n
 | `wazuh-search` | `wazuh-filebeat` | `filebeat` | 7.10.2-2 | x86_64-linux |
 | `filmcraft` | `filmcraft` | `filmcraft` | 0.21.1 | x86_64-linux |
 | `shells` | `fish` | `fish` | 4.9.3 | x86_64-linux |
+| `fonts` | `font-securityops` | `font-securityops` | 0.2.2 | x86_64-linux |
 | `river` | `foot-latest` | `foot` | 1.28.0 | x86_64-linux |
 | `security` | `fping` | `fping` | 5.6 | x86_64-linux |
 | `river` | `fuzzel-latest` | `fuzzel` | 1.15.0 | x86_64-linux |
@@ -252,6 +253,12 @@ do pacote Python indicam `5.0.0`. [Alterações no projeto](https://github.com/n
 | `applications` | `zupt` | `zupt` | 5.2.11 | x86_64-linux |
 
 <!-- package-catalog:end -->
+
+### Tipografia Security Ops
+
+Instale com `guix install font-securityops` (0.2.2). Inclui oito TTFs verificados: Display, Text e Mono compacta (450 unidades por célula). Copyright © 2026 Security Ops® — todos os direitos reservados; distribuição pelo canal e build farm autorizada pelo titular. Os fontes editáveis permanecem privados.
+
+
 
 ## Documentação
 

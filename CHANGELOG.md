@@ -6,6 +6,10 @@ tag rather than SemVer of the code.
 
 ## [Unreleased]
 
+### Security Ops Typeface 0.2.2
+
+- Add `font-securityops`: eight verified TrueType faces, including compact Mono. Preserve copyright and package only the owner-authorized binary distribution.
+
 ### Package maintenance
 
 - Update the Hydra recipe to 9.9 with the pinned stable upstream commit.

@@ -33,6 +33,7 @@ figcraft	figcraft	figcraft	0.20.0	https://github.com/storytold/figcraft
 wazuh-search	wazuh-filebeat	filebeat	7.10.2-2	https://wazuh.com/
 filmcraft	filmcraft	filmcraft	0.21.1	https://github.com/storytold/filmcraft
 shells	fish	fish	4.9.3	https://fishshell.com/
+fonts	font-securityops	font-securityops	0.2.2	https://securityops.co
 river	foot-latest	foot	1.28.0	https://codeberg.org/dnkl/foot
 security	fping	fping	5.6	https://fping.org/
 river	fuzzel-latest	fuzzel	1.15.0	https://codeberg.org/dnkl/fuzzel

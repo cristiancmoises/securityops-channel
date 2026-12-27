@@ -78,6 +78,7 @@ package metadata report `5.0.0`. [Upstream changes](https://github.com/nicolargo
 | `wazuh-search` | `wazuh-filebeat` | `filebeat` | 7.10.2-2 | x86_64-linux |
 | `filmcraft` | `filmcraft` | `filmcraft` | 0.21.1 | x86_64-linux |
 | `shells` | `fish` | `fish` | 4.9.3 | x86_64-linux |
+| `fonts` | `font-securityops` | `font-securityops` | 0.2.2 | x86_64-linux |
 | `river` | `foot-latest` | `foot` | 1.28.0 | x86_64-linux |
 | `security` | `fping` | `fping` | 5.6 | x86_64-linux |
 | `river` | `fuzzel-latest` | `fuzzel` | 1.15.0 | x86_64-linux |
@@ -252,6 +253,12 @@ package metadata report `5.0.0`. [Upstream changes](https://github.com/nicolargo
 | `applications` | `zupt` | `zupt` | 5.2.11 | x86_64-linux |
 
 <!-- package-catalog:end -->
+
+### Security Ops Typeface
+
+Install with `guix install font-securityops` (0.2.2). Includes eight verified TTFs: Display, Text and compact Mono (450-unit cell). The typeface is Copyright © 2026 Security Ops® — All rights reserved; official channel and build-farm distribution is authorized by the rights holder. Editable sources remain private.
+
+
 
 ## Documentation
 

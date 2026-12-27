@@ -136,3 +136,7 @@ commercial-license option.
 Commercial licensing inquiries for an eligible first-party component:
 `sac@securityops.co`. Identify the exact project and commit. This document is a
 scope summary, not legal advice.
+
+## Security Ops Typeface
+
+The `font-securityops` 0.2.2 recipe is GPL-3.0-or-later; its eight original TTF binaries and original notices retain Copyright © 2026 Security Ops® — All rights reserved. The rights holder has authorized distribution through its official channel and build farm. This is not an open-source font license and does not grant third parties redistribution rights. No editable private font sources are included.

@@ -6,6 +6,7 @@ Run from the checkout: python3 tests/package-inventory.py
 import subprocess
 
 expected = {
+    ("fonts", "font-securityops", "0.2.2"),
     ("zupt", "zupt", "5.2.11"),
     ("zupt", "zupt-gui", "5.2.11"),
     ("evelin", "evelin-bin", "4.4.0"),
