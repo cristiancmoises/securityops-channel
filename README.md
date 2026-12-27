@@ -90,7 +90,7 @@ package metadata report `5.0.0`. [Upstream changes](https://github.com/nicolargo
 | `browsers` | `google-chrome-stable` | `google-chrome-stable` | 159.0.8154.107-1 | x86_64-linux |
 | `gridcraft` | `gridcraft` | `gridcraft` | 0.20.0 | x86_64-linux |
 | `xsearch` | `guix-xsearch` | `guix-xsearch` | 2.3-0.1af46e0 | x86_64-linux |
-| `applications` | `guixvis` | `guixvis` | 0.10.0 | x86_64-linux |
+| `applications` | `guixvis` | `guixvis` | 0.11.0 | x86_64-linux |
 | `security` | `hydra` | `hydra` | 9.7 | x86_64-linux |
 | `icp-brasil-chain` | `icp-brasil-ca-data` | `icp-brasil-ca-data` | 2026.08.26 | x86_64-linux |
 | `icp-brasil` | `icp-brasil-roots` | `icp-brasil-roots` | 2026.10.05 | x86_64-linux |

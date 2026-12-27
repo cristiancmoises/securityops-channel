@@ -45,7 +45,7 @@ terminals	go-github-com-sgtdi-fswatcher	go-github-com-sgtdi-fswatcher	1.3.0	http
 browsers	google-chrome-stable	google-chrome-stable	159.0.8154.107-1	https://www.google.com/chrome/
 gridcraft	gridcraft	gridcraft	0.20.0	https://github.com/storytold/gridcraft
 xsearch	guix-xsearch	guix-xsearch	2.3-0.1af46e0	https://codeberg.org/Baleine/guix-xsearch
-applications	guixvis	guixvis	0.10.0	https://codeberg.org/berkeley/guixvis
+applications	guixvis	guixvis	0.11.0	https://codeberg.org/berkeley/guixvis
 security	hydra	hydra	9.7	https://github.com/vanhauser-thc/thc-hydra
 icp-brasil-chain	icp-brasil-ca-data	icp-brasil-ca-data	2026.08.26	https://www.gov.br/iti/pt-br/assuntos/repositorio/certificados-das-acs-da-icp-brasil-arquivo-unico-compactado
 icp-brasil	icp-brasil-roots	icp-brasil-roots	2026.10.05	https://www.gov.br/iti/pt-br/assuntos/repositorio/repositorio-ac-raiz

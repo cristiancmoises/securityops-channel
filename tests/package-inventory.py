@@ -17,7 +17,7 @@ expected = {
     ("torando", "torando", "2.0.2"),
     ("torando-gui", "torando-gui", "1.4.2"),
     ("moneyprinterturbo", "moneyprinterturbo", "1.3.10"),
-    ("guixvis", "guixvis", "0.10.0"),
+    ("guixvis", "guixvis", "0.11.0"),
     ("esquema", "esquema", "0.3.0"),
     ("xmonad-wayland", "xmonad-wayland", "0.5.0"),
     ("wazuh", "wazuh-agent", "4.14.10"),

@@ -6,6 +6,15 @@ tag rather than SemVer of the code.
 
 ## [Unreleased]
 
+### Guixvis 0.11.0
+
+- Update Guixvis to 0.11.0. The terminal, web and Emacs views mark packages
+  installed in the default profile and can list only those. Emacs stops
+  oversized responses while they download.
+- Fetch its source and registry crates by hash instead of using the bundled
+  source and vendor archives. Update serde_json, tokio and rustix for published
+  advisories.
+
 ### Zabbix 8.0.0
 
 - Update all nine components, frontend and schemas to the stable 8.0 release.
