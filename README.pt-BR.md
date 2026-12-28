@@ -108,7 +108,7 @@ do pacote Python indicam `5.0.0`. [Alterações no projeto](https://github.com/n
 | `electronics` | `libngspice` | `libngspice` | 47 | x86_64-linux |
 | `video` | `libopenshot` | `libopenshot` | 1.3.0 | x86_64-linux |
 | `video` | `libopenshot-audio` | `libopenshot-audio` | 1.2.0 | x86_64-linux |
-| `browsers` | `librewolf` | `librewolf` | 162.0-1 | x86_64-linux |
+| `browsers` | `librewolf` | `librewolf` | 162.0.1-1 | x86_64-linux |
 | `river` | `libxkbcommon-latest` | `libxkbcommon` | 1.13.2 | x86_64-linux |
 | `lightcraft` | `lightcraft` | `lightcraft` | 0.23.0 | x86_64-linux |
 | `linux-libre-7-2-11` | `linux-libre-7.2.11` | `linux-libre` | 7.2.11 | x86_64-linux |
@@ -175,9 +175,11 @@ do pacote Python indicam `5.0.0`. [Alterações no projeto](https://github.com/n
 | `applications` | `whatsappel` | `whatsappel` | 3.3.1 | x86_64-linux |
 | `security` | `whois` | `whois` | 5.6.6 | x86_64-linux |
 | `audio` | `wireplumber-latest` | `wireplumber` | 0.5.19 | x86_64-linux |
+| `wayland-clipboard` | `wl-clipboard-wayland` | `wl-clipboard` | 2.3.0 | x86_64-linux |
 | `river` | `wlr-randr-latest` | `wlr-randr` | 0.5.0 | x86_64-linux |
 | `river` | `wlroots-latest` | `wlroots` | 0.20.2 | x86_64-linux |
 | `wordcraft` | `wordcraft` | `wordcraft` | 0.21.0 | x86_64-linux |
+| `wayland-clipboard` | `xdg-utils/wayland` | `xdg-utils-wayland` | 1.2.1 | x86_64-linux |
 | `xlibre` | `xf86-input-keyboard-xlibre` | `xf86-input-keyboard-xlibre` | 25.0.0 | x86_64-linux |
 | `xlibre` | `xf86-input-mouse-xlibre` | `xf86-input-mouse-xlibre` | 25.0.0 | x86_64-linux |
 | `xlibre` | `xf86-input-wacom-xlibre` | `xf86-input-wacom-xlibre` | 1.2.4 | x86_64-linux |
@@ -253,6 +255,18 @@ do pacote Python indicam `5.0.0`. [Alterações no projeto](https://github.com/n
 | `applications` | `zupt` | `zupt` | 5.2.11 | x86_64-linux |
 
 <!-- package-catalog:end -->
+
+## Dependências mínimas de canais externos
+
+A estação pode selecionar a receita Wayland do clipboard pelo módulo
+`(securityops packages wayland-clipboard)` e o serviço Mullvad por
+`(securityops services mullvad)`. O serviço usa por padrão o pacote
+`mullvad-vpn-desktop` do próprio canal e preserva a proteção de firewall
+no início do boot. O clipboard mantém a versão upstream 2.3.0 e a mesma
+substituição de dependências XDG para Wayland. Nenhum dos demais módulos
+do GNU/Radix ou Small Guix foi portado. GNU Guix e Nonguix continuam
+necessários; a migração do sistema ativo exige configuração e validação
+separadas.
 
 ### Tipografia Security Ops
 

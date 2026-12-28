@@ -108,7 +108,7 @@ package metadata report `5.0.0`. [Upstream changes](https://github.com/nicolargo
 | `electronics` | `libngspice` | `libngspice` | 47 | x86_64-linux |
 | `video` | `libopenshot` | `libopenshot` | 1.3.0 | x86_64-linux |
 | `video` | `libopenshot-audio` | `libopenshot-audio` | 1.2.0 | x86_64-linux |
-| `browsers` | `librewolf` | `librewolf` | 162.0-1 | x86_64-linux |
+| `browsers` | `librewolf` | `librewolf` | 162.0.1-1 | x86_64-linux |
 | `river` | `libxkbcommon-latest` | `libxkbcommon` | 1.13.2 | x86_64-linux |
 | `lightcraft` | `lightcraft` | `lightcraft` | 0.23.0 | x86_64-linux |
 | `linux-libre-7-2-11` | `linux-libre-7.2.11` | `linux-libre` | 7.2.11 | x86_64-linux |
@@ -175,9 +175,11 @@ package metadata report `5.0.0`. [Upstream changes](https://github.com/nicolargo
 | `applications` | `whatsappel` | `whatsappel` | 3.3.1 | x86_64-linux |
 | `security` | `whois` | `whois` | 5.6.6 | x86_64-linux |
 | `audio` | `wireplumber-latest` | `wireplumber` | 0.5.19 | x86_64-linux |
+| `wayland-clipboard` | `wl-clipboard-wayland` | `wl-clipboard` | 2.3.0 | x86_64-linux |
 | `river` | `wlr-randr-latest` | `wlr-randr` | 0.5.0 | x86_64-linux |
 | `river` | `wlroots-latest` | `wlroots` | 0.20.2 | x86_64-linux |
 | `wordcraft` | `wordcraft` | `wordcraft` | 0.21.0 | x86_64-linux |
+| `wayland-clipboard` | `xdg-utils/wayland` | `xdg-utils-wayland` | 1.2.1 | x86_64-linux |
 | `xlibre` | `xf86-input-keyboard-xlibre` | `xf86-input-keyboard-xlibre` | 25.0.0 | x86_64-linux |
 | `xlibre` | `xf86-input-mouse-xlibre` | `xf86-input-mouse-xlibre` | 25.0.0 | x86_64-linux |
 | `xlibre` | `xf86-input-wacom-xlibre` | `xf86-input-wacom-xlibre` | 1.2.4 | x86_64-linux |
@@ -253,6 +255,17 @@ package metadata report `5.0.0`. [Upstream changes](https://github.com/nicolargo
 | `applications` | `zupt` | `zupt` | 5.2.11 | x86_64-linux |
 
 <!-- package-catalog:end -->
+
+## Minimal external-channel dependencies
+
+The workstation can select the channel's own Wayland clipboard recipe through
+`(securityops packages wayland-clipboard)` and the Mullvad service through
+`(securityops services mullvad)`. The latter defaults to the channel's
+`mullvad-vpn-desktop` package and preserves the early-boot firewall service.
+The clipboard remains the upstream 2.3.0 package with the same Wayland-specific
+XDG dependency rewrite. This does not import the rest of GNU/Radix or
+Small Guix. The GNU Guix and Nonguix channels remain required; migration
+of a running system requires separate configuration and validation.
 
 ### Security Ops Typeface
 

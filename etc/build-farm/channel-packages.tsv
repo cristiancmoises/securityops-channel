@@ -63,7 +63,7 @@ river	libinput-minimal-latest	libinput-minimal	1.32.0	https://www.freedesktop.or
 electronics	libngspice	libngspice	47	https://ngspice.sourceforge.io/
 video	libopenshot	libopenshot	1.3.0	https://www.openshot.org
 video	libopenshot-audio	libopenshot-audio	1.2.0	https://www.openshot.org
-browsers	librewolf	librewolf	162.0-1	https://librewolf.net/
+browsers	librewolf	librewolf	162.0.1-1	https://librewolf.net/
 river	libxkbcommon-latest	libxkbcommon	1.13.2	https://xkbcommon.org/
 lightcraft	lightcraft	lightcraft	0.23.0	https://github.com/storytold/lightcraft
 linux-libre-7-2-11	linux-libre-7.2.11	linux-libre	7.2.11	https://www.gnu.org/software/linux-libre/
@@ -131,9 +131,11 @@ video	wf-recorder-nvidia-new-feature	wf-recorder-nvidia-new-feature	0.6.0	https:
 applications	whatsappel	whatsappel	3.3.1	https://git.securityops.co/cristiancmoises/whatsappel
 security	whois	whois	5.6.6	https://github.com/rfc1036/whois
 audio	wireplumber-latest	wireplumber	0.5.19	https://gitlab.freedesktop.org/pipewire/wireplumber
+wayland-clipboard	wl-clipboard-wayland	wl-clipboard	2.3.0	https://github.com/bugaevc/wl-clipboard
 river	wlr-randr-latest	wlr-randr	0.5.0	https://gitlab.freedesktop.org/emersion/wlr-randr
 river	wlroots-latest	wlroots	0.20.2	https://gitlab.freedesktop.org/wlroots/wlroots/
 wordcraft	wordcraft	wordcraft	0.21.0	https://github.com/storytold/wordcraft
+wayland-clipboard	xdg-utils/wayland	xdg-utils-wayland	1.2.1	https://www.freedesktop.org/wiki/Software/xdg-utils/
 xlibre	xf86-input-keyboard-xlibre	xf86-input-keyboard-xlibre	25.0.0	https://github.com/X11Libre/xserver
 xlibre	xf86-input-mouse-xlibre	xf86-input-mouse-xlibre	25.0.0	https://github.com/X11Libre/xserver
 xlibre	xf86-input-wacom-xlibre	xf86-input-wacom-xlibre	1.2.4	https://linuxwacom.github.io/

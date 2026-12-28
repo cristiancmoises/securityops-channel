@@ -140,3 +140,12 @@ scope summary, not legal advice.
 ## Security Ops Typeface
 
 The `font-securityops` 0.2.2 recipe is GPL-3.0-or-later; its eight original TTF binaries and original notices retain Copyright © 2026 Security Ops® — All rights reserved. The rights holder has authorized distribution through its official channel and build farm. This is not an open-source font license and does not grant third parties redistribution rights. No editable private font sources are included.
+
+## Workstation compatibility modules
+
+The Mullvad service is adapted from Small Guix revision
+`26cc25719837c8c914079d0df82aafb0e4c66b78` and retains Giacomo Leidi's
+copyright and GPL-3.0-or-later notice. The Wayland clipboard compatibility
+recipes are derived from GNU/Radix revision
+`b442f1fb4f6d62dc9f19051be4b55b3357092e2e` under GPL-3.0-only.
+The inherited upstream software packages keep their own licenses.

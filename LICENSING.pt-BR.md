@@ -138,3 +138,12 @@ aconselhamento jurídico.
 ## Tipografia Security Ops
 
 A receita `font-securityops` 0.2.2 é GPL-3.0-or-later; os oito binários TTF originais e seus avisos permanecem Copyright © 2026 Security Ops® — todos os direitos reservados. O titular autorizou distribuição pelo canal e build farm oficiais. Isso não concede uma licença de fonte livre nem direitos de redistribuição a terceiros. Os fontes editáveis privados não estão incluídos.
+
+## Módulos de compatibilidade da estação
+
+O serviço Mullvad é adaptado da revisão Small Guix
+`26cc25719837c8c914079d0df82aafb0e4c66b78` e mantém os direitos autorais
+de Giacomo Leidi e a licença GPL-3.0-or-later. As receitas de compatibilidade
+Wayland do clipboard derivam da revisão GNU/Radix
+`b442f1fb4f6d62dc9f19051be4b55b3357092e2e`, sob GPL-3.0-only.
+Os pacotes de software herdados conservam suas licenças upstream.

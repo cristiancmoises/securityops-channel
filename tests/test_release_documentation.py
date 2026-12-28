@@ -45,7 +45,7 @@ class ReleaseDocumentationTests(unittest.TestCase):
             module, export, package, version, _home_page = fields
             inventory.append((module, export, package, version))
 
-        self.assertEqual(len(inventory), 208)
+        self.assertEqual(len(inventory), 210)
         self.assertEqual(len({row[1] for row in inventory}), len(inventory))
 
         for name in ("README.md", "README.pt-BR.md"):

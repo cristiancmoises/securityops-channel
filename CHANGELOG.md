@@ -6,6 +6,12 @@ tag rather than SemVer of the code.
 
 ## [Unreleased]
 
+### Minimal workstation channel dependencies
+
+- Port the Wayland clipboard dependency rewrite and Mullvad Shepherd service, preserving upstream licenses and behavior.
+- Add the two package catalog entries and document configuration imports.
+- Align Evelin inventory assertions with the already-published 4.5.2 recipe.
+
 ### Security Ops Typeface 0.2.2
 
 - Add `font-securityops`: eight verified TrueType faces, including compact Mono. Preserve copyright and package only the owner-authorized binary distribution.

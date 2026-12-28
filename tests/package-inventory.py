@@ -6,6 +6,8 @@ Run from the checkout: python3 tests/package-inventory.py
 import subprocess
 
 expected = {
+    ("wayland-clipboard", "wl-clipboard-wayland", "2.3.0"),
+    ("wayland-clipboard", "xdg-utils/wayland", "1.2.1"),
     ("fonts", "font-securityops", "0.2.2"),
     ("zupt", "zupt", "5.2.11"),
     ("zupt", "zupt-gui", "5.2.11"),
