@@ -38,7 +38,7 @@ river	foot-latest	foot	1.28.0	https://codeberg.org/dnkl/foot
 security	fping	fping	5.6	https://fping.org/
 river	fuzzel-latest	fuzzel	1.15.0	https://codeberg.org/dnkl/fuzzel
 xmonad	ghc-xmonad-contrib	ghc-xmonad-contrib	0.18.2	https://xmonad.org/
-monitoring	glances	glances	5.0.0.1	https://github.com/nicolargo/glances
+monitoring	glances	glances	5.0.1	https://github.com/nicolargo/glances
 terminals	go-github-com-ebitengine-purego	go-github-com-ebitengine-purego	0.11.3	https://github.com/ebitengine/purego
 terminals	go-github-com-emmansun-base64	go-github-com-emmansun-base64	0.11.0	https://github.com/emmansun/base64
 terminals	go-github-com-kovidgoyal-go-shm-v2	go-github-com-kovidgoyal-go-shm-v2	2.0.1	https://github.com/kovidgoyal/go-shm

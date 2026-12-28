@@ -35,9 +35,7 @@ This table lists every exported package. The build farm evaluates the
 entries marked `x86_64-linux`. Entries marked `Other target` cover ARM,
 i686 or PowerPC.
 
-The Glances package follows upstream tag `v5.0.0.1`. That release changed
-only the Docker Compose configuration, so `glances --version` and the Python
-package metadata report `5.0.0`. [Upstream changes](https://github.com/nicolargo/glances/compare/v5.0.0...v5.0.0.1)
+Glances follows upstream release `v5.0.1`. Its CLI and Python package metadata report `5.0.1`. [Upstream release](https://github.com/nicolargo/glances/releases/tag/v5.0.1)
 
 <!-- package-catalog:start -->
 
@@ -83,7 +81,7 @@ package metadata report `5.0.0`. [Upstream changes](https://github.com/nicolargo
 | `security` | `fping` | `fping` | 5.6 | x86_64-linux |
 | `river` | `fuzzel-latest` | `fuzzel` | 1.15.0 | x86_64-linux |
 | `xmonad` | `ghc-xmonad-contrib` | `ghc-xmonad-contrib` | 0.18.2 | x86_64-linux |
-| `monitoring` | `glances` | `glances` | 5.0.0.1 | x86_64-linux |
+| `monitoring` | `glances` | `glances` | 5.0.1 | x86_64-linux |
 | `terminals` | `go-github-com-ebitengine-purego` | `go-github-com-ebitengine-purego` | 0.11.3 | x86_64-linux |
 | `terminals` | `go-github-com-emmansun-base64` | `go-github-com-emmansun-base64` | 0.11.0 | x86_64-linux |
 | `terminals` | `go-github-com-kovidgoyal-go-shm-v2` | `go-github-com-kovidgoyal-go-shm-v2` | 2.0.1 | x86_64-linux |

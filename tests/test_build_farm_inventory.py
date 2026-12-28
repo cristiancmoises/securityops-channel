@@ -291,7 +291,7 @@ class InventoryTests(unittest.TestCase):
         packages = {(row[2], row[3]) for row in rows}
         self.assertIn(("wazuh-agent", "4.14.10"), packages)
         self.assertIn(("nmap", "7.993"), packages)
-        self.assertIn(("glances", "5.0.0.1"), packages)
+        self.assertIn(("glances", "5.0.1"), packages)
         self.assertIn(("arelle", "2.48.1"), packages)
         self.assertIn(("go-github-com-emmansun-base64", "0.11.0"), packages)
         self.assertIn(("go-github-com-ebitengine-purego", "0.11.3"), packages)

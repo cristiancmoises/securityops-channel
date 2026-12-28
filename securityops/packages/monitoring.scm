@@ -18,9 +18,7 @@
 (define-public glances
   (package
     (inherit mon:glances)
-    ;; The upstream hotfix updates its Docker Compose configuration.  Python
-    ;; metadata and the CLI still report the application version as 5.0.0.
-    (version "5.0.0.1")
+    (version "5.0.1")
     (source
      (origin
        (method git-fetch)
@@ -29,7 +27,7 @@
              (commit (string-append "v" version))))
        (file-name (git-file-name "glances" version))
        (sha256
-        (base32 "06zm2jgw04y7bms1d5szbh2h9rkyrp34dymn9p7k2hs8bv0wwrs2"))))
+        (base32 "0qbfc3n6gl6l1gj3riqcbw7dxq03dh2wbxrk891nrkadgf8ab8mj"))))
     (propagated-inputs
      (modify-inputs (package-propagated-inputs mon:glances)
        (append python-requests)))
