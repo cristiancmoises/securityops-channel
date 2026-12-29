@@ -88,6 +88,7 @@ Glances segue a versão `v5.0.1` do projeto. A CLI e os metadados do pacote Pyth
 | `terminals` | `go-github-com-sgtdi-fswatcher` | `go-github-com-sgtdi-fswatcher` | 1.3.0 | x86_64-linux |
 | `browsers` | `google-chrome-stable` | `google-chrome-stable` | 159.0.8154.112-1 | x86_64-linux |
 | `gridcraft` | `gridcraft` | `gridcraft` | 0.20.0 | x86_64-linux |
+| `guix-install` | `guix-install` | `guix-install` | 0.5.6 | x86_64-linux |
 | `xsearch` | `guix-xsearch` | `guix-xsearch` | 2.3-0.1af46e0 | x86_64-linux |
 | `applications` | `guixvis` | `guixvis` | 0.10.0 | x86_64-linux |
 | `security` | `hydra` | `hydra` | 9.9 | x86_64-linux |
