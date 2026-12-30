@@ -1,6 +1,7 @@
 ;;; SPDX-License-Identifier: GPL-3.0-or-later
 ;;; Validate the isolated compatibility modules without importing external
 ;;; desktop or VPN-service channels. No daemon or network operation is run.
+(define-module (tests minimal-channel-dependencies))
 (use-modules (guix packages) (gnu services) (gnu services shepherd)
              ((gnu packages xdisorg) #:prefix gnu:)
              ((securityops packages wayland-clipboard) #:prefix local:)
